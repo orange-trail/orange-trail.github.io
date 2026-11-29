@@ -26,7 +26,7 @@
 .rk .ra{display:none;margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)} .rk.open{border-color:rgba(255,201,77,.5)} .rk.open .ra{display:block}
 @media (max-width:620px){ .risks{grid-template-columns:1fr} }
 </style>
-<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=4"><\/script>')}catch(e){}</script>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=5"><\/script>')}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -61,7 +61,7 @@
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Risk<\/span> Radar", "k4": "Bitcoin has strengths, but also real risks. Here you see <b>all of them at a glance<\/b>: how serious they are and what you can do about them. Honest and without panic.", "k5": "The real risks", "k6": "Tap a risk. You'll see how serious it is and what you can do about it.", "k7": "Remember this", "k8": "Three big risks", "k9": "<b>Price swings, a lost seed, scams.<\/b> You can do something yourself against all three.", "k10": "Bitcoin itself holds up", "k11": "The network has been running since 2009. Losses almost always happened <b>around it<\/b>: exchanges, apps, scammers.", "k12": "Your own wallet", "k13": "Whatever sits on an exchange can be gone in a <b>bankruptcy<\/b>. Withdraw after buying.", "k14": "Biggest risk: yourself", "k15": "Most losses come from <b>lost seeds, scams or panic<\/b>, not from Bitcoin itself.", "k16": "Test yourself: 3 questions", "k17": "Read again:", "k18": "Myth Check", "k19": "(10 rumours fact-checked)", "k20": "Go deeper:", "k21": "Bitcoin Crime Files", "k22": "(six real cases to solve)", "k23": "Sources", "k24": "General classification, simplified. Known cases: the “value overflow” software bug (August 2010), exchange collapses Mt. Gox (2014) and FTX (2022).", "k25": "Entertainment and learning, not investment advice.", "k26@aria-label": "Related", "k27@aria-label": "Related", "k28@aria-label": "Next", "_title": "Risk Radar · Bitcoin Voyage", "_desc": "Lernwelt: Welche Risiken es bei Bitcoin wirklich gibt, wie ernst sie sind und was du dagegen tun kannst."}</script>
-<script src="../lern.js?v=131"></script>
+<script src="../lern.js?v=132"></script>
 <script>
 /* =====================================================================
    RISIKO-RADAR – Lernwelt von Bitcoin Voyage
@@ -77,7 +77,7 @@ const RK = [
   [Lern.t("⚖️ Regulierung und Verbote", "⚖️ Regulation and bans"), "m", Lern.t("Staaten können Börsen regulieren oder Bitcoin einschränken, einige haben das versucht. Das Netz selbst lief weiter, aber Kaufen kann schwerer werden.", "States can regulate exchanges or restrict Bitcoin; some have tried. The network itself kept running, but buying can get harder.")],
   [Lern.t("⛏ Mining-Konzentration", "⛏ Mining concentration"), "m", Lern.t("Wenige große Mining-Pools bündeln viel Rechenleistung. Sie könnten Zahlungen verzögern, aber <b>keine Regeln ändern</b>, weil Nodes prüfen.", "A few big mining pools bundle a lot of computing power. They could delay payments, but <b>not change rules</b>, because nodes check.")],
   [Lern.t("🐛 Software-Fehler", "🐛 Software bugs"), "l", Lern.t("2010 gab es einen schweren Fehler, der schnell behoben wurde. Bitcoin Core wird sehr vorsichtig entwickelt, ein Restrisiko bleibt.", "In 2010 there was a serious bug that was fixed quickly. Bitcoin Core is developed very carefully, but a residual risk remains.")],
-  [Lern.t("⚛️ Quantencomputer", "⚛️ Quantum computers"), "l", Lern.t("Könnten in ferner Zukunft heutige Signaturen angreifen. Forscher arbeiten an quantensicheren Verfahren, ein Upgrade wäre per Soft Fork möglich.", "Could attack today's signatures in the distant future. Researchers are working on quantum-safe methods; an upgrade would be possible via soft fork.")],
+  [Lern.t("⚛️ Quantencomputer", "⚛️ Quantum computers"), "l", Lern.t("Könnten in Zukunft heutige Signaturen angreifen, Schätzungen reichen bis in die 2030er. Forscher arbeiten an quantensicheren Verfahren, ein Upgrade wäre per Soft Fork möglich.", "Could attack today's signatures in the future; estimates go as early as the 2030s. Researchers are working on quantum-safe methods; an upgrade would be possible via soft fork.")],
 ];
 const LV = Lern.EN ? {h: "high", m: "medium", l: "rather low"} : {h: "hoch", m: "mittel", l: "eher gering"};
 $("risks").innerHTML = RK.map(([t, l, a]) => Lern.t(`<button class="rk" type="button"><b>${t}</b><span class="lv ${l}">Risiko: ${LV[l]}</span><span class="ra">${a}</span></button>`, `<button class="rk" type="button"><b>${t}</b><span class="lv ${l}">Risk: ${LV[l]}</span><span class="ra">${a}</span></button>`)).join("");
