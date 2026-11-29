@@ -1075,7 +1075,7 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
 const PARTNER = {bitbox: "", trezor: ""};
 addEventListener("DOMContentLoaded", () => {
   let any = false;
-  document.querySelectorAll("a[data-hw]").forEach(a => { const u = PARTNER[a.dataset.hw]; if (u){ a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">Partnerlink · Werbung</small>'); any = true; } });
+  document.querySelectorAll("a[data-hw]").forEach(a => { const u = PARTNER[a.dataset.hw]; if (u){ a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">' + (EN ? "Partner link · Ad" : "Partnerlink · Werbung") + '</small>'); any = true; } });
   const n = document.getElementById("hwAd"); if (n && any) n.textContent = " Bei den Partnerlinks erhält Bitcoin Voyage eine kleine Provision, für dich ändert sich am Preis nichts.";
 });
 
