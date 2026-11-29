@@ -552,7 +552,7 @@ html.noscroll{overflow:hidden}
 <!-- DEV-START: Entwickler-Werkzeuge, sichtbar nur bei DEV_PUBLIC=true oder per Geheimlink. -->
 <script>
 // DEV-Zugang: DEV_PUBLIC=true → alle sehen DEV (bis „Dev-Knopf entfernen“). Danach nur per Geheimlink ?dev=… (Hash unten), ?dev=aus schaltet ab.
-window.BV_DEV = (() => { const DEV_PUBLIC = true, H = "351789a8a9618eccf3cb4750a4d4f8a691a61c050f84657c3511010b943f138d";
+window.BV_DEV = (() => { const DEV_PUBLIC = false, H = "351789a8a9618eccf3cb4750a4d4f8a691a61c050f84657c3511010b943f138d";
   const q = new URLSearchParams(location.search).get("dev");
   if (q) { history.replaceState(null, "", location.pathname + location.hash);
     if (q === "aus") { try { localStorage.removeItem("bv-dev"); } catch(e){} }
