@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geld-Maschine · Satsea</title>
+<meta name="description" content="Lernwelt: Wie Geld entsteht. Zentralbank, Geschäftsbanken und warum jeder Kredit neues Geld erschafft.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geld-Maschine · Satsea">
+<meta property="og:description" content="Lernwelt: Wie Geld entsteht. Zentralbank, Geschäftsbanken und warum jeder Kredit neues Geld erschafft.">
+<meta property="og:image" content="https://orange-trail.github.io/og/geldschoepfung.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/geldschoepfung/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Geld-Maschine": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res strong{display:block;font-size:18px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
+.note{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.5} .note b{color:var(--ink)} .note a{color:var(--gold)}
+@media (max-width:620px){ .kv{grid-template-columns:1fr 1fr} .kv > :nth-child(odd):last-child:not(:first-child){grid-column:1/-1} }
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bal div{border:3px solid #0d1230;border-radius:14px;padding:10px 12px;background:#f4efe1;color:#0d1230;box-shadow:3px 3px 0 #0d1230}
+.bal h3{margin:0 0 6px;font:900 14px var(--f-display)} .bal ul{list-style:none;margin:0;padding:0;font:14px/1.6 Georgia,serif} .bal li{display:flex;justify-content:space-between;gap:6px;animation:pop .3s}
+.bal li b{font-family:var(--f-num)} .bal .new{color:#1a7a44;font-weight:700}
+.m3{margin-top:14px} .m3 svg{width:100%;height:auto;display:block}
+@media (max-width:560px){ #m3v svg text{font-size:19px} #m3v #m3b text{font-size:18px} }
+.m3t{display:flex;gap:6px;margin-bottom:10px} .m3t button{flex:1;min-height:38px;border-radius:12px;border:2px solid #0d1230;background:#232a6a;color:#dfe3ff;font-weight:800;cursor:pointer}
+.m3t button[aria-pressed=true]{background:#ffc94d;color:#0d1230}
+.who3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .who3 div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--muted)} .who3 b{display:block;color:var(--ink);font-family:var(--f-display)}
+@media (max-width:620px){ .who3,.bal{grid-template-columns:1fr} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Satsea</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1>Wie entsteht <span class="btc">Geld</span>?</h1>
+    <p class="lead">Die meisten denken: Die Zentralbank druckt Geld. Tatsächlich entsteht der größte Teil unseres Geldes ganz anders, nämlich <b>immer dann, wenn eine Bank einen Kredit vergibt</b>.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Du bist die Bank</h2>
+    <div class="idea">Lena möchte ein Auto für <b>20.000 €</b> kaufen und braucht einen Kredit. Schau ins <b>Kassenbuch der Bank</b>, was passiert, wenn du „Ja“ sagst.</div>
+    <div class="bal"><div><h3>Die Bank hat (Forderungen)</h3><ul id="aL"></ul></div><div><h3>Die Bank schuldet (Guthaben der Kunden)</h3><ul id="pL"></ul></div></div>
+    <div class="seg"><button class="btn" id="loan" type="button">✅ Kredit über 20.000 € geben</button><button class="btn ghost" id="repay" type="button" disabled>💸 Lena zahlt zurück</button></div>
+    <div class="res" id="res" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">So viel Geld gibt es <span class="mode demo">gerundet</span></h2>
+    <p class="muted" style="margin:0">Die Geldmenge umfasst Bargeld, Kontoguthaben und kurzfristige Ersparnisse. Sie ist seit 1999 um ein Vielfaches gewachsen, beim Euro und beim Dollar:</p>
+    <div class="m3" id="m3"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Wer macht was?</h2>
+    <div class="who3">
+      <div><b>🏛 Die Zentralbank (EZB)</b>Gibt Bargeld heraus, legt den Leitzins fest und versorgt die Banken mit Reserven. In Krisen kauft sie auch Anleihen und bringt so viel Geld in Umlauf.</div>
+      <div><b>🏦 Die Geschäftsbanken</b>Erschaffen das meiste Geld, wenn sie Kredite vergeben. Wie viel, hängt von Zinsen, Regeln und der Nachfrage nach Krediten ab.</div>
+    </div>
+    <div class="learn" style="margin-top:12px"><div><b>🧱 Warum nicht unbegrenzt?</b><span>Banken können nicht beliebig viel Geld schaffen. Es bremsen: <b>Eigenkapital-Regeln</b>, genug <b>flüssige Mittel</b> (Geld fließt an andere Banken ab), das <b>Risiko</b> von Kreditausfällen, die <b>Nachfrage</b> nach Krediten und der <b>Leitzins</b> der Zentralbank. Es ist ein Zusammenspiel, keine feste Quote.</span></div></div>
+    <p class="note">Bei Bitcoin gibt es nichts davon: Neue Bitcoin entstehen <b>nur</b> beim Mining, nach festem Plan. Kein Kredit, keine Zentralbank kann die Menge erhöhen.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hMs">
+    <h2 id="hMs">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Kredit = neues Geld</b><span>Vergibt eine Bank einen Kredit, schreibt sie dem Kunden Geld gut, das es <b>vorher nicht gab</b>.</span></div>
+      <div><b>Rückzahlung = Geld verschwindet</b><span>Wird der Kredit getilgt, wird das Geld wieder <b>gelöscht</b>.</span></div>
+      <div><b>Zentralbank steuert</b><span>Über den <b>Leitzins</b> beeinflusst die EZB, wie viele Kredite vergeben werden.</span></div>
+      <div><b>Bitcoin anders</b><span>Die Bitcoin-Menge folgt einem <b>festen Plan</b>. Niemand kann sie per Kredit oder Beschluss erhöhen.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Geldmenge M3 des Euroraums gerundet nach Daten der EZB (Januar 2026: rund 17,3 Billionen €, <a href="https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.U2.Y.V.M30.X.1.U2.2300.Z01.E">EZB-Datenportal</a>; Monatsberichte der Bundesbank). Geldmenge M2 der USA gerundet nach Daten der Federal Reserve (<a href="https://fred.stlouisfed.org/series/M2SL">FRED, M2SL</a>). Zur Geldschöpfung durch Kredite siehe z. B. <a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">Bank of England, „Money creation in the modern economy“ (2014)</a>. Die Bank-Bilanz ist ein vereinfachtes Beispiel.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=90"></script>
+<script>
+/* =====================================================================
+   GELD-MASCHINE – Lernwelt von Satsea
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+let loan = false;
+const eur = v => v.toLocaleString("de-DE") + " €";
+function draw(){
+  $("aL").innerHTML = `<li><span>Reserven bei der EZB</span><b>5.000 €</b></li><li><span>Alte Kredite</span><b>95.000 €</b></li>` + (loan ? `<li class="new"><span>➕ Kredit an Lena</span><b>20.000 €</b></li>` : "");
+  $("pL").innerHTML = `<li><span>Guthaben anderer Kunden</span><b>90.000 €</b></li><li><span>Eigenkapital</span><b>10.000 €</b></li>` + (loan ? `<li class="new"><span>➕ Guthaben von Lena</span><b>20.000 €</b></li>` : "");
+}
+$("loan").onclick = () => { loan = true; draw(); $("loan").disabled = true; $("repay").disabled = false; const R = $("res"); R.hidden = false; R.className = "res warn";
+  R.innerHTML = `<strong>✨ 20.000 € neues Geld!</strong>Die Bank hat Lena das Geld nicht von anderen Kunden weggenommen. Sie hat einfach <b>beide Seiten des Kassenbuchs verlängert</b>: eine Forderung an Lena und ein neues Guthaben auf Lenas Konto. Lena kann damit sofort das Auto bezahlen. Die Geldmenge ist gewachsen.`; };
+$("repay").onclick = () => { loan = false; draw(); $("repay").disabled = true; $("loan").disabled = false; const R = $("res"); R.className = "res ok";
+  R.innerHTML = `<strong>Und weg ist es wieder.</strong>Zahlt Lena den Kredit zurück, verschwinden Forderung und Guthaben. Das Geld wird <b>gelöscht</b>. Weil aber ständig neue Kredite vergeben werden, wächst die Geldmenge insgesamt meist weiter. Die Zinsen behält die Bank als Einnahme.`; };
+draw();
+// Geldmenge: M3 Euroraum (Billionen €) und M2 USA (Billionen $), gerundet
+const D = [[1999, 4.5, 4.6], [2004, 6.0, 6.4], [2008, 9.3, 8.2], [2012, 9.8, 10.4], [2016, 11.2, 13.2], [2020, 14.3, 19.1], [2022, 16.0, 21.4], [2026, 17.3, 22.4]];
+const X = i => 34 + i/(D.length - 1)*436, Y = v => 150 - v/23.5*128, nf = v => v.toLocaleString("de-DE");
+const TXT = {e: `Von etwa <b>4,5 Billionen €</b> (1999) auf etwa <b>17,3 Billionen €</b> (Januar 2026), also fast das <b>Vierfache</b>.`,
+  d: `Von etwa <b>4,6 Billionen $</b> (1999) auf etwa <b>22,4 Billionen $</b> (Anfang 2026), also fast das <b>Fünffache</b>. Allein 2020 kamen rund 4 Billionen dazu.`,
+  b: `Beide wachsen und wachsen: Euro <b>fast ×4</b>, Dollar <b>fast ×5</b>. Bei Bitcoin steht die Höchstmenge fest: <b>21 Millionen</b>.`};
+// Ein festes Diagramm: Balken „morphen“ beim Wechsel (Höhe, Breite, Position, Farbe)
+const NS = "http://www.w3.org/2000/svg", BARS = [];
+$("m3").innerHTML = `<div class="m3t" role="group" aria-label="Währung wählen"><button type="button" data-m="e">€ Euro</button><button type="button" data-m="d">$ Dollar</button><button type="button" data-m="b">Beide</button></div>
+  <div id="m3v"><svg viewBox="0 0 500 175" aria-label="Geldmenge im Zeitverlauf"><text id="m3u" x="4" y="14" font-size="11" fill="#9aa2d6" font-family="Arial"></text>
+  <g id="m3l" style="transition:opacity .4s"><text x="496" y="14" font-size="11" fill="#dfe3ff" font-family="Arial" text-anchor="end"><tspan fill="#f7931a">●</tspan> Euro (M3)<tspan dx="10" fill="#34d982">●</tspan> Dollar (M2)</text></g>
+  <g id="m3b"></g></svg><p class="note" id="m3n" style="transition:opacity .25s"></p></div>`;
+D.forEach(([y], i) => { const g = $("m3b"), mk = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); g.appendChild(e); return e; };
+  BARS.push({a: mk("rect", {rx: 4, fill: "#f7931a", stroke: "#0d1230", "stroke-width": 2}), b: mk("rect", {rx: 4, fill: "#34d982", stroke: "#0d1230", "stroke-width": 2}),
+    t: mk("text", {"font-size": 12, "font-weight": 800, "text-anchor": "middle", fill: "#fff", "font-family": "Arial"}), cur: null});
+  mk("text", {x: X(i), y: 168, "font-size": 11, "text-anchor": "middle", fill: "#9aa2d6", "font-family": "Arial"}).textContent = y; });
+// Zielzustand je Ansicht: [Versatz, Breite, Wert, Deckkraft] für Euro- (a) und Dollar-Balken (b), dazu Beschriftung
+const goal = (mode, e, d) => mode === "e" ? {a: [0, 32, e, 1], b: [0, 32, e, 0], v: e, tv: 1}
+  : mode === "d" ? {a: [0, 32, d, 0], b: [0, 32, d, 1], v: d, tv: 1} : {a: [-9, 17, e, 1], b: [9, 17, d, 1], v: Math.max(e, d), tv: 0};
+const lerp = (p, q, k) => p.map((x, j) => x + (q[j] - x)*k), ease = k => k < .5 ? 2*k*k : 1 - (-2*k + 2)**2/2;
+let anim = 0;
+function m3(mode){
+  document.querySelectorAll("#m3 [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
+  $("m3u").textContent = mode === "e" ? "Billionen €" : mode === "d" ? "Billionen $" : "Billionen (€ bzw. $)";
+  $("m3l").style.opacity = mode === "b" ? 1 : 0;
+  const n = $("m3n"); n.style.opacity = 0; setTimeout(() => { n.innerHTML = TXT[mode]; n.style.opacity = 1; }, 250);
+  const from = BARS.map((B, i) => B.cur || {a: [0, 32, 0, 1], b: [0, 32, 0, 0], v: 0, tv: 1}), to = D.map(([, e, d]) => goal(mode, e, d)), t0 = performance.now(), my = ++anim;
+  const set = (el, i, [dx, w, v, o]) => { el.setAttribute("x", X(i) + dx - w/2); el.setAttribute("width", w); el.setAttribute("y", Y(v)); el.setAttribute("height", 150 - Y(v)); el.setAttribute("opacity", o); };
+  const step = now => { if (my !== anim) return;
+    BARS.forEach((B, i) => { const k = ease(Math.min(1, Math.max(0, (now - t0 - (from[i].v ? 0 : i*60))/650))), f = from[i], g = to[i];
+      const c = {a: lerp(f.a, g.a, k), b: lerp(f.b, g.b, k), v: f.v + (g.v - f.v)*k, tv: f.tv + (g.tv - f.tv)*k}; B.cur = c;
+      set(B.a, i, c.a); set(B.b, i, c.b);
+      B.t.setAttribute("x", X(i)); B.t.setAttribute("y", Y(Math.max(c.a[2], c.b[2])) - 6); B.t.setAttribute("opacity", c.tv);
+      B.t.textContent = nf(Math.round(c.v*10)/10); });
+    if (now - t0 < 650 + D.length*60) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+$("m3").onclick = e => { const b = e.target.closest("[data-m]"); if (b) m3(b.dataset.m); };
+m3("e");
+
+const QUIZ = [["Was passiert, wenn eine Bank einen Kredit vergibt?", ["Es entsteht neues Geld auf dem Konto des Kunden", "Die Bank nimmt Geld von anderen Kunden weg", "Die Zentralbank druckt Scheine"], 0, "Die Bank verlängert beide Seiten ihrer Bilanz. So entsteht der größte Teil unseres Geldes."], ["Was passiert mit dem Geld, wenn ein Kredit zurückgezahlt wird?", ["Es wird gelöscht", "Es geht an die Zentralbank", "Es bleibt für immer"], 0, "Forderung und Guthaben verschwinden wieder."], ["Wie entstehen neue Bitcoin?", ["Nur beim Mining, nach festem Plan", "Durch Kredite", "Durch Beschluss einer Zentralbank"], 0, "Die Menge ist im Code festgelegt."]];
+Lern.quiz($("quiz"), "geldschoepfung", QUIZ, "../"); Lern.visit("geldschoepfung"); Lern.renderNext("geldschoepfung", "../");
+})();
+</script>
+</body>
+</html>

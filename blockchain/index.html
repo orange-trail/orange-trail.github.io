@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blockchain · Satsea</title>
+<meta name="description" content="Lernwelt: Was ist eine Blockchain und warum kann man nichts nachträglich ändern? Mit einer Beispiel-Kette und einer Kette zum Selbst-Manipulieren.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Blockchain · Satsea">
+<meta property="og:description" content="Fälsch einen Block und sieh, wie die Kette bricht.">
+<meta property="og:image" content="https://orange-trail.github.io/og/blockchain.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/blockchain/">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Blockchain": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+/* 1 · Echte Kette */
+.chain{display:flex;gap:0;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}
+.blk{flex:none;width:200px;background:linear-gradient(160deg,#2a3184,#171d52);border:3px solid #0d1230;border-radius:16px;padding:0 12px 10px;font-size:13px;box-shadow:5px 5px 0 #0d1230;overflow:hidden;margin:4px 0 6px}
+.blk.new{border-color:#f7931a;box-shadow:5px 5px 0 #0d1230,0 0 18px rgba(247,147,26,.45);animation:p-pop .5s both}
+.bt{display:flex;align-items:center;gap:6px;white-space:nowrap;margin:0 -12px 8px;padding:8px 12px;background:linear-gradient(90deg,#f7931a,#ffb04a);color:#2a1400;border-bottom:3px solid #0d1230} .bt span{font:800 12px var(--f-body)} .bt b{font:900 16px var(--f-display)} .bt em{margin-left:auto;font:900 11px var(--f-body);font-style:normal;background:#0d1230;color:#ffc94d;padding:2px 6px;border-radius:6px}
+.fill{position:relative;height:16px;border-radius:8px;background:#0d1230;margin-top:8px;overflow:hidden} .fill i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,#34d982 0 6px,#2bb56c 6px 12px)} .fill span{position:relative;display:block;text-align:center;font:800 11px/16px var(--f-body);color:#fff;text-shadow:0 1px 2px #000}
+.blk h3{margin:0 0 4px;font:900 15px var(--f-display);color:var(--btc)}
+.blk .r{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.blk .r b{color:var(--ink);font-weight:700}
+.blk .h{margin-top:6px;font:600 11px var(--f-code);word-break:break-all;color:var(--muted)}
+.blk .h i{font-style:normal;color:var(--gold)}
+.blk .h u{text-decoration:none;color:var(--bull);font-weight:800}
+.link{flex:none;width:40px;display:flex;align-items:center;justify-content:center} .link svg{width:40px;height:24px}
+.hint{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.hint b{color:var(--ink)}
+/* 2 · Manipulier-mich-Kette */
+.toy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.tb{position:relative;border:2px solid rgba(52,217,130,.5);border-radius:14px;padding:10px 12px 12px;background:rgba(52,217,130,.05);transition:border-color .2s, background .2s}
+.tb.bad{border-color:rgba(255,92,115,.7);background:rgba(255,92,115,.08)}
+.tb h3{margin:0 0 6px;font:900 15px var(--f-display);display:flex;justify-content:space-between;align-items:center}
+.tb h3 em{font-style:normal;font:800 12px var(--f-body);color:var(--bull)}
+.tb.bad h3 em{color:var(--bear)}
+.tb label{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+.tb input{width:100%;font:600 14px var(--f-body);padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink)}
+.tb .hx{font:600 11px var(--f-code);word-break:break-all;color:var(--muted);min-height:2.6em}
+.tb .hx i{font-style:normal;color:var(--gold);font-weight:800}
+.tb .hx.bad{color:var(--bear)}
+.tb .btn{width:100%;margin-top:10px;font-size:14px}
+.tb .tries{display:block;margin-top:6px;font:600 11px var(--f-num);color:var(--muted);text-align:center;min-height:1.4em}
+.toy + .hint{margin-top:12px}
+/* 3 · Hash-Probierfeld */
+.hash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
+.hash input{width:100%;font:600 16px var(--f-body);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink)}
+.hash .out{font:600 13px var(--f-code);word-break:break-all;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--gold)}
+@media (max-width:860px){ .toy{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ .toy{grid-template-columns:1fr} .hash{grid-template-columns:1fr} .blk{width:190px} .bt b{font-size:15px} }
+@keyframes p-pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Satsea</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Block</span>chain</h1>
+    <p class="lead">Eine Kette aus Blöcken, in der jeder Block den Fingerabdruck seines Vorgängers trägt. Ändert jemand etwas Altes, bricht alles danach. Probier es selbst aus.</p>
+  </div>
+
+  <!-- 1 · Die echte Kette -->
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">So hängen Bitcoin-Blöcke zusammen <span class="mode" id="mode">Verbinde …</span></h2>
+    <div class="chain" id="chain"></div>
+    <p class="hint">Jeder Block nennt den <b>Fingerabdruck (Hash)</b> seines Vorgängers, <span style="color:var(--bull);font-weight:800">grün</span> markiert. Die vielen <span style="color:var(--gold);font-weight:800">Nullen</span> am Anfang sind der Beweis für die Rechenarbeit der Miner.</p>
+  </section>
+
+  <!-- 2 · Manipulier mich -->
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Fälsch einen Block!</h2>
+    <p class="muted" style="margin:0">Ändere die Überweisung in Block 2, zum Beispiel auf „Anna → Ben: <b>200</b> BTC“. Ein Block ist nur gültig, wenn sein Hash mit <b style="color:var(--gold)">000</b> beginnt und er auf den Vorgänger passt. (Stark vereinfacht: Bei Bitcoin legt ein Zielwert die Schwierigkeit fest, das entspricht heute rund 19 Nullen.)</p>
+    <div class="toy" id="toy"></div>
+    <p class="hint" id="toyHint">Alle Blöcke sind gültig.</p>
+  </section>
+
+
+  <!-- 4 · Merksätze und Quiz -->
+  <section class="card" aria-labelledby="h4s">
+    <h2 id="h4s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Kette aus Blöcken</b><span>Jeder Block enthält Transaktionen und den <b>Hash des vorherigen Blocks</b>. So hängen alle zusammen, zurück bis zum ersten Block 2009.</span></div>
+      <div><b>Hash</b><span>Ein Fingerabdruck aus Daten. Gleiche Daten ergeben immer denselben Hash, <b>die kleinste Änderung</b> einen völlig anderen.</span></div>
+      <div><b>Proof of Work</b><span>Ein gültiger Block braucht einen Hash mit vielen Nullen. Den findet man nur durch <b>Milliarden Versuche</b>. Das ist die Arbeit der Miner.</span></div>
+      <div><b>Warum fälschungssicher?</b><span>Wer einen alten Block ändert, muss ihn und <b>alle danach</b> neu minen und dabei schneller sein als alle Miner der Welt zusammen.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b>Vertiefen:</b> <a href="../merkle/">Merkle-Baum</a> <span class="muted">(wie tausende Zahlungen in einen Hash passen)</span></p></section>
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Die Kette oben ist ein Beispiel; echte Blöcke z. B. auf <a href="https://mempool.space">mempool.space</a>. Die Übungskette rechnet echtes SHA-256 direkt in deinem Browser, mit viel leichterer Schwierigkeit (3 Nullen statt rund 19 bei Bitcoin).</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=90"></script>
+<script>
+/* =====================================================================
+   BLOCKCHAIN – Lernwelt von Satsea
+   1) Die letzten echten Blöcke von mempool.space als Kette.
+   2) Übungskette mit echtem SHA-256: Daten ändern, Kette bricht, neu minen.
+   3) Hash-Probierfeld.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("de-DE");
+
+const sha256 = Lern.sha256;   // gemeinsamer SHA-256 aus lern.js
+// Hash mit hervorgehobenen führenden Nullen
+const zeros = hx => { const m = hx.match(/^0*/)[0].length; return `<i>${hx.slice(0, m)}</i>${hx.slice(m)}`; };
+
+// ---------- 1 · Echte Kette ----------
+function chainHTML(bl, live){
+  return bl.map((b, i) => {
+    const ago = Math.max(0, Math.round((Date.now()/1000 - b.timestamp)/60)), last = i === bl.length - 1;
+    const prev = b.previousblockhash || "", tail = s => s.slice(-6), full = Math.min(100, Math.round((b.weight || 3.99e6)/4e6*100));
+    const prevHtml = i ? `${prev.slice(0, 6)}…<u>${tail(prev)}</u>` : `${prev.slice(0, 6)}…${tail(prev)}`;
+    const own = `${zeros(b.id.slice(0, 22))}…<u>${tail(b.id)}</u>`, pool = b.extras && b.extras.pool && b.extras.pool.name;
+    return (i ? `<div class="link" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h36" stroke="#34d982" stroke-width="3" stroke-dasharray="4 4"/><rect x="8" y="5" width="14" height="14" rx="7" fill="none" stroke="#f7931a" stroke-width="3"/><rect x="18" y="5" width="14" height="14" rx="7" fill="none" stroke="#ffc94d" stroke-width="3"/></svg></div>` : "")
+      + `<div class="blk ${last ? "new" : ""}"><div class="bt"><b>Block ${fmt(b.height)}</b>${last ? `<em>${live ? "NEU" : "DEMO"}</em>` : ""}</div>
+      <div class="r"><span>vor</span><b>${ago} Min</b></div><div class="r"><span>Zahlungen</span><b>${fmt(b.tx_count)}</b></div>${pool ? `<div class="r"><span>Miner</span><b>${pool}</b></div>` : ""}
+      <div class="fill" title="So voll ist der Block"><i style="width:${full}%"></i><span>${full} % voll</span></div>
+      <div class="h">Vorgänger: ${prevHtml}</div><div class="h">Hash: ${own}</div></div>`;
+  }).join("");
+}
+async function loadChain(){
+  let bl, live = true;
+  try { bl = (await (await fetch(Lern.api("v1/blocks"))).json()).slice(0, 6).reverse(); if (!bl.length) throw 0; }
+  catch(e){ live = false;   // Beispiel-Kette, damit man das Prinzip trotzdem sieht
+    const H = h => "00000000000000000002" + sha256("blk" + h).slice(0, 44); const gap = [11, 4, 17, 8, 13, 6]; let t = Date.now()/1000 - 60*gap.slice(1).reduce((a, b) => a + b, 0) - 180;   // neuester Block vor 3 Min.
+    bl = Array.from({length: 6}, (_, i) => { const h = Math.round(Lern.height()/1000)*1000 - 5 + i; t += i ? 60*gap[i] : 0; return {height: h, id: H(h), previousblockhash: H(h - 1), timestamp: t, tx_count: 2800 + (i * 937) % 1900, weight: 3.6e6 + (i * 71e3) % 4e5}; }); }
+  $("mode").className = "mode " + (live ? "live" : "demo"); $("mode").textContent = live ? "Live" : "Beispielwerte";
+  $("chain").innerHTML = chainHTML(bl, live);
+  const c = $("chain"); c.scrollLeft = c.scrollWidth;
+}
+
+// ---------- 2 · Übungskette ----------
+const DIFF = "000";
+const toy = [
+  {data: "Anna → Ben: 2 BTC"}, {data: "Ben → Cem: 1 BTC"}, {data: "Cem → Dana: 0,5 BTC"}, {data: "Dana → Emil: 0,2 BTC"},
+].map((b, i) => Object.assign(b, {nr: i + 1, nonce: 0, prev: "", hash: ""}));
+const blockHash = b => sha256(b.nr + "|" + b.prev + "|" + b.data + "|" + b.nonce);
+function relink(){
+  // Vorgänger-Hashes durchreichen und Gültigkeit prüfen
+  let ok = true, firstBad = 0;
+  toy.forEach((b, i) => {
+    b.prev = i ? toy[i - 1].hash : "0".repeat(64);
+    b.hash = blockHash(b);
+    b.valid = ok && b.hash.startsWith(DIFF);
+    if (!b.valid && ok){ ok = false; firstBad = b.nr; }
+  });
+  return firstBad;
+}
+function mineSync(b){ b.nonce = 0; b.prev = b.nr > 1 ? toy[b.nr - 2].hash : "0".repeat(64); while (!(b.hash = blockHash(b)).startsWith(DIFF)) b.nonce++; }
+toy.forEach(mineSync);   // Startkette ist gültig
+let totalTries = 0;
+function renderToy(){
+  const bad = relink();
+  toy.forEach(b => {
+    const el = $("tb" + b.nr);
+    el.classList.toggle("bad", !b.valid);
+    el.querySelector("em").textContent = b.valid ? "✓ gültig" : "✗ ungültig";
+    el.querySelector(".pv").innerHTML = `Vorgänger: ${b.prev.slice(0, 10)}…`;
+    const hx = el.querySelector(".hx"); hx.innerHTML = "Hash: " + zeros(b.hash.slice(0, 22)) + "…"; hx.classList.toggle("bad", !b.hash.startsWith(DIFF));
+    el.querySelector(".nc").textContent = "Nonce: " + fmt(b.nonce);
+  });
+  $("toyHint").innerHTML = !bad ? (totalTries ? `<b>Geschafft!</b> Die Kette ist wieder gültig. Du hast dafür <b>${fmt(totalTries)} Versuche</b> gebraucht, das echte Netzwerk schafft über <b>eine Trilliarde pro Sekunde</b>, und jeder echte Block braucht viel mehr Nullen.` : "Alle Blöcke sind gültig.")
+    : `<b style="color:var(--bear)">Ab Block ${bad} ist die Kette kaputt.</b> Dein geänderter Block hat einen neuen Hash, darum passen alle Blöcke danach nicht mehr. Drück bei jedem roten Block auf „Neu minen“, um die Fälschung zu reparieren.`;
+}
+// Minen in Schritten, damit die Seite flüssig bleibt und man die Versuche hochzählen sieht
+function mine(b, btn){
+  btn.disabled = true; b.nonce = 0; b.prev = b.nr > 1 ? toy[b.nr - 2].hash : "0".repeat(64);
+  const tr = $("tb" + b.nr).querySelector(".tries");
+  const step = () => {
+    for (let i = 0; i < 1500; i++){ b.hash = blockHash(b); totalTries++; if (b.hash.startsWith(DIFF)){ btn.disabled = false; tr.textContent = `gefunden nach ${fmt(b.nonce + 1)} Versuchen`; renderToy(); return; } b.nonce++; }
+    tr.textContent = `${fmt(b.nonce)} Versuche …`; $("tb" + b.nr).querySelector(".nc").textContent = "Nonce: " + fmt(b.nonce);
+    requestAnimationFrame(step);
+  };
+  step();
+}
+$("toy").innerHTML = toy.map(b => `<div class="tb" id="tb${b.nr}"><h3>Block ${b.nr} <em></em></h3>
+  <label for="d${b.nr}">Überweisung</label><input id="d${b.nr}" value="${b.data}">
+  <label>Beweis</label><div class="hx"></div><div class="hx pv"></div><div class="hx nc"></div>
+  <button class="btn" type="button" id="m${b.nr}">⛏ Neu minen</button><span class="tries"></span></div>`).join("");
+toy.forEach(b => {
+  $("d" + b.nr).addEventListener("input", e => { b.data = e.target.value; $("tb" + b.nr).querySelector(".tries").textContent = ""; renderToy(); });
+  $("m" + b.nr).addEventListener("click", e => mine(b, e.target));
+});
+
+
+// ---------- Quiz ----------
+const QUIZ = [
+  ["Was steht in jedem Bitcoin-Block, das ihn mit der Kette verbindet?", ["Der Name des Miners", "Der Hash des vorherigen Blocks", "Das Datum der Halving-Uhr"], 1, "Jeder Block enthält den Fingerabdruck (Hash) seines Vorgängers. Ändert sich der Vorgänger, passt der Verweis nicht mehr."],
+  ["Du änderst in einem Text nur einen einzigen Buchstaben. Was passiert mit dem SHA-256-Hash?", ["Er ändert sich an einer Stelle", "Er bleibt gleich", "Er sieht komplett anders aus"], 2, "Das ist die wichtigste Eigenschaft einer Hash-Funktion: Die kleinste Änderung ergibt einen völlig anderen Fingerabdruck."],
+  ["Warum kann man einen alten Bitcoin-Block praktisch nicht fälschen?", ["Weil er verschlüsselt ist", "Weil man ihn und alle folgenden Blöcke neu minen und schneller als alle Miner sein müsste", "Weil die Regierung ihn schützt"], 1, "Jede Fälschung verlangt das Neu-Minen der ganzen Kette ab diesem Block, gegen die Rechenleistung des gesamten Netzwerks. Das ist nicht zu schaffen."],
+];
+Lern.quiz($("quiz"), "blockchain", QUIZ, "../"); Lern.visit("blockchain"); Lern.renderNext("blockchain", "../");
+
+renderToy(); loadChain(); setInterval(loadChain, 60000);
+})();
+</script>
+</body>
+</html>

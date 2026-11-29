@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hebel-Falle · Satsea</title>
+<meta name="description" content="Lernwelt: Hebel und Liquidation. Teste an einem typischen Kursverlauf, wie schnell eine gehebelte Wette alles verliert.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hebel-Falle · Satsea">
+<meta property="og:description" content="Lernwelt: Hebel und Liquidation. Teste an einem typischen Kursverlauf, wie schnell eine gehebelte Wette alles verliert.">
+<meta property="og:image" content="https://orange-trail.github.io/og/hebel.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/hebel/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Hebel": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ctl label{display:block;font-size:13px;color:var(--muted)} .ctl .row{display:flex;align-items:center;gap:10px} .ctl .row input{flex:1}
+.ctl .row b{font:800 22px var(--f-num);min-width:4.5ch;text-align:right}
+.seg{display:flex;gap:6px;margin-top:4px} .seg .btn{flex:1;padding:9px 6px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.facts div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .facts b{display:block;font:700 16px var(--f-num);color:var(--ink)}
+.facts .liq b{color:var(--bear)}
+svg.ch{width:100%;height:auto;display:block;margin-top:12px}
+.res{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5;min-height:1.5em}
+.res strong{display:block;font-size:20px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+table.t{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.t th,.t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left} .t th{color:var(--muted);font-weight:600;font-size:12px}
+.t td b{font-family:var(--f-num)} .t tr.x td{color:var(--bear)} .t tr.x td:last-child::after{content:"";display:inline-block;width:1.15em;height:1.15em;margin-left:.3em;vertical-align:-.22em;background:url(../e/1f4a5.svg) center/contain no-repeat}
+@media (max-width:620px){ .ctl{grid-template-columns:1fr} }
+.stop{border-color:rgba(255,92,115,.6);background:linear-gradient(rgba(255,92,115,.1),transparent)} .stopg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stopg div{border-radius:14px;border:1px solid rgba(255,92,115,.35);background:rgba(0,0,0,.18);padding:12px;font-size:14px;color:var(--muted);line-height:1.5} .stopg div > b:first-child{display:block;font:900 15px var(--f-display);color:#ff9aa8;margin-bottom:4px} .stopg a{color:var(--gold)}
+@media (max-width:620px){ .stopg{grid-template-columns:1fr} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body data-nogl="Gebühr">
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Satsea</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Hebel</span>-Falle</h1>
+    <p class="lead">Mit <b>Hebel</b> wettest du mit geliehenem Geld. Gewinne werden größer, aber schon eine kleine Bewegung in die falsche Richtung, und dein Einsatz ist <b>komplett weg</b>.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Teste eine Wette <span class="mode" id="mode">Beispielverlauf</span></h2>
+    <div class="idea">Du setzt <b>100 $</b>. Mit Hebel 10 wettest du so, als hättest du 1.000 $. Fällt der Kurs aber um knapp <b>10 %</b>, ist dein Einsatz fast aufgebraucht. Die Börse schließt die Wette dann sofort, meist schon etwas vorher: <b>Liquidation</b>.</div>
+    <div class="ctl">
+      <div><label for="lev">Hebel</label><div class="row"><input id="lev" type="range" min="1" max="100" value="10"><b id="levV" class="num">10×</b></div></div>
+      <div><label>Du wettest, dass Bitcoin …</label><div class="seg" id="dir"><button class="btn ghost" data-d="1" type="button" aria-pressed="true">📈 steigt (Long)</button><button class="btn ghost" data-d="-1" type="button" aria-pressed="false">📉 fällt (Short)</button></div></div>
+    </div>
+    <div class="facts">
+      <div>Du setzt<b class="num">100 $</b></div>
+      <div>Du bewegst<b class="num" data-hold id="fPos">–</b></div>
+      <div class="liq">Weg bei<b class="num" data-hold id="fLiq">–</b></div>
+    </div>
+    <div class="acts"><button class="btn" id="go" type="button">▶ Wette starten</button></div>
+    <svg class="ch" id="ch" viewBox="0 0 500 200" aria-hidden="true"></svg>
+    <div class="res" id="res" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Wie viel Bewegung verträgt welcher Hebel?</h2>
+    <p class="muted" style="margin:0" id="swing">Bitcoin schwankt stark. Zeilen in Rot wären schon bei der Schwankung eines ganz normalen Tages <b>liquidiert</b> worden.</p>
+    <table class="t" id="tab"></table>
+  </section>
+
+  <section class="card stop" aria-labelledby="hXs">
+    <h2 id="hXs">🛑 Unser klarer Rat: Finger weg!</h2>
+    <div class="stopg">
+      <div><b>Die meisten verlieren</b>Anbieter von Hebel-Produkten (CFDs) müssen in der EU offenlegen, wie viele Kunden Geld verlieren: meist <b>70 bis 80 %</b> und mehr.</div>
+      <div><b>Die Börse gewinnt immer</b>Sie verdient an Gebühren und Zinsen, oft auch an <b>Liquidationen</b>. Je mehr du handelst, desto mehr verdient sie.</div>
+      <div><b>Bitcoin schwankt zu stark</b>Bewegungen von 10 % an einem Tag sind normal. Bei Hebel 10 ist dein Geld dann <b>komplett weg</b>, auch wenn der Kurs danach wieder steigt.</div>
+      <div><b>Besser so</b>Kauf echte Bitcoin, zahl sie in deine eigene Wallet aus und spare regelmäßig, zum Beispiel mit einem <a href="../sparplan/">Sparplan</a>. Ohne Hebel kannst du nie mehr verlieren als deinen Einsatz, und du kannst warten.</div>
+    </div>
+  </section>
+
+<section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Hebel = Lupe</b><span>Hebel vergrößert <b>Gewinne und Verluste</b>. Bei 10× reichen schon gut 9 % Minus: alles weg.</span></div>
+      <div><b>Liquidation</b><span>Ist dein Einsatz aufgebraucht, verkauft die Börse <b>automatisch</b>. Kein Warten auf Erholung.</span></div>
+      <div><b>Gebühren fressen mit</b><span>Gehebelte Positionen kosten <b>laufend Zinsen</b> (Funding). Das Halten wird teuer.</span></div>
+      <div><b>Die meisten verlieren</b><span>Ein Großteil der Hebel-Händler verliert Geld. Bitcoin <b>ohne Hebel</b> kann nie liquidiert werden.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p><a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors">ESMA: Beschränkung von CFDs (Pflicht-Warnhinweis mit Verlustquote)</a>; Der Kursverlauf ist ein Beispiel über 3 Tage mit einem Rutsch nach unten und einem nach oben, wie er bei Bitcoin immer wieder vorkommt. Vereinfachte Rechnung: Liquidation, wenn vom Einsatz nur noch ein Mindestpuffer von 0,5 % der Position übrig ist (Maintenance Margin). Gebühren und Funding sind nicht eingerechnet. Jede Börse hat eigene Regeln, mit Gebühren wird oft noch früher liquidiert.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung. Hebel-Handel kann zum Totalverlust führen.</p>
+</div>
+
+<script src="../lern.js?v=90"></script>
+<script>
+/* =====================================================================
+   HEBEL-FALLE – Lernwelt von Satsea
+   Gehebelte Wette über echte Stundenkurse der letzten 3 Tage abspielen.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const usd = v => Math.round(v).toLocaleString("de-DE") + " $";
+const pct = v => v.toLocaleString("de-DE", {maximumFractionDigits: 1}) + " %";
+let C = [], live = false, lev = 10, dir = 1, timer = 0;   // C: [Tief, Hoch, Schluss] je Stunde, älteste zuerst
+
+// Liquidations-Kurs: Die Börse schließt schon, bevor der Einsatz ganz weg ist (Mindestpuffer „Maintenance Margin“, hier 0,5 % der Position)
+const MM = .005, mv = l => Math.max(0, 1/l - MM), liqAt = (entry, l, d) => entry*(1 - d*mv(l));
+function facts(){
+  lev = +$("lev").value; $("levV").textContent = lev + "×";
+  $("fPos").textContent = usd(100*lev);
+  $("fLiq").textContent = lev === 1 && dir === 1 ? "nie" : (dir === 1 ? "−" : "+") + pct(100*mv(lev));
+}
+function chart(upto, entry, liq){
+  const seg = C.slice(0, upto + 1), all = C.flatMap(c => [c[0], c[1]]).concat(liq > 0 ? [liq] : []);
+  const lo = Math.min(...all)*.998, hi = Math.max(...all)*1.002, X = k => 10 + k/(C.length - 1)*480, Y = v => 190 - (v - lo)/(hi - lo)*180;
+  let s = "";
+  if (liq > 0 && liq > lo && liq < hi) s += `<line x1="10" x2="490" y1="${Y(liq).toFixed(1)}" y2="${Y(liq).toFixed(1)}" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6 5"/><text x="488" y="${(Y(liq) - 5).toFixed(1)}" fill="#e74c3c" font-size="12" text-anchor="end">Liquidation</text>`;
+  s += `<line x1="10" x2="490" y1="${Y(entry).toFixed(1)}" y2="${Y(entry).toFixed(1)}" stroke="#9aa2d6" stroke-width="1" stroke-dasharray="3 4"/>`;
+  s += `<polyline points="${seg.map((c, k) => X(k).toFixed(1) + "," + Y(c[2]).toFixed(1)).join(" ")}" fill="none" stroke="#f7931a" stroke-width="2.5"/>`;
+  $("ch").innerHTML = s;
+}
+// Wette Stunde für Stunde abspielen
+$("go").onclick = () => {
+  clearInterval(timer);
+  const entry = C[0][2], liq = lev === 1 && dir === 1 ? 0 : liqAt(entry, lev, dir);
+  let k = 0;
+  $("res").className = "res"; $("res").textContent = "Läuft …";
+  timer = setInterval(() => {
+    k++; const [l, h, c] = C[k], hit = liq > 0 && (dir === 1 ? l <= liq : h >= liq);
+    chart(k, entry, liq);
+    const pnl = 100*lev*dir*(c - entry)/entry;
+    if (hit){ clearInterval(timer); $("res").className = "res bad"; $("res").innerHTML = `<strong>💥 Liquidiert nach ${k} Stunde${k > 1 ? "n" : ""}</strong>Der Kurs hat die rote Linie berührt. Deine 100 $ sind weg, auch wenn er sich danach vielleicht erholt hat.`; return; }
+    $("res").innerHTML = `Stunde ${k} von ${C.length - 1}: Wert deiner Wette <b class="num">${usd(100 + pnl)}</b>`;
+    if (k >= C.length - 1){ clearInterval(timer); const ok = pnl >= 0;
+      $("res").className = "res " + (ok ? "ok" : "bad");
+      $("res").innerHTML = `<strong>${ok ? "Überlebt: " + usd(100 + pnl) : "Überlebt, aber im Minus: " + usd(100 + pnl)}</strong>${ok ? "Glück gehabt. Probier einen höheren Hebel oder die andere Richtung." : "Nicht liquidiert, aber Geld verloren."} ${lev > 1 ? `Ohne Hebel hättest du ${usd(100 + 100*dir*(c - entry)/entry)}.` : "Ohne Hebel schwankt dein Geld nur so stark wie Bitcoin selbst."}`; }
+  }, 2400/C.length);
+};
+
+// Tabelle: Wie weit darf der Kurs laufen? Rot, wenn die Schwankung eines Tages gereicht hätte
+function table(){
+  // Live: echte letzte 24 Stunden. Beispiel: ein typischer ruhiger Tag (rund 3,5 % Spanne), nicht die Achterbahn oben
+  const d = C.slice(-25), P = C[C.length - 1][2], hi = live ? Math.max(...d.map(c => c[1])) : P*1.015, lo = live ? Math.min(...d.map(c => c[0])) : P*.98, sw = (hi - lo)/lo*100;
+  $("swing").innerHTML = `${live ? "In den letzten 24 Stunden lag Bitcoin" : "An einem typischen Tag (Beispiel) liegt Bitcoin"} zwischen ${usd(lo)} und ${usd(hi)}, also <b>${pct(sw)}</b> Schwankung. Die roten Hebel ${live ? "wären dabei schon" : "würden dabei schon"} <b>liquidiert</b>${live ? " worden" : ""}.`;
+  $("tab").innerHTML = `<tr><th>Hebel</th><th>Aus 100 $ werden</th><th>Alles weg bei</th></tr>` + [1, 2, 5, 10, 25, 50, 100].map(l =>
+    `<tr class="${l > 1 && 100*mv(l) <= sw ? "x" : ""}"><td><b>${l}×</b></td><td>${usd(100*l)} Wette</td><td>${l === 1 ? "nie" : pct(100*mv(l)) + " Bewegung"}</td></tr>`).join("");
+}
+
+// Echte Stundenkurse von Coinbase, sonst ein Beispielverlauf
+async function load(){
+  try {
+    const j = await (await fetch(Lern.api("candles/BTC-USD/3600"))).json();
+    if (!Array.isArray(j) || j.length < 30) throw 0;
+    C = j.slice(0, 73).reverse().map(c => [c[1], c[2], c[4]]); live = true;
+  } catch(e){
+    // Beispiel „Achterbahn“ über 3 Tage: erst −11,5 %, dann +11,5 %, am Ende fast wieder am Start.
+    // So wird ein 10×-Hebel in JEDER Richtung liquidiert, während man ohne Hebel kaum etwas verliert.
+    let sd = 7; const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647; C = [];   // fester Zufall: jedes Mal derselbe Verlauf
+    const K = [[0, 1], [10, .99], [24, .885], [34, .95], [46, 1.02], [56, 1.115], [64, 1.045], [72, 1.005]];
+    const at = k => { let i = 0; while (K[i + 1][0] < k) i++; const [x0, y0] = K[i], [x1, y1] = K[i + 1], t = (k - x0)/(x1 - x0); return y0 + (y1 - y0)*t*t*(3 - 2*t); };
+    let p = 1;
+    for (let k = 0; k < 73; k++){ const c = k ? at(k)*(1 + (rnd() - .5)*.004) : 1; C.push([Math.min(p, c)*(1 - rnd()*.002), Math.max(p, c)*(1 + rnd()*.002), c]); p = c; }
+    const f = Lern.PRICE.USD/p; C = C.map(c => c.map(v => v*f));
+  }
+  $("mode").className = "mode " + (live ? "live" : "demo"); $("mode").textContent = live ? "Live" : "Beispielwerte";
+  facts(); chart(0, C[0][2], 0); table();
+}
+$("lev").addEventListener("input", facts);
+$("dir").onclick = e => { const b = e.target.closest("button"); if (!b) return; dir = +b.dataset.d; [...$("dir").children].forEach(x => x.setAttribute("aria-pressed", x === b)); facts(); };
+load();
+
+const QUIZ = [
+  ["Du setzt 100 $ mit Hebel 20 auf steigende Kurse. Ab welchem Minus ist ungefähr alles weg?", ["20 %", "5 %", "50 %"], 1, "100 % geteilt durch 20 = 5 %. Wegen des Mindestpuffers schließt die Börse sogar schon etwas früher. Ein normaler Tag kann so eine Bewegung bringen."],
+  ["Was passiert bei einer Liquidation?", ["Die Börse wartet, bis der Kurs sich erholt", "Die Börse schließt die Wette automatisch, dein Einsatz ist weg", "Du bekommst eine Mahnung"], 1, "Ist der Einsatz aufgebraucht, schließt die Börse sofort. Eine spätere Erholung hilft dir nicht mehr."],
+  ["Wer kann nie liquidiert werden?", ["Wer mit Hebel 2 handelt", "Wer Bitcoin ohne Hebel kauft und selbst verwahrt", "Wer nur nachts handelt"], 1, "Ohne geliehenes Geld gibt es nichts zu liquidieren. Der Kurs kann fallen, aber deine Bitcoin bleiben deine."],
+];
+Lern.quiz($("quiz"), "hebel", QUIZ, "../"); Lern.visit("hebel"); Lern.renderNext("hebel", "../");
+})();
+</script>
+</body>
+</html>
