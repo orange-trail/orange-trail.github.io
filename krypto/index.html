@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coin-Check · Orange Trail</title>
+<meta name="description" content="Lernwelt: Was Bitcoin von Tausenden anderen Coins unterscheidet. Sechs Fragen, mit denen du jeden Coin prüfen kannst.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coin-Check · Orange Trail">
+<meta property="og:description" content="Lernwelt: Was Bitcoin von Tausenden anderen Coins unterscheidet. Sechs Fragen, mit denen du jeden Coin prüfen kannst.">
+<meta property="og:image" content="https://orange-trail.github.io/og/krypto.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/krypto/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Bitcoin vs. Krypto": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 19px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pick .btn{height:auto;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;gap:2px} .pick .btn small{white-space:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.pick .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
+.pitch{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);font-size:15px;line-height:1.5;font-style:italic}
+table.c{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.c th,.c td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} .c th{font-size:12px;color:var(--muted);font-weight:600}
+.c td:nth-child(2),.c td:nth-child(3){text-align:center;white-space:nowrap;width:5.5em} .c .y{color:var(--bull);font-weight:800} .c .n{color:var(--bear);font-weight:800}
+.c small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sc{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5} .sc.bad{border-color:var(--bear)} .sc.warn{border-color:var(--gold)}
+.sc strong{display:block;font-size:18px}
+@media (max-width:620px){ .kv,.pick{grid-template-columns:1fr} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Coin</span>-Check</h1>
+    <p class="lead">Jeder kann in fünf Minuten einen eigenen Coin erstellen. Darum gibt es Zehntausende davon. Was macht Bitcoin anders? Mit <b>sechs Fragen</b> kannst du jeden Coin selbst prüfen.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Bitcoin und der Rest <span class="mode" id="mode">Verbinde …</span></h2>
+    <div class="kv">
+      <div>Kryptowährungen gelistet<b class="num" id="kN">–</b></div>
+      <div>Anteil von Bitcoin am Gesamtwert<b class="num g" id="kD">–</b></div>
+      <div>Bitcoin läuft seit<b class="num" id="kY">–</b></div>
+    </div>
+    <p class="note">Nicht jeder andere Coin ist gleich: Manche haben eigene sinnvolle Zwecke, andere sind reine Spekulation. Die Kriterien unten helfen dir, <b>jeden einzelnen</b> Coin selbst zu prüfen, statt alle über einen Kamm zu scheren.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Prüf einen Coin</h2>
+    <div class="idea">Wähle einen <b>ausgedachten</b> Coin, so wie er dir in Werbung oder Social Media begegnen könnte. Die Tabelle vergleicht ihn mit Bitcoin.</div>
+    <div class="pick" id="pick"></div>
+    <div class="pitch" id="pitch"></div>
+    <table class="c" id="tab"></table>
+    <div class="sc" id="sc"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Kein Gründer-Vorteil</b><span>Bitcoin hat keine Firma, keinen Gründer im Hintergrund und <b>keine Vorab-Coins</b> für Insider.</span></div>
+      <div><b>Feste Regeln</b><span>21 Millionen, für immer. Bei vielen Coins kann ein Team die Menge oder Regeln <b>einfach ändern</b>.</span></div>
+      <div><b>Andere Ziele</b><span>Manche Projekte wollen etwas anderes, z. B. Programme auf der Blockchain. <b>Anders heißt nicht automatisch Betrug</b>, aber auch nicht automatisch gut.</span></div>
+      <div><b>Rendite-Versprechen = Warnsignal</b><span>Wer dir hohe Gewinne <b>verspricht</b>, will meistens dein Geld.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Anzahl der Kryptowährungen und Bitcoin-Anteil gerundet, Stand 15.11.2026 (öffentliche Marktübersichten). Die drei Beispiel-Coins sind frei erfunden. Ähnlichkeiten mit echten Projekten sind gewollt typisch, aber nicht auf einzelne bezogen.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   COIN-CHECK – Lernwelt von Orange Trail
+   Live: Anzahl Coins und Bitcoin-Anteil. Vergleich: 3 erfundene Coins vs. Bitcoin anhand von 6 Fragen.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const Q = [
+  ["Kein Chef und keine Firma, die bestimmt?", "Kann jemand allein entscheiden?"],
+  ["Fairer Start ohne Vorab-Coins für Gründer?", "Haben Insider vorher viele Coins bekommen?"],
+  ["Feste Menge, die niemand ändern kann?", "Kann das Team neue Coins erzeugen?"],
+  ["Tausende unabhängige Nodes weltweit?", "Laufen nur wenige Server?"],
+  ["Viele Jahre ohne große Ausfälle?", "Wie lange gibt es das schon?"],
+  ["Keine Rendite-Versprechen?", "Wird mit Gewinnen geworben?"],
+];
+// Erfundene Coins: [Name, Untertitel, Werbetext, Antworten je Frage: [ok?, Erklärung]]
+const C = [
+  ["🚀 MoonToken", "Hype-Coin aus Social Media", "„MoonToken geht 1000x! Nur noch heute günstig. Unser Team hat Großes vor!“",
+    [[0, "Ein Team steuert alles."], [0, "Das Team hält 40 % aller Coins."], [0, "Neue Coins per Knopfdruck möglich."], [0, "Läuft auf Servern der Firma."], [0, "Seit 3 Monaten."], [0, "„1000x“ wird versprochen."]]],
+  ["🏢 MegaChain", "Firmen-Projekt mit großem Plan", "„MegaChain ist schneller und günstiger als Bitcoin. Unsere Stiftung entwickelt die Zukunft des Internets.“",
+    [[0, "Eine Stiftung entscheidet über Updates."], [0, "20 % gingen vorab an Gründer und Investoren."], [0, "Die Menge wurde schon zweimal geändert."], [1, "Einige Tausend Nodes."], [1, "Seit 7 Jahren."], [1, "Keine direkten Versprechen."]]],
+  ["🐸 LOLcoin", "Meme-Coin aus Spaß", "„LOLcoin ist einfach lustig. Kein Plan, nur Vibes. 1 Billiarde Coins für alle!“",
+    [[1, "Kein Team, wurde einfach gestartet."], [0, "Der Erfinder kaufte am Anfang 30 % für fast nichts."], [0, "Keine echte Grenze, es kommen immer mehr dazu."], [0, "Kaum eigene Nodes."], [0, "Seit einem Jahr."], [1, "Verspricht nichts."]]],
+];
+const BTC = [[1, "Satoshi ist verschwunden, niemand bestimmt."], [1, "Alle mussten von Anfang an minen."], [1, "21 Millionen, festgeschrieben."], [1, "Rund 20.000 erreichbare Nodes."], [1, "Seit 2009."], [1, "Verspricht nichts."]];
+function show(i){
+  const [n, , pitch, ans] = C[i];
+  [...$("pick").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  $("pitch").textContent = pitch;
+  $("tab").innerHTML = `<tr><th>Frage</th><th>₿ Bitcoin</th><th>${n}</th></tr>` + Q.map(([q], k) =>
+    `<tr><td>${q}<small>${n.replace(/^\S+ /, "")}: ${ans[k][1]}</small></td><td class="y">✓</td><td class="${ans[k][0] ? "y" : "n"}">${ans[k][0] ? "✓" : "✗"}</td></tr>`).join("");
+  const bad = ans.filter(a => !a[0]).length;
+  $("sc").className = "sc " + (bad >= 4 ? "bad" : "warn");
+  $("sc").innerHTML = `<strong>${bad} von 6 Warnsignalen</strong>${bad >= 5 ? "Finger weg. So sehen viele Projekte aus, bei denen am Ende nur die Gründer verdienen." : bad >= 3 ? "Viele Fragezeichen. Hier vertraust du Menschen, nicht Regeln." : "Weniger Warnsignale, aber trotzdem ein anderes Versprechen als Bitcoin."} Bitcoin besteht alle 6.`;
+}
+$("pick").innerHTML = C.map(([n, s]) => `<button class="btn ghost" type="button">${n}<small>${s}</small></button>`).join("");
+$("pick").onclick = e => { const b = e.target.closest("button"); if (b) show([...$("pick").children].indexOf(b)); };
+show(0);
+
+// Live: wie viele Coins gibt es, welchen Anteil hat Bitcoin?
+const age = () => { const d = (Date.now() - Date.UTC(2009, 0, 3))/3.156e10; return Math.floor(d) + " Jahren"; };
+$("kY").textContent = age();
+fetch(Lern.api("global")).then(r => r.json()).then(j => {
+  const d = j.data; if (!d) throw 0;
+  $("kN").textContent = d.active_cryptocurrencies.toLocaleString("de-DE");
+  $("kD").textContent = d.market_cap_percentage.btc.toLocaleString("de-DE", {maximumFractionDigits: 1}) + " %";
+  $("mode").className = "mode live"; $("mode").textContent = "Live";
+}).catch(() => { $("kN").textContent = "über 15.000"; $("kD").textContent = "etwa 60 %"; $("mode").className = "mode demo"; $("mode").textContent = "Schätzung"; });
+
+const QUIZ = [
+  ["Warum gibt es so viele Kryptowährungen?", ["Weil jeder mit wenig Aufwand einen eigenen Coin erstellen kann", "Weil Bitcoin sie alle erstellt hat", "Weil jedes Land einen braucht"], 0, "Einen Coin zu kopieren oder neu zu starten ist einfach. Ein Netz aufzubauen, dem Menschen weltweit vertrauen, ist sehr schwer."],
+  ["Was ist ein typisches Warnsignal bei einem neuen Coin?", ["Er ist Open Source", "Das Team hält vorab einen großen Teil aller Coins", "Er hat eine Webseite"], 1, "Wenn Gründer vorab viele Coins haben, können sie später teuer an Neueinsteiger verkaufen."],
+  ["Was unterscheidet Bitcoin am stärksten von den meisten anderen Coins?", ["Die Farbe des Logos", "Kein Chef, fairer Start und eine Menge, die niemand ändern kann", "Er ist der schnellste"], 1, "Bitcoin hat keine Firma, keine Vorab-Coins und feste Regeln. Das ist sein Kern, nicht Geschwindigkeit."],
+];
+Lern.quiz($("quiz"), "krypto", QUIZ, "../"); Lern.visit("krypto"); Lern.renderNext("krypto", "../");
+})();
+</script>
+</body>
+</html>

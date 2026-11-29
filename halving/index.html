@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knappheit &amp; Halving · Orange Trail</title>
+<meta name="description" content="Lernwelt: Warum es nur 21 Millionen Bitcoin gibt und die Belohnung alle 4 Jahre halbiert wird. Mit Live-Countdown zum nächsten Halving.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Knappheit &amp; Halving · Orange Trail">
+<meta property="og:description" content="Live-Countdown zum nächsten Bitcoin-Halving und warum es nur 21 Millionen gibt.">
+<meta property="og:image" content="https://orange-trail.github.io/og/halving.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/halving/">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Knappheit & Halving": gleiche Farben und Schriften wie das Spiel. Nur Systemschriften, keine Cookies, kein Tracking. */
+
+/* 1 · Halving-Uhr */
+.clock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{position:relative;width:min(240px,52vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cd{grid-column:1/-1;margin:14px 0 0;text-align:center} .cd span{display:block;font-size:13px;color:var(--muted)} .cd small{display:block;margin-top:6px;font-size:12px;color:var(--muted)} .cd b{font:800 clamp(20px,6.4vw,28px) var(--f-num);letter-spacing:.02em;color:var(--gold)} .cd b i{font-style:normal;font-size:.55em;color:var(--muted);margin:0 .35em 0 .1em}
+.pop{animation:hpop .7s cubic-bezier(.3,1.6,.5,1)} @keyframes hpop{0%{transform:scale(1.35);color:#ffc94d}100%{transform:none}}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .in b{font:600 clamp(26px,6vw,36px) var(--f-num);line-height:1}
+.ring .in small{color:var(--muted);font-size:12px;margin-top:4px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kv small{display:block;font-size:12px;color:var(--muted)}
+.kv b{font:600 clamp(18px,3.2vw,22px) var(--f-num)}
+.kv .g{color:var(--gold)}
+
+/* 2 · Belohnungs-Treppe */
+.stairs{display:flex;align-items:flex-end;gap:clamp(2px,1vw,6px);height:170px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.st i{display:block;width:100%;border-radius:6px 6px 0 0;background:#3d4778;min-height:3px}
+.st.past i{background:#8a5a1a} .st.now i{background:var(--btc);box-shadow:0 0 0 2px var(--gold)}
+.st span{font:600 11px var(--f-num);margin-bottom:3px;white-space:nowrap}
+.st em{font-style:normal;font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.st.now em{color:var(--gold);font-weight:800}
+.note{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* 3 · Zeitmaschine */
+.yearRow{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.yearRow b{font:600 26px var(--f-num);min-width:4ch}
+.curve{width:100%;height:150px;display:block}
+.cwrap{position:relative} .cap{position:absolute;right:6px;top:14px;font:600 11px var(--f-num);color:var(--muted)}
+.axis{position:relative;height:16px;font:600 11px var(--f-num);color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none} .axis span:last-child{transform:translateX(-100%)}
+.tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.tm div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tm small{display:block;font-size:12px;color:var(--muted)}
+.tm b{font:600 clamp(16px,3vw,20px) var(--f-num)}
+
+/* 4 · Merksätze, Quiz, Quellen */
+@media (max-width:760px){ .clock{grid-template-columns:1fr;justify-items:center} .kv{width:100%} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:13px} .tm{grid-template-columns:1fr 1fr 1fr;gap:6px} .tm div{padding:8px} .st span{font-size:11px;letter-spacing:-.3px} .st em{font-size:11px;letter-spacing:-.3px} }
+@media (max-width:340px){ .learn{grid-template-columns:1fr} }
+.ssplit{display:flex;height:40px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.ssplit div{display:grid;place-items:center;font:700 13px var(--f-num);white-space:nowrap;overflow:hidden;min-width:0}
+.ssplit .sa{background:#f7931a;color:#1a1000} .ssplit .sb{background:#2ecc71;color:#06210f} .ssplit div{transition:flex-basis .35s}
+.syr{display:flex;align-items:center;gap:12px;margin-top:12px} .syr input{flex:1} .syr b{font:900 22px var(--f-num);min-width:4ch;text-align:right}
+.sleg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--muted)} .sleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table.stab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.stab th,.stab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right} .stab th:first-child,.stab td:first-child{text-align:left}
+.stab th{font-size:12px;color:var(--muted);font-weight:600} .stab td{font-family:var(--f-num)} .stab .lo{color:var(--bear)}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1>Knappheit &amp; <span class="btc">Halving</span></h1>
+    <p class="lead">Es wird nie mehr als 21 Millionen Bitcoin geben. Alle 210.000 Blöcke halbiert sich die Belohnung der Miner. Hier siehst du, wann es wieder so weit ist.</p>
+  </div>
+
+  <!-- 1 · Halving-Uhr -->
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Halving-Uhr <span class="mode" id="mode">Verbinde …</span></h2>
+    <div class="clock">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#f7931a" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+        <div class="in"><b id="left">–</b><small>Blöcke bis zum Halving</small></div>
+      </div>
+      <div class="kv">
+        <div><small>Nächstes Halving bei Block</small><b class="num" id="nextH">–</b></div>
+        <div><small>Voraussichtlich</small><b class="num g" id="eta">–</b></div>
+        <div><small>Belohnung jetzt</small><b class="num" id="rNow">–</b></div>
+        <div><small>Danach</small><b class="num" id="rNext">–</b></div>
+        <div><small>Aktueller Block (ca.)</small><b class="num" id="tip">–</b></div>
+        <div><small>Diese Epoche geschafft</small><b class="num" id="pct">–</b></div>
+      </div>
+      <p class="cd" aria-live="off"><span>Noch etwa</span><b id="cd">–</b><small id="cdN">Geschätzt: Blöcke kommen zufällig, das echte Datum kann um 1 bis 2 Wochen abweichen.</small></p>
+    </div>
+  </section>
+
+  <!-- 2 · Belohnungs-Treppe -->
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Die Belohnungs-Treppe</h2>
+    <p class="muted" style="margin:0">So viele neue Bitcoin bekommt ein Miner pro Block, Epoche für Epoche.</p>
+    <div class="stairs" id="stairs"></div>
+    <p class="note" id="feeNote">Dazu kommen die Gebühren der Transaktionen im Block.</p>
+  </section>
+
+  <!-- 3 · Zeitmaschine -->
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Zeitmaschine bis 2140</h2>
+    <p class="muted" style="margin:0">Schieb das Jahr: Wie viele der 21 Millionen sind dann geschürft?</p>
+    <div class="yearRow"><input id="year" type="range" min="2009" max="2140" value="2026" aria-label="Jahr"><b id="yearVal" class="num">2026</b></div>
+    <div class="cwrap"><span class="cap">21 Mio.</span><svg class="curve" id="curve" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="tm">
+      <div><small>Geschürft</small><b class="num" data-hold id="tmMined">–</b></div>
+      <div><small>Belohnung pro Block</small><b class="num" data-hold id="tmReward">–</b></div>
+      <div><small>Noch übrig</small><b class="num" data-hold id="tmLeft">–</b></div>
+    </div>
+  </section>
+
+  <!-- 4 · Merksätze -->
+<section class="card" aria-labelledby="hSs">
+    <h2 id="hSs">Wer bezahlt die Miner danach? <span class="mode" id="sMode">Verbinde …</span></h2>
+    <p class="muted" style="margin:0">Miner bekommen pro Block <b style="color:#f7931a">neue Bitcoin</b> plus die <b style="color:#2ecc71">Gebühren</b> aller Zahlungen darin. Der erste Teil halbiert sich immer weiter. Schieb das Jahr und sieh, wie sich der Lohn verschiebt (gleiche Gebühren wie im Beispiel angenommen):</p>
+    <div class="syr"><input type="range" id="sYear" min="2024" max="2140" value="2026" aria-label="Jahr für den Miner-Lohn"><b id="sYv">2026</b></div>
+    <div class="ssplit" id="sSplit"><div class="sa"></div><div class="sb"></div></div>
+    <div class="sleg"><span><i style="background:#f7931a"></i>Neue Bitcoin</span><span><i style="background:#2ecc71"></i>Gebühren (typischer Wert)</span></div>
+    <table class="stab" id="sTab"></table>
+    <p class="note">Ohne neue Bitcoin müssen langfristig <b>Gebühren</b> die Miner bezahlen. Ob das reicht, ist eine <b>offene Frage</b>: Befürworter setzen auf mehr Nutzung und einen höheren Kurs, Kritiker warnen, dass ein Angriff sonst billiger würde.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h4s">
+    <h2 id="h4s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>21 Millionen</b><span>Die Höchstmenge steht im Code. Ändern ließe sie sich nur, wenn fast <b>alle Nutzer weltweit</b> mitmachen, und das gilt als ausgeschlossen.</span></div>
+      <div><b>Halving</b><span>Alle <b>210.000 Blöcke</b>, also etwa alle 4 Jahre, halbiert sich die Belohnung. So kommen immer langsamer neue Bitcoin dazu.</span></div>
+      <div><b>Fast alles geschürft</b><span>Schon heute sind über <b>95 %</b> im Umlauf. Der allerletzte Satoshi wird erst um das Jahr <b>2140</b> geschürft.</span></div>
+      <div><b>Und dann?</b><span>Ohne neue Bitcoin leben Miner nur noch von <b>Gebühren</b>. Ob das reicht, um das Netz sicher zu halten, ist eine der großen offenen Fragen.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Blockhöhe geschätzt mit 1 Block alle 10 Minuten (kann um einige Blöcke abweichen), Gebühren als typische Beispielwerte. Belohnungen und Geldmenge sind exakt aus den Bitcoin-Regeln berechnet (50 BTC Startbelohnung, Halbierung alle 210.000 Blöcke). Halving-Termine: 28.11.2012, 9.7.2016, 11.5.2020, 20.4.2024. Jahre in der Zukunft sind Schätzungen mit 10 Minuten pro Block.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   KNAPPHEIT & HALVING – Lernwelt von Orange Trail
+   Alles wird exakt aus den Bitcoin-Regeln berechnet; live kommen nur Blockhöhe,
+   durchschnittliche Blockzeit und Gebühren der letzten Blöcke (mempool.space).
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const MP = Lern.api("");
+const EPOCH = 210000;
+const fmt = n => Math.round(n).toLocaleString("de-DE");
+const btc = v => (v >= 1 ? v.toLocaleString("de-DE", {maximumFractionDigits: 4}) : v.toLocaleString("de-DE", {maximumSignificantDigits: 4})) + " BTC";
+// Belohnung in sats für eine Epoche (ganzzahlig halbiert, wie im Bitcoin-Code)
+const rewardSat = e => e >= 64 ? 0 : Math.floor(50e8/Math.pow(2, e));
+function minedSat(h){ let sat = 0, n = h + 1, e = 0; while (n > 0 && rewardSat(e) > 0){ const k = Math.min(n, EPOCH); sat += k*rewardSat(e); n -= k; e++; } return sat; }
+const TOTAL = minedSat(EPOCH*64);   // tatsächliche Endmenge (knapp unter 21 Mio. wegen Abrundung)
+// Bekannte Halving-Termine; weitere werden mit 10 Minuten pro Block geschätzt
+const HALVINGS = [Date.UTC(2009,0,3), Date.UTC(2012,10,28), Date.UTC(2016,6,9), Date.UTC(2020,4,11), Date.UTC(2024,3,20)];
+const epochStart = e => e < HALVINGS.length ? HALVINGS[e] : HALVINGS[4] + (e - 4)*EPOCH*600e3;
+// Blockhöhe zu einem Zeitpunkt (Vergangenheit grob linear zwischen Halvings, Zukunft 10 Min/Block)
+function heightAt(ms){
+  for (let e = 0; e < 40; e++){ const a = epochStart(e), b = epochStart(e + 1); if (ms < b) return Math.max(0, Math.round(e*EPOCH + (ms - a)/(b - a)*EPOCH)); }
+  return EPOCH*40;
+}
+
+let tip = 0, avgMs = 600e3, live = false, loadedAt = Date.now();
+
+// ---------- Halving-Uhr ----------
+function renderClock(){
+  if (!tip) return;
+  const e = Math.floor(tip/EPOCH), next = (e + 1)*EPOCH, left = next - tip, done = (tip - e*EPOCH)/EPOCH;
+  const r100 = v => live ? v : Math.round(v/100)*100;   // ohne Live-Daten: auf 100 Blöcke gerundet, damit keine Scheingenauigkeit entsteht
+  $("left").textContent = (live ? "" : "~") + fmt(r100(left));
+  $("nextH").textContent = fmt(next);
+  $("tip").textContent = fmt(r100(tip));
+  $("pct").textContent = (done*100).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " %";
+  $("rNow").textContent = btc(rewardSat(e)/1e8);
+  $("rNext").textContent = btc(rewardSat(e + 1)/1e8);
+  const eta = new Date(Date.now() + left*avgMs);
+  $("eta").textContent = eta.toLocaleDateString("de-DE", {month: "long", year: "numeric"});
+  $("arc").style.strokeDashoffset = (276.5*(1 - done)).toFixed(1);
+  renderStairs(e);
+}
+
+// ---------- Belohnungs-Treppe ----------
+function renderStairs(cur){
+  const n = 9, box = $("stairs"); box.innerHTML = "";
+  for (let e = 0; e < n; e++){
+    const r = rewardSat(e)/1e8, y = new Date(epochStart(e)).getFullYear();
+    const d = document.createElement("div"); d.className = "st" + (e < cur ? " past" : e === cur ? " now" : "");
+    const nar = box.clientWidth < 460;   // schmal: kürzere Beschriftung, damit nichts überlappt
+    d.innerHTML = `<span>${r >= 1 ? r.toLocaleString("de-DE", {maximumFractionDigits: nar && e !== cur ? 2 : 3}) : r.toLocaleString("de-DE", {maximumFractionDigits: nar ? 2 : 3})}</span><i style="height:${(r/50*100).toFixed(1)}%"></i><em>${e === cur ? "jetzt" : nar ? "’" + String(y).slice(2) : (e > 4 ? "~" : "") + y}</em>`;
+    box.appendChild(d);
+  }
+}
+
+// ---------- Zeitmaschine ----------
+function renderCurve(){
+  const svg = $("curve"), pts = [];
+  for (let y = 2009; y <= 2140; y++){ const h = heightAt(Date.UTC(y, 0, 1)); pts.push([(y - 2009)/131*1000, 145 - minedSat(h)/TOTAL*135]); }
+  const y = +$("year").value, x = (y - 2009)/131*1000, nowX = (new Date().getFullYear() - 2009)/131*1000;
+  svg.innerHTML = `<line x1="0" y1="10" x2="1000" y2="10" stroke="rgba(255,255,255,.15)" stroke-dasharray="6 6"/>
+    <polyline fill="none" stroke="#f7931a" stroke-width="3" points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}"/>
+    <line x1="${nowX}" y1="10" x2="${nowX}" y2="148" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/>
+    <line x1="${x}" y1="0" x2="${x}" y2="150" stroke="#ffc94d" stroke-width="2"/>`;
+  // Jahreszahlen unter der Kurve (als HTML, damit sie nicht mitgestreckt werden)
+  $("axis").innerHTML = [2009, 2040, 2070, 2100, 2140].map(v => `<span style="left:${((v - 2009)/131*100).toFixed(1)}%">${v}</span>`).join("");
+}
+function renderYear(){
+  const y = +$("year").value; $("yearVal").textContent = y;
+  const h = y === new Date().getFullYear() && tip ? tip : heightAt(Date.UTC(y, 6, 1));
+  const m = minedSat(h)/1e8, e = Math.floor(h/EPOCH);
+  // abrunden statt runden: solange noch etwas fehlt, nie „100 %“ anzeigen
+  const pct = m/TOTAL*1e8*100, left = TOTAL/1e8 - m, dg = pct < 99 ? 1 : pct < 99.99 ? 3 : 6, pf = Math.floor(pct*10**dg)/10**dg;
+  $("tmMined").textContent = left <= 1e-8 ? "100 %" : pf >= 100 ? "fast 100 %" : pf.toLocaleString("de-DE", {maximumFractionDigits: dg}) + " %";
+  $("tmReward").textContent = rewardSat(e) ? btc(rewardSat(e)/1e8) : "0 BTC";
+  const rest = TOTAL/1e8 - m;
+  $("tmLeft").textContent = rest >= 1000 ? fmt(rest) + " BTC" : rest >= 1 ? rest.toLocaleString("de-DE", {maximumFractionDigits: 2}) + " BTC" : rest > 1e-8 ? rest.toLocaleString("de-DE", {maximumSignificantDigits: 2}) + " BTC" : "0 BTC";
+  renderCurve(); if (window.minerSplit) minerSplit(y);
+}
+$("year").addEventListener("input", renderYear);
+$("sYear").addEventListener("input", () => { $("year").value = $("sYear").value; renderYear(); });
+
+// ---------- Live-Daten ----------
+async function load(){
+  try {
+    const h = parseInt(await (await fetch(MP + "blocks/tip/height")).text(), 10);
+    if (h > 0){ tip = h; live = !!Lern.DATA; loadedAt = Date.now(); }
+  } catch(e){}
+  try { const d = await (await fetch(MP + "v1/difficulty-adjustment")).json(); if (d.timeAvg > 60e3) avgMs = d.timeAvg; } catch(e){}
+  try {
+    const bl = await (await fetch(MP + "v1/blocks")).json();
+    const withFees = bl.filter(b => b.extras && b.extras.reward > 0).slice(0, 10);
+    if (withFees.length){
+      const fees = withFees.reduce((a, b) => a + b.extras.totalFees, 0)/withFees.length, rew = withFees.reduce((a, b) => a + b.extras.reward, 0)/withFees.length;
+      $("feeNote").innerHTML = `Dazu kommen die Gebühren: In den letzten ${withFees.length} Blöcken im Schnitt <b>${btc(fees/1e8)}</b> pro Block. Das sind erst <b>${(fees/rew*100).toLocaleString("de-DE", {maximumFractionDigits: 1})} %</b> der Einnahmen eines Miners, der Rest ist noch die Belohnung.`;
+    }
+  } catch(e){}
+  if (!live){ tip = Lern.height(); $("mode").className = "mode demo"; $("mode").textContent = "Schätzung"; }
+  else { $("mode").className = "mode live"; $("mode").textContent = "Live"; }
+  renderClock(); renderYear();
+}
+
+// ---------- Countdown (live sekundengenau, sonst in ganzen Tagen; Schätzung: im Schnitt 597 s pro Block) ----------
+setInterval(() => {
+  if (!tip) return;
+  const hf = live ? tip + (Date.now() - loadedAt)/avgMs : Lern.heightF(), next = (Math.floor(hf/EPOCH) + 1)*EPOCH, sec = Math.max(0, (next - hf)*(live ? avgMs/1000 : 597));
+  const d = Math.floor(sec/86400), h = Math.floor(sec/3600) % 24, m = Math.floor(sec/60) % 60, z = n => String(n).padStart(2, "0");
+  // Live: sekundengenau. Ohne Live-Daten: nur ganze Tage, denn die Schätzung kann um Stunden abweichen
+  $("cd").innerHTML = live ? `${d.toLocaleString("de-DE")}<i>Tage</i>${z(h)}<i>Std</i>${z(m)}<i>Min</i>${z(Math.floor(sec % 60))}<i>Sek</i>` : `${d.toLocaleString("de-DE")}<i>Tage</i>`;
+  if (!live && Math.floor(hf) > tip){ tip = Math.floor(hf); renderClock(); }
+}, 1000);
+
+// ---------- Quiz ----------
+// Sicherheitsbudget (früher eigene Welt "Miner-Lohn"): Anteil Gebühren heute und bei gleichen Gebühren in Zukunft
+{
+  const btc = v => v.toLocaleString("de-DE", {maximumFractionDigits: v < 0.01 ? 4 : 3});
+  const sub = y => y >= 2140 ? 0 : 3.125/Math.pow(2, Math.floor((y - 2024)/4));
+  const show = (fee, live) => {
+    const t = 3.125 + fee;
+    window.minerSplit = y => { y = Math.max(2024, Math.min(2140, y)); const [a, b] = $("sSplit").children, sb = sub(y), pa = sb/(sb + fee)*100, r = v => v > 99.5 && v < 100 ? "> 99" : v < 1 && v > 0 ? "< 1" : Math.round(v);
+      $("sYear").value = y; $("sYv").textContent = y;
+      a.style.flexBasis = pa + "%"; b.style.flexBasis = (100 - pa) + "%"; a.textContent = pa >= 14 ? r(pa) + " % neue BTC" : pa >= 8 ? r(pa) + " %" : ""; b.textContent = 100 - pa >= 14 ? r(100 - pa) + " % Gebühren" : 100 - pa >= 8 ? r(100 - pa) + " %" : ""; };
+    minerSplit(+$("year").value);
+    $("sTab").innerHTML = `<tr><th>Jahr</th><th>Neue BTC</th><th>+ Gebühren</th><th>Lohn im Vergleich zu heute</th></tr>` + [new Date().getFullYear(), 2028, 2032, 2040, 2060, 2140].map((y, i) => {
+      const s = sub(y), p = (s + fee)/t*100; return `<tr><td>${i ? y : "heute"}</td><td>${btc(s)}</td><td>${btc(fee)}</td><td class="${p < 50 ? "lo" : ""}">${p >= 99.5 ? "100" : p < 1 ? "< 1" : Math.round(p)} %</td></tr>`; }).join("");
+    $("sMode").className = "mode " + (live ? "live" : "demo"); $("sMode").textContent = live ? "Live" : "Beispielwerte";
+  };
+  fetch(Lern.api("v1/blocks")).then(r => r.json()).then(bl => {
+    const f = bl.map(x => x.extras && x.extras.totalFees).filter(v => v >= 0); if (!f.length) throw 0;
+    show(f.reduce((a, v) => a + v, 0)/f.length/1e8, true);
+  }).catch(() => show(0.03, false));
+}
+
+const QUIZ = [
+  ["Wie oft halbiert sich die Belohnung für Miner?", ["Jedes Jahr", "Alle 210.000 Blöcke, etwa alle 4 Jahre", "Wenn der Kurs fällt"], 1, "Die Regel hängt an der Blockzahl, nicht am Kalender: alle 210.000 Blöcke. Bei rund 10 Minuten pro Block sind das etwa 4 Jahre."],
+  ["Wann wird ungefähr der letzte Bitcoin geschürft?", ["2030", "2050", "Um 2140"], 2, "Weil sich die Belohnung immer weiter halbiert, kommen die letzten Bruchteile erst um das Jahr 2140 dazu, obwohl heute schon über 95 % geschürft sind."],
+  ["Wovon leben Miner, wenn es keine neuen Bitcoin mehr gibt?", ["Von den Transaktionsgebühren", "Vom Staat", "Von nichts, dann endet Bitcoin"], 0, "Schon heute bekommen Miner neben der Belohnung die Gebühren aller Transaktionen im Block. Langfristig sollen diese allein reichen."],
+];
+Lern.quiz($("quiz"), "halving", QUIZ, "../"); Lern.visit("halving"); Lern.renderNext("halving", "../");
+
+$("year").value = new Date().getFullYear();
+renderYear(); load(); setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Node-Wache · Orange Trail</title>
+<meta name="description" content="Lernwelt: Was Nodes sind, warum niemand die Regeln von Bitcoin allein ändern kann und warum Dezentralität zählt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Node-Wache · Orange Trail">
+<meta property="og:description" content="Lernwelt: Was Nodes sind, warum niemand die Regeln von Bitcoin allein ändern kann und warum Dezentralität zählt.">
+<meta property="og:image" content="https://orange-trail.github.io/og/nodes.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/nodes/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Nodes": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.wmap{margin-top:12px;border-radius:14px;overflow:hidden;border:4px solid #0d1230;box-shadow:5px 5px 0 #0d1230;background:radial-gradient(ellipse at 50% 40%,#16205a,#0b0f2a)}
+.wmap svg{display:block;width:100%;height:auto}
+.wmap .land{fill:#263170;stroke:#0d1230;stroke-width:5;stroke-linejoin:round}
+.wmap .ln{stroke:#4a56a8;stroke-width:2.5;opacity:.6} .wmap .ln.hot{stroke:#ffc94d;stroke-width:5;opacity:1;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:wl var(--d) linear forwards}
+.wmap .ln.bad{stroke:#e74c3c;stroke-width:5;opacity:1;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:wl var(--d) linear forwards}
+.wmap .nd{fill:#7d86c4;stroke:#0d1230;stroke-width:4;cursor:pointer;transition:fill .3s} .wmap .nd.got{fill:#ffc94d;animation:wpop .5s} .wmap .nd.rej{fill:#e74c3c;animation:wpop .5s} .wmap .nd.src{fill:#34d982}
+.wmap .rg{fill:none;stroke:#ffc94d;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:wring .9s ease-out}
+.wmap .rg.bad{stroke:#e74c3c}
+@keyframes wl{to{stroke-dashoffset:0}} @keyframes wpop{50%{r:19}} @keyframes wring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+.wstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} .wstat div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .wstat b{display:block;font:800 18px var(--f-num);color:var(--ink)} .wstat .g{color:var(--gold)}
+
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.dev div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--muted);background:rgba(255,255,255,.03)} .dev b{color:var(--ink)} .dev div > b:first-child{display:block;margin-bottom:2px;font-family:var(--f-display)}
+@media (max-width:620px){ .dev{grid-template-columns:1fr} }
+.src{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.src div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.src small{display:block;font-size:12px;color:var(--muted)}
+.src b{font:600 21px var(--f-num)} .src code{display:block;font:12px var(--f-code);color:var(--muted);word-break:break-all;margin-top:4px}
+.verdict{margin-top:10px;font-weight:700} .ok{color:var(--bull)} .bad{color:var(--bear)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.picks .btn{width:100%;padding:10px 8px;font-size:14px} .picks .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
+.row{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap} .row input{flex:1;min-width:120px} .row b{font:600 18px var(--f-num);color:var(--ink);min-width:4.5ch}
+.blk{margin:12px 0 8px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;font-size:14px;text-align:center}
+.nodes{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.nodes span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#1b2150;border:2px solid var(--line);transition:background .2s,border-color .2s}
+.nodes span.y{background:rgba(46,204,113,.25);border-color:var(--bull)} .nodes span.n{background:rgba(231,76,60,.25);border-color:var(--bear)}
+.bars{display:grid;gap:8px;margin-top:12px} .bars div{display:grid;grid-template-columns:8.5em 1fr 3.5em;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bars i{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden} .bars u{display:block;height:100%;width:0;transition:width .4s}
+#bM{background:var(--gold)} #bN{background:var(--bull)} .bars b{font:600 15px var(--f-num);color:var(--ink);text-align:right}
+.res{margin:10px 0 0;font-size:15px}
+.miners{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
+.miners span{text-align:center;font-size:18px;padding:4px 0;border-radius:8px;background:rgba(46,204,113,.12);transition:background .2s} .miners span.c{background:rgba(247,147,26,.3)}
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px} .cons:empty{display:none}
+.cons div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px} .cons small{display:block;font-size:12px;color:var(--muted)} .cons b{font:600 19px var(--f-num)}
+.fseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fseg .btn{height:auto;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;gap:2px} .fseg .btn small{white-space:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.fseg .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
+.fdots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:10px} .fdots span{aspect-ratio:1;border-radius:50%;background:#3a4170} .fdots span.u{background:var(--gold)}
+.fchains{margin-top:12px;display:grid;gap:8px} .fchain{display:flex;align-items:center;gap:6px;min-height:36px}
+.fchain .lb{flex:none;width:7.5em;font-size:12px;color:var(--muted);line-height:1.3}
+.fchain .b{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.fchain .b.o{background:#3a4170;color:var(--ink)} .fchain .b.n{background:var(--gold);color:#2a1600} .fchain .b.x{background:rgba(231,76,60,.25);border:2px dashed var(--bear);color:var(--bear)} .fchain .ln{flex:none;width:8px;height:3px;background:var(--line)}
+.fres{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.fres strong{display:block;font-size:18px} .fres.ok{border-color:var(--bull)} .fres.ok strong{color:var(--bull)} .fres.bad{border-color:var(--bear)} .fres.bad strong{color:var(--bear)} .fres.warn{border-color:var(--gold)} .fres.warn strong{color:var(--gold)}
+.ftl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px} .ftl li{font-size:14px;line-height:1.45;color:var(--muted)} .ftl b{color:var(--ink)} .ftl em{font-style:normal;color:var(--gold);font-weight:700}
+@media (max-width:620px){ .fseg{grid-template-columns:1fr} .fdots{grid-template-columns:repeat(10,1fr)} .fchain .b{width:24px;height:24px;font-size:11px} .fchain .ln{width:4px} .fchain .lb{width:6em} }
+@media (max-width:360px){ .fchain .b{width:20px;height:20px;font-size:10px;border-radius:5px} .fchain .ln{width:2px} .fchain .lb{width:5em;font-size:11px} }
+.nring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.nring div{border-radius:14px;border:2px solid rgba(52,217,130,.45);background:rgba(52,217,130,.06);padding:8px;text-align:center;transition:all .35s}
+.nring span{display:block;font-size:26px} .nring b{display:block;font:900 14px var(--f-display)} .nring small{font-size:12px;color:var(--muted)}
+.nring .bad{border-color:#b26bff;background:rgba(178,107,255,.12)} .nring .rej{border-color:rgba(255,92,115,.6)} .nring .rej small{color:#ff9aa8;font-weight:800} .nring .off{opacity:.45;filter:grayscale(.7);transform:scale(.94)}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Node</span>-Wache</h1>
+    <p class="lead">Tausende Computer auf der ganzen Welt prüfen jeden Block nach denselben Regeln. Das sind die Nodes. Sie gehorchen niemandem, nur den Regeln.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Zwei Nodes, ein Bitcoin <span class="mode" id="mode">Verbinde …</span></h2>
+    <p class="muted" style="margin:0">Zwei voneinander unabhängige Betreiber, jeder mit eigener Node. Sehen sie denselben neuesten Block?</p>
+    <div class="src">
+      <div><small>mempool.space</small><b class="num" id="aH">–</b><code id="aX">–</code></div>
+      <div><small>blockstream.info</small><b class="num" id="bH">–</b><code id="bX">–</code></div>
+    </div>
+    <p class="verdict" id="vd"></p>
+  </section>
+
+  <section class="card" aria-labelledby="hW">
+    <h2 id="hW">Dein Block geht um die Welt</h2>
+    <p class="muted" style="margin:0">Tippe auf eine Node: Dort findet ein Miner einen Block. Jede Node <b>prüft</b> ihn und reicht ihn an ihre Nachbarn weiter. Achte darauf, wie schnell er um die Erde läuft.</p>
+    <div class="wmap" id="wmap"></div>
+    <div class="wstat"><div><small>Nodes mit dem Block</small><b class="num" id="wN">0 von 0</b></div><div><small>Echte Zeit (ca.)</small><b class="num g" id="wT">–</b></div></div>
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="wGo" type="button">⛏ Block finden</button><button class="btn ghost" id="wBad" type="button">🦹 Gefälschten Block senden</button></div>
+    <p class="note" id="wMsg" style="margin:10px 0 0">In echt erreicht ein neuer Block die meisten der rund 20.000 erreichbaren Nodes in <b>wenigen Sekunden</b>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Können Miner schummeln?</h2>
+    <p class="muted" style="margin:0">Wähle einen Block. Die Punkte darunter sind Nodes, jede prüft ihn selbst.</p>
+    <div class="picks" id="picks"></div>
+    <div class="row" id="mpRow"><label for="mp">Wie viele Miner schummeln mit? <span style="color:var(--gold)">orange</span> = Schummler</label><input id="mp" type="range" min="0" max="100" step="5" value="90"><b id="mpV" class="num">90 %</b></div>
+    <div class="miners" id="miners" aria-hidden="true"></div>
+    <div class="blk" id="blk"></div>
+    <div class="nodes" id="nodes" aria-hidden="true"></div>
+    <div class="bars"><div><small>Miner dafür</small><i><u id="bM"></u></i><b class="num" id="vM">–</b></div><div><small>Nodes nehmen an</small><i><u id="bN"></u></i><b class="num" id="vN">–</b></div></div>
+    <p class="res" data-hold id="res" aria-live="polite"></p>
+    <div class="cons" id="cons"  data-hold></div>
+    <details class="foot" style="margin-top:10px"><summary>Und was können Miner doch?</summary><p>Mit mehr als der Hälfte der Rechenleistung (51 %-Angriff) könnten Miner <b>Transaktionen blockieren</b> oder eine eigene, frische Zahlung zurückdrehen. Das wäre extrem teuer. <b>Regeln ändern</b>, also mehr Coins erzeugen oder fremde Coins nehmen, können sie trotzdem nicht.</p>
+    <div class="ntypes"><div><b>🗄️ Full Node</b><span>Lädt und prüft die ganze Blockchain.</span></div><div><b>✂️ Pruned Node</b><span>Prüft auch alles, löscht aber alte Blöcke.</span></div><div><b>📱 Light-Client</b><span>Prüft nur Teile, vertraut anderen Nodes.</span></div></div>
+    <p class="note">Merke: <b>Miner schlagen Blöcke vor, Nodes prüfen die Regeln.</b></p></details>
+  </section>
+
+<section class="card" aria-labelledby="hNs">
+    <h2 id="hNs">Und können Nodes schummeln?</h2>
+    <p class="muted" style="margin:0">Eine Node ist nur ein Computer mit der Bitcoin-Software. Was passiert, wenn jemand seine Node so verändert, dass sie lügt?</p>
+    <div class="nring" id="nring" aria-live="polite"></div>
+    <div class="row"><button class="btn" type="button" id="nCheat">😈 Node 1 schreibt sich 1.000 BTC gut</button><button class="btn ghost" type="button" id="nReset">↺ Neu</button></div>
+    <p class="note" id="nN">Sechs Nodes, jede mit ihrer eigenen Kopie der Blockchain. Tipp auf den Knopf.</p>
+  </section>
+
+<section class="card" aria-labelledby="hFs">
+    <h2 id="hFs">Und wie ändern sich die Regeln?</h2>
+    <p class="muted" style="margin:0">Es gibt <b>keine Abstimmung</b>: Jeder entscheidet selbst, welche Software er laufen lässt. Durchsetzen kann sich eine Änderung nur, wenn Nutzer, Firmen, Börsen und Miner sie <b>breit annehmen</b>. Entwickler schreiben Vorschläge und Code, entscheiden aber nicht allein. <b>Soft Fork</b>: Regeln werden strenger, alte Nodes bleiben kompatibel. <b>Hard Fork</b>: Regeln werden lockerer, alte Nodes lehnen ab, die Kette kann sich <b>spalten</b>.</p>
+    <div class="fseg" id="fType">
+      <button class="btn ghost" data-t="soft" type="button" aria-pressed="true">🟢 Soft Fork<small>z. B. „Neue Adress-Art, alte Regeln bleiben gültig“</small></button>
+      <button class="btn ghost" data-t="hard" type="button" aria-pressed="false">🔴 Hard Fork<small>z. B. „Blöcke dürfen 8-mal größer sein“</small></button>
+    </div>
+    <div class="row" style="margin-top:12px"><label for="fUp">So viele Nodes und Miner machen mit</label><input id="fUp" type="range" min="0" max="100" step="5" value="60"><b id="fUpV" class="num">60 %</b></div>
+    <div class="fdots" id="fDots" aria-hidden="true"></div>
+    <div class="fchains" data-hold id="fChains"></div>
+    <div class="fres" data-hold id="fRes" aria-live="polite"></div>
+    <ul class="ftl" id="fTl"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="hDs">
+    <h2 id="hDs">Wer entwickelt Bitcoin eigentlich?</h2>
+    <div class="dev">
+      <div><b>👩‍💻 Open Source</b>Der Code ist <b>öffentlich</b>. Jeder kann ihn lesen, prüfen und Verbesserungen vorschlagen. Die bekannteste Software heißt <b>Bitcoin Core</b>, gepflegt von Freiwilligen und gesponserten Entwicklern weltweit.</div>
+      <div><b>📝 Vorschläge (BIPs)</b>Größere Änderungen werden als <b>Bitcoin Improvement Proposal</b> aufgeschrieben und oft jahrelang öffentlich diskutiert und getestet.</div>
+      <div><b>🗳️ Die Nodes entscheiden</b>Entwickler können nichts erzwingen. Erst wenn <b>Nutzer ihre Node aktualisieren</b> und Miner mitziehen, wird eine Änderung zur Regel. Deshalb ist Bitcoin bewusst langsam.</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Jeder kann prüfen</b><span>Eine Node läuft auf einem <b>einfachen Computer</b> und lädt die ganze Kette selbst. Vertrauen ist nicht nötig.</span></div>
+      <div><b>Miner schlagen vor</b><span>Miner bauen Blöcke, aber <b>Nodes entscheiden</b>, ob sie gültig sind. Ungültige Blöcke werden einfach ignoriert.</span></div>
+      <div><b>Kein Chef</b><span>Es gibt keine Firma und keinen Server, den man abschalten kann. Regeln ändern sich nur, wenn Nutzer, Firmen und Miner die neue Software <b>breit und freiwillig</b> übernehmen.</span></div>
+      <div><b>Full, Pruned, Light</b><span>Full und Pruned Nodes <b>prüfen alles selbst</b>. Light-Clients sparen Platz, vertrauen dafür aber fremden Servern.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Blockhöhe nach den Bitcoin-Regeln geschätzt; echte Nodes zeigen z. B. <a href="https://mempool.space">mempool.space</a> und <a href="https://blockstream.info">blockstream.info</a>. Die Abstimmung ist eine vereinfachte Simulation: Echte Nodes prüfen Hunderte Regeln, etwa Belohnung, Signaturen, Blockgröße und doppelte Ausgaben.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   NODE-WACHE – Lernwelt von Orange Trail
+   1) Live: zwei unabhängige Nodes melden denselben neuesten Block.
+   2) Simulation: Nodes prüfen einen Block, egal wie viele Miner ihn wollen.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+
+// ---------- 1) Zwei unabhängige Quellen vergleichen ----------
+async function tip(base){
+  const h = +(await (await fetch(base + "blocks/tip/height")).text());
+  const x = (await (await fetch(base + "blocks/tip/hash")).text()).trim();
+  return h > 0 ? {h, x} : null;
+}
+async function compare(){
+  // Mit eigener Orange-Trail-Node: unsere Node gegen die erwartete Höhe nach Uhrzeit; sonst zwei öffentliche Explorer
+  if (Lern.DATA){ const sm = document.querySelectorAll("#aH, #bH"); sm[0].previousElementSibling.textContent = "Orange-Trail-Node"; sm[1].previousElementSibling.textContent = "Erwartet nach Uhrzeit"; }
+  // Ohne eigene Quelle: Beispiel mit der geschätzten aktuellen Blockhöhe (kein fremder Dienst)
+  const est = Math.round(Lern.height()/1000)*1000, ex = {h: est, x: "00000000000000000002a7c4c1e48d76c5a37902165a270156b7a8d72728a054"};
+  if (!Lern.DATA){ const sm = document.querySelectorAll("#aH, #bH"); sm[0].previousElementSibling.textContent = "Node A (Beispiel)"; sm[1].previousElementSibling.textContent = "Node B (Beispiel)"; }
+  const [a, b] = Lern.DATA ? [await tip(Lern.api("")).catch(() => null), null] : [ex, ex];
+  if (Lern.DATA){ const e = Lern.height(); $("bH").textContent = "ca. Block " + e.toLocaleString("de-DE"); $("bX").textContent = "10 Min. je Block"; }
+  const put = (r, H, X) => { if (r){ $(H).textContent = "Block " + r.h.toLocaleString("de-DE"); $(X).textContent = "Hash …" + r.x.slice(-8); } };
+  put(a, "aH", "aX"); put(b, "bH", "bX"); if (!a){ $("aH").textContent = "nicht erreichbar"; $("aX").textContent = ""; } if (!b && !Lern.DATA){ $("bH").textContent = "nicht erreichbar"; $("bX").textContent = ""; }
+  const ok = Lern.DATA && (a || b); $("mode").className = "mode " + (ok ? "live" : "demo"); $("mode").textContent = ok ? "Live" : "Beispielwerte";
+  const vd = $("vd");
+  if (a && b && a.x === b.x){ vd.className = "verdict ok"; vd.textContent = "✓ Beide sehen exakt denselben Block, ohne sich abzusprechen."; }
+  else if (a && b){ vd.className = "verdict"; vd.textContent = `Gerade unterschiedlich (${Math.abs(a.h - b.h)} Block Abstand): Ein neuer Block verbreitet sich noch. In Sekunden sind sich wieder alle einig.`; }
+  else if (Lern.DATA && a){ vd.className = "verdict ok"; vd.textContent = "✓ Unsere eigene Node hat diesen Block selbst geprüft, ohne irgendwem zu vertrauen."; }
+  else vd.textContent = ok ? "Nur eine Quelle erreichbar." : "";
+}
+compare(); setInterval(compare, 60000);
+
+// ---------- Können Nodes schummeln? Jede Node prüft selbst, Lügen werden abgelehnt ----------
+{
+  const draw = st => { $("nring").innerHTML = Array.from({length: 6}, (_, i) => {
+      const bad = i === 0 && st, cls = bad ? (st >= 2 ? "bad off" : "bad") : st >= 2 ? "rej" : "";
+      return `<div class="${cls}"><span>${bad ? "😈" : "🖥️"}</span><b>Node ${i + 1}</b><small>${bad ? (st >= 2 ? "allein" : "+1.000 BTC?") : st >= 2 ? "✗ abgelehnt" : st ? "prüft …" : "✓ gleiche Kette"}</small></div>`; }).join(""); };
+  let t = 0; draw(0);
+  $("nCheat").onclick = () => { clearTimeout(t); draw(1); $("nN").innerHTML = "Node 1 schickt einen Block, in dem sie sich <b>1.000 BTC aus dem Nichts</b> gutschreibt. Alle anderen Nodes prüfen ihn …";
+    t = setTimeout(() => { draw(2); $("nN").innerHTML = "<b>Abgelehnt!</b> Jede Node prüft selbst nach denselben Regeln: Geld aus dem Nichts ist verboten. Die schummelnde Node wird ignoriert und rechnet ab jetzt <b>allein</b> auf einer Kette, die niemand anerkennt. Ihre „1.000 BTC“ sind wertlos. Darum gilt: Je mehr Menschen selbst eine Node betreiben, desto sicherer ist Bitcoin."; }, 1800); };
+  $("nReset").onclick = () => { clearTimeout(t); draw(0); $("nN").textContent = "Sechs Nodes, jede mit ihrer eigenen Kopie der Blockchain. Tipp auf den Knopf."; };
+}
+// ---------- 2) Können Miner schummeln? ----------
+// [Knopf, was im Block steht, gültig?, Erklärung]
+const CASES = [
+  ["✅ Ehrlicher Block", "Belohnung und Gebühren genau nach Regel", true, "Alles korrekt: Jede Node nimmt den Block an."],
+  ["💰 100 BTC Belohnung", "Miner schreibt sich 100 BTC gut (erlaubt: 3,125 + Gebühren)", false, "Jede Node rechnet die Belohnung nach. Zu viel? Block weg."],
+  ["🔓 Fremde Coins", "Miner nimmt Coins von dir, ohne deine Signatur", false, "Ohne deinen Schlüssel kann niemand deine Coins bewegen. Block weg."],
+  ["🖨 22 Mio. Bitcoin", "Neue Regel: mehr als 21 Mio. Bitcoin", false, "Die Grenze steht in jeder Node. Mehr Coins? Block weg."],
+];
+const N = 20, nodes = $("nodes"); let pick = 1, timer = 0;
+for (let i = 0; i < 10; i++){ const m = document.createElement("span"); m.textContent = "⛏"; $("miners").appendChild(m); }
+for (let i = 0; i < N; i++) nodes.appendChild(document.createElement("span"));
+CASES.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.textContent = c[0]; b.onclick = () => { pick = i; run(); }; $("picks").appendChild(b); });
+
+function run(){
+  clearInterval(timer);
+  const c = CASES[pick], ok = c[2], dots = [...nodes.children];
+  $("mpRow").style.display = ok ? "none" : "";   // beim ehrlichen Block gibt es nichts einzustellen
+  $("blk").textContent = "📦 " + c[1];
+  [...$("picks").children].forEach((b, i) => b.setAttribute("aria-pressed", i === pick));
+  miners();
+  $("bN").style.width = "0"; $("vN").textContent = "…"; $("res").textContent = "";
+  dots.forEach(d => { d.className = ""; d.textContent = ""; });
+  let i = 0;
+  timer = setInterval(() => {   // eine Node nach der anderen prüft
+    dots[i].className = ok ? "y" : "n"; dots[i].textContent = ok ? "✓" : "✗";
+    if (++i >= N){ clearInterval(timer);
+      $("bN").style.width = ok ? "100%" : "0"; $("vN").textContent = ok ? "100 %" : "0 %";
+      $("res").innerHTML = ok ? `<b class="ok">Angenommen.</b> ${c[3]}`
+        : `<b class="bad">Abgelehnt, egal wie viele Miner ihn wollen.</b> ${c[3]} Die Miner haben umsonst Strom verbraucht. <span class="muted">Merke: Nodes stimmen nicht ab, sie prüfen.</span>`;
+    }
+  }, 50);
+}
+// Folgen, die der Regler sichtbar ändert: Wer schummelt, fällt fürs ehrliche Netz aus
+function miners(){
+  const c = CASES[pick], ok = c[2], mp = ok ? 0 : +$("mp").value, honest = 100 - mp;
+  [...$("miners").children].forEach((m, i) => m.className = i < Math.round(mp/10) ? "c" : "");
+  $("mpV").textContent = mp + " %"; $("bM").style.width = (ok ? 100 : mp) + "%"; $("vM").textContent = (ok ? 100 : mp) + " %";
+  if (ok){ $("cons").innerHTML = ""; return; }
+  const t = honest > 0 ? 10*100/honest : Infinity, lost = 144*mp/100*3.125;
+  $("cons").innerHTML = `<div><small>Gültige Blöcke kommen jetzt alle</small><b class="num">${isFinite(t) ? Math.round(t).toLocaleString("de-DE") + " Min." : "gar nicht"}</b></div><div><small>Schummler verlieren pro Tag ca.</small><b class="num bad">${Math.round(lost).toLocaleString("de-DE")} BTC</b></div>`
+    + `<p class="muted" style="grid-column:1/-1;margin:0;font-size:13px">${honest > 0 ? `Nur die ${honest} % ehrlichen Miner bauen weiter an der echten Kette. Sie wird langsamer, bis sich die Schwierigkeit anpasst, aber sie bleibt gültig.` : "Ohne ehrliche Miner steht die echte Kette still. Die Schummel-Kette nimmt trotzdem keine Node an, also verdienen die Miner nichts, bis sie aufgeben."}</p>`;
+}
+$("mp").addEventListener("input", miners);
+run();
+
+// Soft vs. Hard Fork (früher eigene Welt "Upgrade-Werkstatt")
+{
+  let type = "soft";
+  for (let i = 0; i < 20; i++) $("fDots").appendChild(document.createElement("span"));
+  const chain = (label, kinds) => `<div class="fchain"><span class="lb">${label}</span>${kinds.map((k, i) => (i ? '<span class="ln"></span>' : "") + `<span class="b ${k}">${k === "x" ? "✗" : i + 1}</span>`).join("")}</div>`;
+  const run = () => {
+    const up = +$("fUp").value, old = 100 - up, base = ["o", "o", "o"], nN = ["n", "n", "n"], nO = ["o", "o", "o"];
+    $("fUpV").textContent = up + " %"; [...$("fDots").children].forEach((d, i) => d.className = i < Math.round(up/5) ? "u" : "");
+    let h, c, t;
+    if (up === 0){ h = chain("Alle", base.concat(nO)); c = ""; t = "<strong>Nichts passiert</strong>Niemand nutzt die neuen Regeln."; }
+    else if (type === "soft" && up >= 50){ h = chain("Alle zusammen", base.concat(nN)); c = "ok"; t = `<strong>✓ Eine Kette, kein Streit</strong>Die neuen Blöcke sind strenger, sehen für die ${old} % alten Nodes aber trotzdem gültig aus.${up < 90 ? " In echt wartet man trotzdem auf etwa 90 % Zustimmung." : ""}`; }
+    else if (type === "soft"){ h = chain("Neue Regeln", base.concat(["n", "x", "n"])) + chain("Alte Mehrheit", base.concat(nO)); c = "warn"; t = `<strong>⚠️ Riskant</strong>Nur ${up} % machen mit. Die alte Mehrheit baut weiter Blöcke, die die neuen Regeln brechen. Darum startet man erst bei breiter Zustimmung.`; }
+    else if (up === 100){ h = chain("Alle", base.concat(nN)); c = "ok"; t = "<strong>✓ Alle haben gewechselt</strong>Nur wenn wirklich jede Node mitmacht, bleibt es eine Kette. Bei Bitcoin fast unmöglich."; }
+    else { h = chain(`Neu (${up} %)`, base.concat(nN)) + chain(`Alt (${old} %)`, base.concat(nO)); c = "bad"; t = "<strong>✗ Spaltung: zwei Coins</strong>Die alten Nodes lehnen die größeren Blöcke ab. Ab Block 4 gibt es zwei Ketten mit gemeinsamer Vergangenheit, wer Bitcoin hatte, hat jetzt beide Coins. So entstand 2017 Bitcoin Cash."; }
+    $("fChains").innerHTML = h; $("fRes").className = "fres " + c; $("fRes").innerHTML = t;
+  };
+  $("fType").onclick = e => { const b = e.target.closest("button"); if (!b) return; type = b.dataset.t; [...$("fType").children].forEach(x => x.setAttribute("aria-pressed", x === b)); run(); };
+  $("fUp").addEventListener("input", run); run();
+  const EV = [["2017", 478558, "Bitcoin Cash spaltet sich ab", "Hard Fork"], ["2017", 481824, "SegWit wird aktiv", "Soft Fork"], ["2021", 709632, "Taproot wird aktiv", "Soft Fork"]];
+  const tl = h => { $("fTl").innerHTML = EV.map(([y, blk, t, k]) => `<li><b>${y}: ${t}</b> (${k}), Block ${blk.toLocaleString("de-DE")}${h ? `, <em>vor ${(h - blk).toLocaleString("de-DE")} Blöcken</em>` : ""}</li>`).join(""); };
+  tl(0); fetch(Lern.api("blocks/tip/height")).then(r => r.text()).then(t => { if (+t > 709632) tl(+t); }).catch(() => tl(Lern.height()));
+}
+
+
+// ---------- Dein Block geht um die Welt: Weitergabe von Node zu Node ----------
+(() => {
+  const W = $("wmap"); if (!W) return;
+  const LAND = ["M60 92 186 58 300 66 336 112 292 160 258 214 214 252 176 228 128 186 76 150Z", "M330 38 392 32 384 80 342 82Z", "M246 262 318 276 352 326 322 396 292 458 270 438 262 360 240 300Z",
+    "M462 92 532 66 586 86 566 130 524 152 480 142 456 120Z", "M466 168 560 158 604 210 594 282 562 350 530 380 508 340 488 262 448 228Z",
+    "M586 70 762 46 908 78 886 142 826 172 786 222 730 204 690 236 646 194 590 160Z", "M796 330 878 318 904 368 862 402 810 392Z", "M890 120 908 112 916 150 902 158Z"];
+  const N = [[110,120],[170,98],[232,110],[282,118],[200,160],[150,150],[242,192],[270,86],[288,326],[312,372],[284,412],[268,300],[490,108],[522,92],[548,116],[506,136],[478,124],[562,100],
+    [520,200],[562,250],[532,320],[492,232],[620,110],[700,90],[780,100],[848,110],[762,160],[700,150],[652,182],[826,150],[903,135],[600,172],[842,352],[874,372]];
+  const d = (a, b) => Math.hypot(N[a][0] - N[b][0], N[a][1] - N[b][1]);
+  const E = new Map(), add = (a, b) => { const k = a < b ? a + "-" + b : b + "-" + a; if (a !== b && !E.has(k)) E.set(k, [Math.min(a, b), Math.max(a, b)]); };
+  N.forEach((_, i) => N.map((_, j) => j).filter(j => j !== i).sort((x, y) => d(i, x) - d(i, y)).slice(0, 3).forEach(j => add(i, j)));
+  [[3, 16], [7, 13], [17, 22], [25, 30], [29, 32], [11, 21], [30, 1], [14, 31], [18, 31]].forEach(([a, b]) => add(a, b));
+  const nb = N.map(() => []); [...E.values()].forEach(([a, b]) => { nb[a].push(b); nb[b].push(a); });
+  W.innerHTML = `<svg viewBox="30 20 900 420" role="img" aria-label="Weltkarte mit Nodes">${LAND.map(p => `<path class="land" d="${p}"/>`).join("")}<g id="wL">${[...E.values()].map(([a, b]) => `<line class="ln" data-k="${a}-${b}" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join("")}</g><g id="wR"></g><g>${N.map(([x, y], i) => `<circle class="nd" data-i="${i}" cx="${x}" cy="${y}" r="13"/>`).join("")}</g></svg>`;
+  const C = [...W.querySelectorAll(".nd")], Ls = new Map([...W.querySelectorAll(".ln")].map(l => [l.dataset.k, l]));
+  $("wN").textContent = `0 von ${N.length}`;
+  let timers = [], t0 = 0, raf = 0, got = 0;
+  const reset = () => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); got = 0; C.forEach(c => c.setAttribute("class", "nd")); Ls.forEach(l => { l.setAttribute("class", "ln"); l.style.cssText = ""; }); $("wR").innerHTML = ""; $("wN").textContent = `0 von ${N.length}`; $("wT").textContent = "–"; };
+  const ring = (i, bad) => { $("wR").insertAdjacentHTML("beforeend", `<circle class="rg${bad ? " bad" : ""}" cx="${N[i][0]}" cy="${N[i][1]}" r="14"/>`); const r = $("wR").lastElementChild; setTimeout(() => r.remove(), 950); };
+  const SLOW = matchMedia("(prefers-reduced-motion: reduce)").matches ? .15 : 1, PX = 4.2*SLOW, HOP = 260*SLOW;   // ms pro Pixel Weg, ms Prüfzeit je Node
+  function run(src, bad){
+    reset(); t0 = performance.now(); const T = new Array(N.length).fill(Infinity); T[src] = 0; const done = new Set(), Q = [src];
+    // kürzeste Ankunftszeiten (Dijkstra); bei Fälschung lehnen die Nachbarn ab und geben nichts weiter
+    while (Q.length){ Q.sort((a, b) => T[a] - T[b]); const u = Q.shift(); if (done.has(u)) continue; done.add(u); if (bad && u !== src) continue;
+      nb[u].forEach(v => { const t = T[u] + HOP + d(u, v)*PX*(0.85 + Math.random()*.3); if (t < T[v]){ T[v] = t; Q.push(v); } }); }
+    C[src].setAttribute("class", "nd src"); ring(src, false); got = bad ? 0 : 1; $("wN").textContent = `${got} von ${N.length}`; Lern.sfx("click");
+    N.forEach((_, v) => { if (v === src || !isFinite(T[v])) return;
+      const from = nb[v].filter(u => (u === src || !bad) && isFinite(T[u]) && T[u] < T[v]).sort((a, b) => T[a] - T[b])[0], k = from < v ? from + "-" + v : v + "-" + from, l = Ls.get(k);
+      const start = T[v] - d(from, v)*PX;
+      timers.push(setTimeout(() => { if (!l) return; l.style.setProperty("--l", Math.ceil(d(from, v))); l.style.setProperty("--d", Math.max(60, T[v] - start - HOP) + "ms");
+        if (from > v){ l.setAttribute("x1", N[from][0]); l.setAttribute("y1", N[from][1]); l.setAttribute("x2", N[v][0]); l.setAttribute("y2", N[v][1]); }
+        l.setAttribute("class", "ln " + (bad ? "bad" : "hot")); }, Math.max(0, start - HOP)));
+      timers.push(setTimeout(() => { C[v].setAttribute("class", "nd " + (bad ? "rej" : "got")); ring(v, bad); if (!bad){ got++; $("wN").textContent = `${got} von ${N.length}`; } }, T[v]));
+    });
+    const end = Math.max(...T.filter(isFinite));
+    const tick = () => { const e = performance.now() - t0; $("wT").textContent = (Math.min(e, end)/end*(bad ? .3 : 2.2)).toLocaleString("de-DE", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + " Sek."; if (e < end) raf = requestAnimationFrame(tick); else fin(); };
+    const fin = () => { $("wMsg").innerHTML = bad ? "🛡️ <b>Abgelehnt!</b> Die direkten Nachbarn prüfen den Block, finden den Fehler und geben ihn <b>nicht weiter</b>. Eine Fälschung kommt nicht weit." : "✓ <b>Alle haben ihn!</b> Jede Node hat den Block selbst geprüft, bevor sie ihn weitergab. In echt dauert das nur wenige Sekunden."; Lern.sfx(bad ? "no" : "ok"); };
+    raf = requestAnimationFrame(tick);
+  }
+  W.addEventListener("click", e => { const c = e.target.closest(".nd"); if (c) run(+c.dataset.i, false); });
+  $("wGo").onclick = () => run([3, 13, 23, 9, 19][Math.floor(Math.random()*5)], false);
+  $("wBad").onclick = () => run([13, 24, 2][Math.floor(Math.random()*3)], true);
+})();
+
+const QUIZ = [
+  ["Wer entscheidet, ob ein Block gültig ist?", ["Der größte Miner", "Jede Node selbst, nach den Regeln", "Eine Bitcoin-Firma"], 1, "Jede Node prüft jeden Block eigenständig. Ungültige Blöcke werden ignoriert, egal von wem sie kommen."],
+  ["90 % der Miner wollen 22 Millionen Bitcoin. Was passiert?", ["Es gibt dann 22 Millionen", "Die Nodes lehnen ihre Blöcke ab", "Bitcoin wird abgeschaltet"], 1, "Die Nodes halten an den Regeln fest. Die Miner würden wertlose Blöcke bauen, die niemand annimmt."],
+  ["Warum ist es gut, dass jeder eine Node betreiben kann?", ["Man muss niemandem vertrauen", "Man bekommt Bitcoin dafür", "Es macht Überweisungen schneller"], 0, "Mit eigener Node prüfst du selbst, statt einer Firma zu glauben. Bezahlt wird man dafür nicht."],
+];
+Lern.quiz($("quiz"), "nodes", QUIZ, "../"); Lern.visit("nodes"); Lern.renderNext("nodes", "../");
+})();
+</script>
+</body>
+</html>

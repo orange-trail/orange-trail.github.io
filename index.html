@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orange Trail · Bitcoin spielerisch verstehen</title>
+<meta name="description" content="Bitcoin spielerisch verstehen: Lernwelten im Comic-Stil.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Orange Trail · Bitcoin spielerisch verstehen">
+<meta property="og:description" content="Bitcoin spielerisch verstehen, Level für Level.">
+<meta property="og:image" content="https://orange-trail.github.io/og.png">
+<meta property="og:url" content="https://orange-trail.github.io/">
+<link rel="stylesheet" href="lern.css?v=63">
+<style>
+/* Übersicht der Lernwelten: gleiche Farben und Schriften wie das Spiel. */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.w{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:inherit;min-height:170px}
+a.w:hover{border-color:rgba(255,201,77,.45);transform:translateY(-2px)}
+a.w{transition:transform .15s, border-color .15s}
+.w .ic{display:block;width:48px;height:48px;line-height:1;filter:drop-shadow(2px 3px 0 rgba(13,18,48,.45))}
+.w b{font:900 18px var(--f-display)}
+.w span{color:var(--muted);font-size:14px}
+.w.off{opacity:.6}
+.w .go{margin-top:auto;font-weight:800;color:var(--gold)}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp h2{margin:8px 0 0;font:900 20px var(--f-display)}
+.gsub{margin:-6px 0 2px;color:var(--muted);font-size:14px}
+.count{margin:0;color:var(--muted)} .count b{color:var(--gold)}
+.w .wn{margin-top:auto;font-size:12px;color:var(--muted);opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.w{min-height:150px;padding:14px}
+.w b{font-size:16px}
+.w .ic{width:44px;height:44px}
+.wrap > .back{align-self:flex-start}
+.path .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--gold);color:#2a1600;font:900 12px var(--f-num);margin-right:4px}
+.grp .cd{margin:-4px 0 2px;font-size:14px}
+.w .st8{position:absolute;bottom:14px;right:14px;font-size:12px;font-weight:800;color:var(--bull)}
+
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:820px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:480px){ .grid{grid-template-columns:1fr} .w{min-height:0} }
+.lvup{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px}
+.lvup span{display:grid;place-items:center;width:34px;height:34px;padding:3px;border-radius:50%;font-size:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);filter:grayscale(1);opacity:.45}
+.lvup span.got{filter:none;opacity:.8} .lvup span.on{filter:none;opacity:1;border-color:var(--gold);background:rgba(255,201,77,.15);transform:scale(1.15);box-shadow:0 0 18px -4px rgba(255,201,77,.7)}
+.lvup em{font-style:normal;font-size:14px;color:var(--muted);flex-basis:100%} .lvup em b{color:var(--gold)}
+/* Kapitel im Lernpfad */
+.kap{margin-top:10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:10px 12px}
+.kap[open]{border-color:rgba(255,201,77,.35);background:rgba(255,201,77,.04)}
+.kap > summary .ct{flex:1;min-width:0} .kap > summary .ct b{display:block;font:900 17px var(--f-display)} .kap > summary .ct small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.kap > summary .cn{flex:none;width:30px;height:30px;font-size:15px;margin:0}
+@media (max-width:520px){ .kap > summary .cp i{display:none} .kap > summary .ct b{font-size:16px} .kap > summary .ct small{font-size:12.5px} .kap{padding:10px} }
+.kap .cp{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px} .kap .cp i{display:block;width:54px;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden} .kap .cp u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--bull))} .kap .cp em{font:800 12px var(--f-num);font-style:normal;color:var(--muted)}
+.kap.full .cn{background:var(--bull)} .kap.full .cp em{color:var(--bull)}
+.w .no{position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 12px var(--f-num);background:rgba(255,255,255,.08);color:var(--muted)}
+.w.done .no{background:var(--bull);color:#04240f} .w.nx{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.35)}
+.path .next{margin:6px 0 4px}
+
+.resume{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:12px 14px;border-radius:16px;border:3px solid #0d1230;box-shadow:3px 3px 0 #0d1230;background:linear-gradient(135deg,#ffc94d,#f7931a);color:#241500;text-decoration:none;font:900 16px var(--f-display)}
+.resume .ic{flex:none;width:40px;height:40px} .resume .ic svg{width:100%;height:100%} .resume small{display:block;font:700 12px var(--f-body);opacity:.75} .resume span{flex:1;min-width:0} .resume::after{content:"→";font-size:22px}
+
+/* Lernpfad als Berg (Pfad-Ansicht) */
+.vsw{display:flex;width:max-content;margin:0 0 0 auto;padding:4px;border-radius:999px;background:#0b0f2a;border:2px solid #0d1230;box-shadow:inset 0 2px 6px rgba(0,0,0,.4)} .path.asmap details.kap{display:none}
+.vsw button{border:0;background:transparent;color:var(--muted);font:800 13px var(--f-body);padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.vsw button[aria-pressed="true"]{background:linear-gradient(180deg,#ffd36b,#f7a21a);color:#241500;box-shadow:0 3px 0 #b86e00}
+.mback{position:fixed;inset:0;background:rgba(4,6,20,.6);z-index:80;backdrop-filter:blur(2px)}
+.mpop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));max-height:70vh;overflow:auto;z-index:81;padding:14px;border-radius:20px;border:3px solid #0d1230;box-shadow:0 6px 0 #0d1230;background:linear-gradient(160deg,#2a1d5a,#161b46);animation:mpin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes mpin{from{transform:translate(-50%,40px);opacity:0}}
+.mpop .mph{display:flex;align-items:center;gap:10px} .mpop .mph b{flex:1;font:900 17px var(--f-display);color:#e3ccff}
+.mpop .mph button{width:36px;height:36px;border-radius:50%;border:2px solid #0d1230;background:#3b2a66;color:#fff;font-size:16px;cursor:pointer}
+.mpop p{margin:6px 0 10px;font-size:13.5px}
+.mpl{display:grid;gap:8px} .mpl a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(178,107,255,.12);border:2px solid rgba(178,107,255,.35);color:var(--ink);text-decoration:none;font-weight:800}
+.mpl a:hover{border-color:#b26bff} .mpl a.ok{border-color:var(--bull)} .mpl .ic{width:36px;height:36px;flex:none} .mpl .ic svg{width:100%;height:100%} .mpl span:nth-child(2){flex:1} .mpl em{font-style:normal;color:#e3ccff}
+.mapw .twk{animation:twk 3s ease-in-out infinite} @keyframes twk{50%{opacity:.15}}
+.mapw .shoot{opacity:0;animation:shoot 7s ease-in infinite} @keyframes shoot{0%,86%{opacity:0;transform:translate(0,0)}88%{opacity:1}100%{opacity:0;transform:translate(160px,70px)}}
+.mapw .s2{animation-delay:3.5s;animation-duration:9s}
+.mapw .fly2{opacity:0;animation:fly2 6s ease-in-out infinite} @keyframes fly2{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(14px,-60px)}}
+@media (prefers-reduced-motion:reduce){ .mapw .twk,.mapw .shoot,.mapw .fly2{animation:none} .mapw .shoot,.mapw .fly2{display:none} }
+.mapw .bob{animation:mbob 1.4s ease-in-out infinite} @keyframes mbob{50%{transform:translateY(-5px)}}
+.mapw .flag{transform-box:fill-box;transform-origin:0 50%;animation:mflag 1.8s ease-in-out infinite} @keyframes mflag{50%{transform:scaleX(.82) skewY(4deg)}}
+.mapw{margin-top:10px;height:72vh;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;background:#0b0f2a;scroll-behavior:smooth}
+.mapw svg{display:block;width:100%;height:auto} .mapw svg.min{animation:mapin .35s ease both} @keyframes mapin{from{opacity:0}} .mapw a,.mapw [data-b]{cursor:pointer}
+.mapw a:hover .nb,.mapw [data-b]:hover .nb{stroke:#ffc94d}
+.mapw .curr{animation:mpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center} @keyframes mpulse{50%{transform:scale(1.12)}}
+.mapw .spin{animation:mspin 8s linear infinite;transform-box:fill-box;transform-origin:center} @keyframes mspin{to{transform:rotate(360deg)}}
+.mapw .gold{animation:mdraw 1.6s ease-out both} @keyframes mdraw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+/* Aufgeräumter Kopf: kleiner Titel, Status-Kacheln, ein klarer Weiter-Knopf */
+.hero2{display:flex;align-items:center;gap:14px;margin:6px 0 14px} .hero2 .wico{width:56px;height:56px;margin:0;flex:none} .hero2 h1{margin:0;font-size:30px;line-height:1} .hero2 h1 span{color:#f7931a} .hero2 p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.stats > *{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-width:0}
+.stats small{font:700 11px var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em} .stats b{font:900 17px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats .lvb{display:flex;align-items:center;gap:8px} .stats .lvb i{flex:none;width:30px;height:30px} .stats .lvb i svg{width:100%;height:100%}
+.stats .bar{height:6px;border-radius:3px;background:#0b0f2a;overflow:hidden} .stats .bar u{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--bull))}
+.stats button{cursor:pointer;font:inherit;text-align:left}
+.resume{margin-top:12px} .wrap > .top .lvl{display:none} .alt{margin:6px 4px 0;font-size:13px;color:var(--muted)} .alt a{color:var(--gold);font-weight:800}
+.card.path .ph{display:flex;align-items:center;gap:10px} .card.path .ph h2{margin:0;flex:1} .pinfo{margin:6px 0 0;font-size:13px}
+@media (max-width:420px){ .hero2 h1{font-size:26px} .stats b{font-size:15px} .vsw button{padding:7px 10px} }
+/* Profi-Pfad: Vertiefungen nach dem Kapitel-Boss */
+details.pro{margin-top:10px;border-radius:14px;border:2px dashed rgba(178,107,255,.55);padding:8px 10px;background:rgba(178,107,255,.06)}
+details.pro > summary b{font:900 15px var(--f-display);color:#d6b8ff;white-space:nowrap} details.pro > summary small{flex:1;text-align:right;font-size:12px;color:var(--muted)}
+details.pro .w{border-color:rgba(178,107,255,.4)} details.pro.lock .w{opacity:.6} details.pro .w .lk{position:absolute;top:12px;right:14px;font-size:14px}
+/* Klappbare Bereiche */
+details.fold > summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary h2{margin:0;flex:1}
+details.fold > summary .sm{font-size:13px;white-space:nowrap}
+details.fold > summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc94d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
+details.fold[open] > summary::after{transform:rotate(180deg)}
+details.fold[open] > summary{margin-bottom:12px}
+.intro{position:fixed;inset:0;z-index:90;background:rgba(5,7,25,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fin .3s both}
+.ibox{position:relative;width:min(420px,100%);border-radius:24px;border:3px solid #0d1230;background:linear-gradient(#232a6a,#141a48);box-shadow:6px 6px 0 #0d1230;padding:26px 20px 20px;text-align:center;animation:fin .35s both}
+.ibox h2{margin:12px 0 6px;font:900 24px var(--f-display)} .ibox p{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--muted)} .ibox p b{color:var(--ink)}
+.ipic{display:grid;place-items:center;height:110px} .ipic img{border-radius:22%;filter:drop-shadow(0 8px 18px #0008)} .ipic .ib{width:96px;height:96px;display:block} .ipic .ib svg{width:100%;height:100%}
+.idots{display:flex;justify-content:center;gap:6px;margin-bottom:14px} .idots i{width:8px;height:8px;border-radius:50%;background:#3a4280} .idots i.on{background:var(--gold);width:22px;border-radius:4px}
+.ibox .ign{width:100%} .card.path.hl{animation:hlp 1.2s 2} @keyframes hlp{50%{box-shadow:0 0 0 4px #ffc94d,0 0 30px rgba(255,201,77,.6)}} .isk{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--muted);font:700 13px var(--f-body);cursor:pointer;padding:6px}
+.iwel{min-width:0;padding:30px clamp(14px,5vw,22px) 18px;background:radial-gradient(120% 70% at 50% 0%,#3a2f8a 0%,#1d2463 45%,#141a48 100%)}
+.iev{display:flex;align-items:center;justify-content:center;gap:2px;margin:4px 0 6px} .iev span{width:min(58px,14vw);height:min(58px,14vw);display:block;animation:ipop .5s var(--d) both} .iev span:last-child{width:min(76px,18vw);height:min(76px,18vw);filter:drop-shadow(0 0 14px rgba(255,201,77,.5))} .iev svg{width:100%;height:100%} .iev i{font-style:normal;font:900 22px var(--f-display);color:var(--gold);opacity:.7;animation:ipop .4s var(--d) both}
+@keyframes ipop{0%{transform:scale(.3) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
+.iwel h2{font-size:27px;line-height:1.15;margin:8px 0 8px} .iwel h2 span{color:var(--gold)} .iwel p{margin-bottom:14px}
+.istep{list-style:none;display:flex;gap:6px;justify-content:center;margin:0 0 12px;padding:0;counter-reset:s} .istep li{flex:1;min-width:0;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 2px;font:800 clamp(11px,3.4vw,13px) var(--f-body);color:var(--ink)} .istep b{display:block;font-size:20px;margin-bottom:2px}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px} .ichips span{font:700 12.5px var(--f-body);color:var(--muted);background:rgba(0,0,0,.2);border-radius:99px;padding:5px 10px}
+.iwel .ign{width:100%;justify-content:center;font-size:17px} .ilook{display:block;width:100%;margin:8px 0 6px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} .iwel small{display:block;color:var(--muted);font-size:12px;opacity:.8}
+.calm .iev span,.calm .iev i{animation:none}
+ @media(max-width:360px){.stats{grid-template-columns:1fr 1fr} .stats > :first-child{grid-column:1/-1}}
+.film{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 30%,#1a2160,#070a1e 75%);display:grid;place-items:center;padding:56px 16px 24px;animation:fIn .4s ease;cursor:pointer}
+.film.out{animation:fOut .35s ease forwards} @keyframes fIn{from{opacity:0}} @keyframes fOut{to{opacity:0}}
+.fbar{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px} .fbar i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden} .fbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7931a,#ffc94d);transition:width .35s ease}
+.fsk{position:absolute;top:28px;right:16px;border:0;background:rgba(255,255,255,.1);color:#fff;font:800 13px var(--f-body);padding:7px 12px;border-radius:999px;cursor:pointer}
+.fst{width:min(560px,100%);text-align:center} .fst .scn{height:min(46vh,340px);margin:0}
+.fcap{margin:20px 4px 0;font:700 clamp(18px,5vw,23px)/1.4 var(--f-body);color:#eef0ff;min-height:4.2em;text-wrap:balance} .fcap b{color:var(--gold)} .fcap.in{animation:capIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes capIn{from{opacity:0;transform:translateY(10px)}}
+.fhint{margin:10px 0 0;font:700 13px var(--f-body);color:#9aa2d6;animation:hint 1.6s ease-in-out infinite} @keyframes hint{50%{opacity:.45}}
+html.noscroll{overflow:hidden}
+.bossbtn.tre{text-decoration:none;color:inherit;background:linear-gradient(90deg,#5a4310,#2a1f08)}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="lexikon/">📖 Lexikon</a></div>
+  <header class="hero2"><img class="wico" id="heroIc" src="icon.svg" alt="" style="border-radius:22%"><div><h1><span>Orange</span> Trail</h1><p>Bitcoin spielerisch verstehen</p></div></header>
+  <div class="stats" id="stats"></div>
+  <a class="resume" id="resume" hidden></a>
+  <p class="alt" id="alt" hidden></p>
+  <details class="card daily fold" data-k="daily"><summary><h2 id="dly">🔥 Tagesfrage</h2><span class="muted sm" id="dlyS"></span></summary><div id="daily"></div></details>
+  <details class="card daily fold" data-k="rep"><summary><h2 id="rpH">🔁 Wiederholen</h2><span class="muted sm" id="rpS"></span></summary><div id="rep"></div></details>
+  <section class="card path" aria-labelledby="pth"><div class="ph"><h2 id="pth">🗺️ Lernpfad</h2><div class="vsw" id="vsw" role="group" aria-label="Ansicht wählen"><button type="button" data-v="map">🗺️ Pfad</button><button type="button" data-v="list">📋 Liste</button></div></div>
+    <p class="muted pinfo" id="pathCount"></p>
+    <div class="next" id="next" hidden></div>
+    <div class="mapw" id="mapw" hidden><div id="map"></div></div>
+    <details class="kap fold" data-k="1"><summary><span class="cn">1</span><span class="ct"><b>🏦 Geld verstehen</b><small>Was Geld ist, woher es kommt und warum es an Wert verliert.</small></span><span class="cp" data-cnt="1"><i><u></u></i><em></em></span></summary>
+      <div class="grid big">
+        <a class="w" href="geld/"><span class="ic" aria-hidden="true"></span><b>Was ist Geld?</b><span>Tausch-Insel und die drei Aufgaben von Geld.</span><span class="go">Tausch-Insel →</span></a>
+        <a class="w" href="geldgeschichte/"><span class="ic" aria-hidden="true"></span><b>Geldgeschichte</b><span>Muscheln, Gold, Papier, 1971 und Bitcoin in 9 Szenen.</span><span class="go">Geld-Zeitreise →</span></a>
+        <a class="w" href="geldschoepfung/"><span class="ic" aria-hidden="true"></span><b>Wie Geld entsteht</b><span>Spiel Bank: Warum jeder Kredit neues Geld erschafft.</span><span class="go">Geld-Maschine →</span></a>
+        <a class="w" href="cantillon/"><span class="ic" aria-hidden="true"></span><b>Cantillon-Effekt</b><span>Wer neues Geld zuerst bekommt, gewinnt. Wer zuletzt, verliert.</span><span class="go">Geldfluss →</span></a>
+        <a class="w" href="inflation/"><span class="ic" aria-hidden="true">💶</span><b>Geld &amp; Inflation</b><span>Warum verliert der Euro an Wert, und was ist bei Bitcoin anders?</span><span class="go">Kaufkraft-Supermarkt →</span></a>
+      </div>
+    </details>
+    <details class="kap fold" data-k="2"><summary><span class="cn">2</span><span class="ct"><b>🌱 Warum Bitcoin?</b><small>Das Kopier-Problem, gutes Geld, Knappheit und wie alles anfing.</small></span><span class="cp" data-cnt="2"><i><u></u></i><em></em></span></summary>
+      <div class="grid big">
+        <a class="w" href="start/"><span class="ic" aria-hidden="true"></span><b>Bitcoin in 5 Minuten</b><span>Das große Bild in 6 Comic-Szenen. Der perfekte Einstieg!</span><span class="go">Bitcoin in 5 Minuten →</span></a>
+        <a class="w" href="doppelt/"><span class="ic" aria-hidden="true"></span><b>Das Kopier-Problem</b><span>Warum digitales Geld so schwer ist und wie Bitcoin es ohne Bank löst.</span><span class="go">Kopier-Problem →</span></a>
+        <a class="w" href="eigenschaften/"><span class="ic" aria-hidden="true">⚔️</span><b>Was macht Bitcoin aus?</b><span>Euro, Gold und Bitcoin im Duell um 10 Eigenschaften. Dazu: digitaler Euro und Stablecoins.</span><span class="go">Geld-Duell →</span></a>
+        <a class="w" href="knappheit/"><span class="ic" aria-hidden="true"></span><b>Knappheits-Modelle</b><span>Stock-to-Flow: Wie knapp ist Bitcoin im Vergleich zu Gold?</span><span class="go">Knappheits-Messer →</span></a>
+        <a class="w" href="wert/"><span class="ic" aria-hidden="true"></span><b>Warum hat Bitcoin Wert?</b><span>Angebot, Nachfrage und warum der Kurs so schwankt.</span><span class="go">Wert-Waage →</span></a>
+        <a class="w" href="geschichte/"><span class="ic" aria-hidden="true">📜</span><b>Geschichte</b><span>Vom Whitepaper bis 100.000 $: Bitcoin in 15 Momenten.</span><span class="go">Zeitreise →</span></a>
+      </div>
+    </details>
+    <details class="kap fold" data-k="3"><summary><span class="cn">3</span><span class="ct"><b>⚙️ So funktioniert Bitcoin</b><small>Das große Ganze: Blöcke, Mining, Halving und wer alles prüft.</small></span><span class="cp" data-cnt="3"><i><u></u></i><em></em></span></summary>
+      <div class="grid big">
+        <a class="w" href="hashing/"><span class="ic" aria-hidden="true">🧬</span><b>Hashing</b><span>Der digitale Fingerabdruck: ein Zeichen ändern, alles ändert sich.</span><span class="go">Fingerabdruck-Maschine →</span></a>
+        <a class="w" href="blockchain/"><span class="ic" aria-hidden="true">🔗</span><b>Blockchain</b><span>Fälsch einen Block und sieh, wie die Kette bricht.</span><span class="go">Block-Kette →</span></a>
+        <a class="w" href="mining/"><span class="ic" aria-hidden="true">⛏</span><b>Mining &amp; Energie</b><span>Selbst minen, Difficulty verstehen und wie viel Strom Bitcoin braucht.</span><span class="go">Mining-Werkstatt →</span></a>
+        <a class="w" href="halving/"><span class="ic" aria-hidden="true">⏳</span><b>Knappheit &amp; Halving</b><span>Nur 21 Millionen, Halving-Countdown und wer die Miner danach bezahlt.</span><span class="go">Halving-Uhr →</span></a>
+        <a class="w" href="nodes/"><span class="ic" aria-hidden="true">🖥</span><b>Nodes &amp; Upgrades</b><span>Versuch, die Regeln zu brechen, und sieh, wie Bitcoin sich trotzdem ändert.</span><span class="go">Node-Wache →</span></a>
+        <a class="w" href="konsens/"><span class="ic" aria-hidden="true"></span><b>Wie sich alle einigen</b><span>Generäle-Problem, längste Kette, Anreize und Difficulty.</span><span class="go">Einigungs-Labor →</span></a>
+      </div>
+    </details>
+    <details class="kap fold" data-k="4"><summary><span class="cn">4</span><span class="ct"><b>🛡️ Sicher starten</b><small>Bevor du Bitcoin kaufst: Schlüssel, Wallet, Seed, Betrug und echte Risiken.</small></span><span class="cp" data-cnt="4"><i><u></u></i><em></em></span></summary>
+      <div class="grid big">
+        <a class="w" href="schluessel/"><span class="ic" aria-hidden="true">🔐</span><b>Schlüssel &amp; Signaturen</b><span>Selbst unterschreiben, fälschen versuchen und scheitern.</span><span class="go">Schlüssel-Labor →</span></a>
+        <a class="w" href="wallets/"><span class="ic" aria-hidden="true">🗄</span><b>Wallets</b><span>Börse, Handy, Hardware oder Multisig: Welche Wallet schützt wovor?</span><span class="go">Wallet-Check →</span></a>
+        <a class="w" href="seed/"><span class="ic" aria-hidden="true">🔑</span><b>Selbstverwahrung</b><span>12 oder 24 Wörter, die alles sind: aufschreiben, Backup-Plan, Brief für die Erben.</span><span class="go">Seed-Trainer →</span></a>
+        <a class="w" href="betrug/"><span class="ic" aria-hidden="true">🕵</span><b>Betrug erkennen</b><span>Echt oder Betrug? 10 typische Maschen im Test.</span><span class="go">Betrugs-Detektor →</span></a>
+        <a class="w" href="krypto/"><span class="ic" aria-hidden="true">🟠</span><b>Bitcoin vs. „Krypto“</b><span>Sechs Fragen, mit denen du jeden Coin prüfen kannst.</span><span class="go">Coin-Check →</span></a>
+        <a class="w" href="risiken/"><span class="ic" aria-hidden="true"></span><b>Echte Risiken</b><span>Was kann schiefgehen? Alle Risiken auf einen Blick, mit Gegenmitteln.</span><span class="go">Risiko-Radar →</span></a>
+      </div>
+    </details>
+    <details class="kap fold" data-k="5"><summary><span class="cn">5</span><span class="ct"><b>💸 Bezahlen &amp; Senden</b><small>Wie eine Zahlung wirklich abläuft, schnell und günstig.</small></span><span class="cp" data-cnt="5"><i><u></u></i><em></em></span></summary>
+      <div class="grid big">
+        <a class="w" href="utxo/"><span class="ic" aria-hidden="true">👛</span><b>Wechselgeld (UTXO)</b><span>Mit Bitcoin bezahlen und sehen, woher das Wechselgeld kommt.</span><span class="go">Wechselgeld-Kasse →</span></a>
+        <a class="w" href="senden/"><span class="ic" aria-hidden="true">📲</span><b>Senden &amp; Empfangen</b><span>Adresse prüfen, Testbetrag, Gebühr wählen: die erste Überweisung ohne Angst.</span><span class="go">Senden &amp; Empfangen →</span></a>
+        <a class="w" href="bahnhof/"><span class="ic" aria-hidden="true">🚉</span><b>Transaktionen &amp; Gebühren</b><span>Wie eine Überweisung in einen Block kommt.</span><span class="go">Mempool-Bahnhof →</span></a>
+        <a class="w" href="lightning/"><span class="ic" aria-hidden="true">⚡</span><b>Lightning</b><span>Kaffee bezahlen: Blockchain gegen Lightning im Rennen.</span><span class="go">Lightning-Rennen →</span></a>
+        <a class="w" href="privatsphaere/"><span class="ic" aria-hidden="true"></span><b>Privatsphäre</b><span>Wer sieht deine Zahlungen? Werde zum Spuren-Detektiv.</span><span class="go">Spuren-Detektiv →</span></a>
+        <a class="w" href="reise/"><span class="ic" aria-hidden="true"></span><b>Die Reise einer Zahlung</b><span>Das große Ganze: deine Zahlung durch alle 7 Stationen.</span><span class="go">Reise einer Zahlung →</span></a>
+      </div>
+    </details>
+    <details class="kap fold" data-k="6"><summary><span class="cn">6</span><span class="ct"><b>🧠 Klug handeln</b><small>Richtig kaufen, Sparplan statt Bauchgefühl, Finger weg vom Hebel und Mythen durchschauen.</small></span><span class="cp" data-cnt="6"><i><u></u></i><em></em></span></summary>
+      <div class="grid big">
+        <a class="w" href="kaufen/"><span class="ic" aria-hidden="true"></span><b>Bitcoin kaufen</b><span>Wo kaufen, versteckte Gebühren erkennen und sicher in die eigene Wallet.</span><span class="go">Erster Kauf →</span></a>
+        <a class="w" href="sparplan/"><span class="ic" aria-hidden="true">🗓</span><b>Sparplan</b><span>Was wäre aus jeden Monat 50 $ geworden? Probier es mit echten Kursen aus.</span><span class="go">Sparplan-Simulator →</span></a>
+        <a class="w" href="zyklen/"><span class="ic" aria-hidden="true"></span><b>Kurszyklen & Crashs</b><span>Alle großen Abstürze, wie lange die Erholung dauerte, und: Hältst du durch?</span><span class="go">Kurs-Achterbahn →</span></a>
+        <a class="w" href="fomo/"><span class="ic" aria-hidden="true">🎢</span><b>FOMO &amp; FUD</b><span>8 echte Momente: Kannst du deinen Gefühlen widerstehen?</span><span class="go">Gefühls-Achterbahn →</span></a>
+        <a class="w" href="hebel/"><span class="ic" aria-hidden="true">💥</span><b>Hebel &amp; Liquidationen</b><span>Teste eine gehebelte Wette an einem typischen Kursverlauf.</span><span class="go">Hebel-Falle →</span></a>
+        <a class="w" href="besitzer/"><span class="ic" aria-hidden="true"></span><b>Wem gehört Bitcoin?</b><span>Satoshi, ETFs, Firmen, Staaten und verlorene Coins im Überblick.</span><span class="go">Wem gehört Bitcoin? →</span></a>
+        <a class="w" href="mythen/"><span class="ic" aria-hidden="true"></span><b>Mythen-Check</b><span>Kriminalität, Schneeball, Quantencomputer? Gerüchte im ehrlichen Faktencheck.</span><span class="go">Mythen-Check →</span></a>
+        <a class="w" href="kritik/"><span class="ic" aria-hidden="true">⚖️</span><b>Kritik-Check</b><span>Die 9 stärksten Einwände gegen Bitcoin, fair mit Gegenargument. Du entscheidest.</span><span class="go">Kritik-Check →</span></a>
+      </div>
+    </details>
+  </section>
+  <details class="card fold" data-k="album"><summary><h2 id="alb">🃏 Boss-Karten</h2><span class="muted sm" id="albN"></span></summary>
+    <p class="muted" style="margin:0 0 10px">Schaffe alle Level einer Welt und besiege ihren Boss. Ohne einen Fehler gibt es die Glanzkarte. ✨</p>
+    <div class="tcards" id="album"></div>
+  </details>
+  <details class="card fold" data-k="titles"><summary><h2>🏅 Deine Titel</h2><span class="muted sm" id="ttlN"></span></summary><div class="titles" id="ttl"></div></details>
+  <details class="card fold sync" data-k="sync"><summary><h2>📲 Fortschritt mitnehmen</h2><span class="muted sm">Handy ↔ PC</span></summary>
+    <p class="muted" style="margin:0 0 8px;font-size:14px">Dein Fortschritt liegt nur in diesem Browser. Mit diesem Code nimmst du Fortschritt, Bosse, Serie und Titel auf ein anderes Gerät mit. Ohne Konto, nichts wird hochgeladen.</p>
+    <div class="acts"><button class="btn" id="syE" type="button">📤 Code erzeugen</button><button class="btn ghost" id="syS" type="button" hidden>🔗 Als Link teilen</button></div>
+    <textarea id="syT" placeholder="Hier erscheint dein Code. Auf dem anderen Gerät hier einfügen und „Übernehmen“ tippen." aria-label="Fortschritts-Code"></textarea>
+    <div class="acts"><button class="btn ghost" id="syI" type="button">📥 Code übernehmen</button></div>
+    <p class="msg2" id="syM"></p>
+  </details>
+  <div class="card" id="inst" hidden><h2 style="margin:0 0 4px">📱 Orange Trail als App</h2><p class="muted" id="instT" style="margin:0 0 8px;font-size:14px">Mit einem Symbol auf dem Startbildschirm bist du mit einem Tipp wieder da. Ohne App-Store, nichts wird hochgeladen.</p><div class="acts"><button class="btn" id="instB" type="button">📲 Installieren</button></div></div>
+  <p class="foot">Unterhaltung und Lernen, keine Anlageberatung. Keine Cookies, kein Tracking. <a href="#" id="guideOn" style="color:inherit">Satoshi ausblenden</a> · <a href="#" id="introOn" style="color:inherit">Kurzfilm ansehen</a> · <a href="#" id="calmOn" style="color:inherit">Weniger Bewegung</a><br><a href="ueber/" style="color:inherit">Über Orange Trail</a> · <a href="datenschutz/" style="color:inherit">Datenschutz</a> · <a href="#" id="rstOn" style="color:inherit">Fortschritt zurücksetzen</a></p>
+  <div class="card" id="rstBox" hidden><h2 style="margin:0 0 4px">🗑️ Fortschritt zurücksetzen?</h2><p class="muted" style="margin:0 0 10px;font-size:14px">Alle geschafften Level, Sterne, Bosse, Titel, die Serie und die Wiederholungsfragen werden auf diesem Gerät gelöscht. Auch Einstellungen wie Ton werden zurückgesetzt, die Seite startet wie beim ersten Besuch. Tipp: Vorher unter „Fortschritt mitnehmen“ einen Code sichern.</p><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="rstYes" style="background:linear-gradient(180deg,#ff7a8c,#e0405a);color:#fff">Ja, alles löschen</button><button class="btn ghost" type="button" id="rstNo">Abbrechen</button></div></div>
+</div>
+<script src="lern.js?v=89"></script>
+<script>
+// Lernpfad: Fortschritt aus dem eigenen Browser, Häkchen an den Karten, Empfehlung als Nächstes
+(() => {
+  const s = Lern.load(), nxS = Lern.nextStep(""), nxW = nxS && nxS.w ? [nxS.w] : null;
+  let n = 0;
+  // Karten: Nummer im Lernpfad, Status, nächste Welt hervorheben
+  Lern.PATH.forEach(([id, , path], i) => {
+    const d = Lern.done(s, id), card = document.querySelector(`a.w[href="${path}"]`); if (d) n++;
+    if (!card) return;
+    card.insertAdjacentHTML("afterbegin", `<span class="no">${d ? "✓" : i + 1}</span>`);
+    if (d) card.classList.add("done"); if (nxW && nxW[0] === id) card.classList.add("nx");
+    if (d || s[id]){ const x = document.createElement("span"); x.className = "st8"; x.textContent = d ? "✓ geschafft" : "besucht"; card.appendChild(x); }
+  });
+  // Titel anzeigen
+  { const had = Lern.titles(); document.getElementById("ttl").innerHTML = Lern.TITLES_LIST.map(([ic, n, d]) => `<div class="ttl ${had[n] ? "on" : ""}"><i>${ic}</i><span><b>${n}</b>${d}</span></div>`).join("");
+    document.getElementById("ttlN").textContent = `${Object.keys(had).length} von ${Lern.TITLES_LIST.length}`; }
+  // Fortschritt mitnehmen: Code erzeugen, teilen, übernehmen; Link mit #sync=… übernimmt automatisch
+  { const T = document.getElementById("syT"), M = document.getElementById("syM"), link = () => location.origin + location.pathname + "#sync=" + Lern.syncExport();
+    const take = code => { if (Lern.syncImport(code)){ M.textContent = "✓ Übernommen! Die Seite lädt neu …"; setTimeout(() => location.replace(location.pathname), 900); } else M.textContent = "✗ Der Code passt nicht. Bitte komplett kopieren."; };
+    document.getElementById("syE").onclick = () => { T.value = Lern.syncExport(); T.select(); M.textContent = "Code markiert, jetzt kopieren."; if (navigator.clipboard) navigator.clipboard.writeText(T.value).then(() => { M.textContent = "✓ Code kopiert. Auf dem anderen Gerät einfügen."; }).catch(() => {}); document.getElementById("syS").hidden = !navigator.share; };
+    document.getElementById("syS").onclick = () => navigator.share && navigator.share({title: "Mein Orange-Trail-Fortschritt", url: link()}).catch(() => {});
+    document.getElementById("syI").onclick = () => T.value.trim() && take(T.value);
+    const m = location.hash.match(/^#sync=(.+)$/); if (m){ history.replaceState(null, "", location.pathname); take(m[1]); }
+  }
+  // Comic-Zeichnungen statt Emojis
+  Lern.PATH.forEach(([id, , path]) => { const ic = document.querySelector(`a.w[href="${path}"] .ic`); if (ic) ic.innerHTML = Lern.art(Lern.CARD[id]); });
+  // Kapitel-Boss am Ende jedes Kapitels
+  const won = Lern.bossWon();
+  document.querySelectorAll("details.kap").forEach(d => { const k = +d.dataset.k - 1, c = Lern.CHAPTERS[k], ready = c[3].every(id => Lern.done(s, id)), [img, name] = Lern.BOSSES[k];
+    d.insertAdjacentHTML("beforeend", `<button class="bossbtn ${won[k] ? "won" : ""}" type="button" data-b="${k}" ${ready ? "" : "disabled"}><span class="bi">${Lern.art(img)}</span><span>${won[k] ? "🏆 " + name + " besiegt" : "⚔️ Boss: " + name}<small>${won[k] ? "Nochmal kämpfen?" : ready ? "5 Fragen auf Zeit. Bereit?" : "🔒 Schaffe erst alle Level dieser Welt"}</small></span></button>`); });
+  document.querySelectorAll(".bossbtn").forEach(b => b.onclick = () => Lern.boss(+b.dataset.b));
+  // Profi-Pfade: nach dem Boss freigeschaltet (vorher sichtbar, aber gedimmt)
+  const PD = {whitepaper: "Satoshis 9 Seiten Abschnitt für Abschnitt: Originalsätze einfach erklärt.", entropie: "Wie sicher ist ein Seed? Würfle dir einen und teste deinen Zufall.", ableitung: "Von 12 Wörtern bis zur Adresse: jede Station echt gerechnet.", sha256: "Die Hash-Maschine aufgeschraubt: 64 Runden Schritt für Schritt.",
+    kurven: "Punkte addieren auf der Kurve und die Einbahnstraße „mal G“.", signaturen: "ECDSA gegen Schnorr: live unterschreiben und Schlüssel bündeln.", adressen: "1…, 3…, bc1q…, bc1p…: Bausteine und Tippfehler-Schutz.",
+    merkle: "Wie tausende Zahlungen in einen einzigen Hash passen.", blockbau: "Du bist Miner: Pack den besten Block, rette eine Zahlung, entlarve Betrug.", hyperinflation: "Deutschland 1923, Simbabwe, Venezuela: Wenn Geld in Monaten verdampft.", goldstandard: "Was 100 Dollar an Gold kauften und wie Staaten die Regeln brachen.", vorlaeufer: "DigiCash, Hashcash, b-money: Bau Bitcoin aus seinen Vorfahren zusammen.", krimis: "Mt. Gox, FTX, Binance 2026: sechs echte Fälle, die du lösen kannst.", satoshi: "Spuren, Verdächtige, ein Gerichtsurteil: Ermittle selbst.", offline: "Blöcke aus dem All, Zahlungen per Funk: Bitcoin trotz Internet-Sperre.", psycho: "Verlustangst, Herdentrieb, Rückschau: drei Experimente mit dir.", lnnetz: "Routen, Kanal-Guthaben und das Schloss mit Geheimnis: Lightning selbst steuern.", script: "Jede Zahlung ist ein kleines Programm: Stapel, Multisig, Zeitschloss.", quanten: "Was Quantencomputer bedrohen und was Bitcoin vorbereitet."};
+  document.querySelectorAll("details.kap").forEach(d => { const k = +d.dataset.k - 1, L = Lern.PRO[k]; if (!L.length) return;
+    const open = won[k], dn = L.filter(id => Lern.done(s, id)).length;
+    d.insertAdjacentHTML("beforeend", `<details class="pro fold ${open ? "" : "lock"}" id="pro${k + 1}" data-k="p${k + 1}"><summary><b>🔬 Profi-Pfad</b><small>${open ? `${dn}/${L.length} geschafft` : "🔒 Empfohlen nach dem Boss"}</small></summary><div class="grid big">${L.map(id => { const [t, path] = Lern.TITLES[id], ok = Lern.done(s, id);
+      return `<a class="w ${ok ? "done" : ""}" href="${path}">${open ? `<span class="no">${ok ? "✓" : "🔬"}</span>` : '<span class="lk">🔒</span>'}<span class="ic" aria-hidden="true">${Lern.art(Lern.CARD[id])}</span><b>${t}</b><span>${PD[id]}</span><span class="go">Vertiefen →</span></a>`; }).join("")}</div></details>`); });
+  { const ph = location.hash.match(/^#pro(\d)$/), el = ph && document.getElementById("pro" + ph[1]); let vw = "map"; try { vw = localStorage.getItem("satsland-view") || "map"; } catch(e){} if (el && vw === "list") setTimeout(() => { el.open = true; el.closest("details.kap").open = true; history.replaceState(null, "", location.pathname); setTimeout(() => el.scrollIntoView({block: "start"}), 200); }, 0); }
+  // Direkt zum Boss über die Empfehlung (#boss1 … #boss5)
+  const bh = location.hash.match(/^#boss(\d)$/);
+  if (bh){ const b = document.querySelector(`.bossbtn[data-b="${+bh[1] - 1}"]`); if (b && !b.disabled){ b.closest("details").open = true; setTimeout(() => { b.scrollIntoView({block: "center"}); Lern.boss(+b.dataset.b); }, 300); history.replaceState(null, "", location.pathname); } }
+  // Kapitel: Fortschrittsbalken und Zähler
+  document.querySelectorAll("[data-cnt]").forEach(el => { const c = Lern.CHAPTERS[+el.dataset.cnt - 1], dn = c[3].filter(id => Lern.done(s, id)).length;
+    el.querySelector("u").style.width = dn/c[3].length*100 + "%"; el.querySelector("em").textContent = dn === c[3].length ? "✓ geschafft" : `${dn}/${c[3].length}`;
+    if (dn === c[3].length) el.closest(".kap").classList.add("full"); });
+  // App-Installation: Android/Chrome über das Browser-Angebot, iPhone mit kurzer Anleitung
+  { const box = document.getElementById("inst"), B = document.getElementById("instB"), app = matchMedia("(display-mode: standalone)").matches || navigator.standalone; let ev = null;
+    if (!app){ addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; box.hidden = false; });
+      if (/iphone|ipad|ipod/i.test(navigator.userAgent)){ box.hidden = false; B.hidden = true; document.getElementById("instT").innerHTML += " <b>So geht's auf dem iPhone:</b> unten auf <b>Teilen</b> (□↑) tippen, dann <b>„Zum Home-Bildschirm“</b>."; }
+      B.onclick = async () => { if (!ev) return; ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted"){ box.hidden = true; Lern.toast("📱 Orange Trail ist jetzt auf deinem Startbildschirm!"); } ev = null; }; } }
+  Lern.daily(document.getElementById("daily"));
+  Lern.review(document.getElementById("rep"), n => { document.getElementById("rpS").textContent = n ? n + " fällig" : ""; });
+
+  // ---------- Kurzfilm: Plankis Weg über den Orange Trail, erklärt die Seite als Geschichte (weiter per Tippen, überspringbar) ----------
+  function film(done){
+    const A = (k, x, y, sz, an = "", d = 0, st = "") => `<span class="a" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;${an ? `animation:${an};animation-delay:${d}s;` : ""}${st}">${Lern.art(k)}</span>`;
+    const F = (k, fx, fy, x, y, sz, d) => A(k, x, y, sz, "fly 1.4s cubic-bezier(.3,.7,.3,1) both", d, `--fx:${fx}%;--fy:${fy}%`);
+    const T = (t, x, y, d = 0, st = "") => `<span class="lbl" style="left:${x}%;top:${y}%;animation-delay:${d}s;${st}">${t}</span>`;
+    const SH = [
+      ["night", "Das ist <b>Planki</b>. Planki hat keine Ahnung von Geld. Und Bitcoin? Klingt nach Zauberei.", A("plankton", 50, 56, 96, "grow .6s cubic-bezier(.3,1.6,.5,1) both, bobA 2.2s ease-in-out .7s infinite", .1) + T("?", 24, 30, .9, "font-size:28px") + T("₿ ?", 78, 34, 1.3, "font-size:20px")],
+      ["dawn", "Eines Tages entdeckt Planki einen <b>orangen Pfad</b>. Ganz oben, so heißt es, wartet ein Schatz: <b>endlich verstehen.</b>", `<svg class="line" viewBox="0 0 400 210" preserveAspectRatio="none"><path d="M30 190 C120 180 90 120 180 120 S310 70 350 40" stroke="#f7931a" stroke-dasharray="10 8" style="stroke-width:7;stroke-dasharray:900"/></svg>` + A("plankton", 12, 84, 46) + A("trophy", 88, 18, 52, "grow .6s cubic-bezier(.3,1.6,.5,1) both", 2.2) + T("Gipfel", 70, 10, 2.5)],
+      ["day", "Unterwegs: <b>6 Welten</b>. Hier wird nicht gepaukt, hier wird <b>ausprobiert</b>: Fisch gegen Brot tauschen, selbst minen, einen Block fälschen.", A("fish", 20, 58, 52, "grow .5s both", .2) + A("pick", 40, 42, 56, "grow .5s both", .7) + A("block", 62, 60, 56, "grow .5s both", 1.2) + A("phone", 82, 42, 50, "grow .5s both", 1.7)],
+      ["dusk", "Am Ende jeder Welt wartet ein <b>Boss</b>: der Gelddrucker, das FOMO-Monster … Nur wer verstanden hat, gewinnt.", A("printer", 30, 56, 96, "sshake .5s ease .5s 4") + A("fomo", 72, 54, 90, "grow .6s both", 1) + T("BOSS", 50, 16, .4, "background:#e74c3c;color:#fff;font-size:18px")],
+      ["day", "Mit jedem Level wächst Planki: <b>Garnele, Fisch, Delfin</b> … bis zum <b>Wal</b>.", ["plankton", "shrimp", "fish", "dolphin", "whale"].map((k, i) => A(k, 12 + i*19, 56, 26 + i*12, "grow .5s cubic-bezier(.3,1.6,.5,1) both", .2 + i*.45)).join("") + T("🐋 Wal", 88, 18, 2.3)],
+      ["gold", "Jetzt bist <b>du</b> dran. Ohne Vorwissen, ohne Anmeldung, <b>ca. 5 Minuten</b> pro Level. Kostenlos.", A("plankton", 30, 56, 70, "bobA 1.6s ease-in-out infinite") + A("coin", 68, 46, 90, "grow .7s cubic-bezier(.3,1.6,.5,1) both", .4) + T("Los geht's!", 50, 86, 1, "font-size:18px;background:#f7931a;color:#2a1600")],
+    ];
+    const o = document.createElement("div"); o.className = "film"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Kurzfilm: Plankis Weg über den Orange Trail");
+    o.innerHTML = `<div class="fbar">${SH.map(() => "<i><b></b></i>").join("")}</div><button type="button" class="fsk">Überspringen ›</button><div class="fst"><div class="scn" id="fScn" aria-hidden="true"></div><p class="fcap" id="fCap" aria-live="polite"></p><p class="fhint">Tippen für weiter</p></div>`;
+    document.body.appendChild(o); document.documentElement.classList.add("noscroll");
+    let k = -1, tm = 0;
+    const bars = [...o.querySelectorAll(".fbar b")];
+    const close = () => { clearTimeout(tm); o.classList.add("out"); document.documentElement.classList.remove("noscroll"); setTimeout(() => { o.remove(); done && done(); }, 350); };
+    const show = i => { if (i >= SH.length) return close(); k = i; clearTimeout(tm);
+      bars.forEach((b, j) => { b.style.width = j <= k ? "100%" : "0"; });
+      const sc = o.querySelector("#fScn"); sc.className = "scn " + SH[k][0]; sc.innerHTML = SH[k][2];
+      const cap = o.querySelector("#fCap"); cap.innerHTML = SH[k][1]; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
+      sc.querySelectorAll("[data-cnt]").forEach(el => { const e = +el.dataset.cnt, t0 = performance.now(); (function f(t){ const q = Math.min(1, (t - t0)/1800); el.textContent = Math.round(e*(1 - Math.pow(1 - q, 3))).toLocaleString("de-DE"); if (q < 1) requestAnimationFrame(f); })(t0); });
+      Lern.sfx("click"); o.querySelector(".fhint").textContent = k === SH.length - 1 ? "Tippen zum Starten" : "Tippen für weiter ›"; };
+    o.querySelector(".fsk").onclick = e => { e.stopPropagation(); close(); };
+    o.addEventListener("click", () => show(k + 1));
+    o.addEventListener("keydown", e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === " "){ e.preventDefault(); show(k + 1); } });
+    o.querySelector(".fsk").focus(); show(0);
+  }
+  // Einführung beim allerersten Besuch (3 kurze Karten)
+  function intro(){   // Startbildschirm für neue Besucher: Versprechen, Ablauf, ein klarer Start
+    const o = document.createElement("div"); o.className = "intro"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Willkommen bei Orange Trail"); document.body.appendChild(o);
+    const first = Lern.TITLES[Lern.PATH[0][0] || Lern.PATH[0]], ev = ["plankton", "fish", "dolphin", "whale"];
+    const end = go => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} o.remove(); if (go){ const pc = document.querySelector(".card.path"); if (pc){ pc.scrollIntoView({behavior: "smooth", block: "start"}); pc.classList.add("hl"); setTimeout(() => pc.classList.remove("hl"), 2600); } } };
+    o.innerHTML = `<div class="ibox iwel"><button type="button" class="isk">Später</button>
+      <div class="iev">${ev.map((a, k) => `<span style="--d:${k * .18}s">${Lern.art(a)}</span>${k < 3 ? '<i style="--d:' + (k * .18 + .09) + 's">›</i>' : ""}`).join("")}</div>
+      <h2>Bitcoin verstehen.<br><span>Level für Level.</span></h2>
+      <p>Mit jedem Level wächst dein Rang: Du startest als <b>Plankton</b> und wirst zum <b>Wal</b>. ${Lern.PATH.length} kurze Level in 6 Welten, jede Welt endet mit einem Boss.</p>
+      <ol class="istep"><li><b>🎛️</b>Ausprobieren</li><li><b>💡</b>Verstehen</li><li><b>✅</b>Quizfragen</li></ol>
+      <div class="ichips"><span>⏱️ ca. 5 Min. pro Level</span><span>🎓 ohne Vorwissen</span><span>🔒 ohne Anmeldung</span></div>
+      <a class="btn ign" href="${first[1]}">🐚 Los geht's: ${first[0]}</a>
+      <button type="button" class="ilook">Erst mal umschauen</button>
+      <small>Kostenlos, ohne Tracking. Dein Fortschritt bleibt in diesem Browser.</small></div>`;
+    o.querySelector(".isk").onclick = () => end(false); o.querySelector(".ilook").onclick = () => end(true);
+    o.querySelector(".ign").onclick = () => { try { localStorage.setItem("satsland-intro", "1"); } catch(e){} };
+    o.addEventListener("keydown", e => { if (e.key === "Escape") end(false); }); o.querySelector(".ign").focus();
+  }
+  { let seen = false; try { seen = localStorage.getItem("satsland-intro") === "1"; } catch(e){} if (!seen && !Lern.count(s)) film(intro); }
+  document.getElementById("introOn").onclick = e => { e.preventDefault(); film(); };
+  { const c = document.getElementById("calmOn"); c.textContent = Lern.calm ? "Bewegung wieder an" : "Weniger Bewegung"; c.onclick = e => { e.preventDefault(); Lern.calmToggle(); }; }
+  { const box = document.getElementById("rstBox");   // Fortschritt zurücksetzen: Box zeigen, bestätigen, löschen
+    document.getElementById("rstOn").onclick = e => { e.preventDefault(); box.hidden = false; box.scrollIntoView({behavior: "smooth", block: "center"}); };
+    document.getElementById("rstNo").onclick = () => { box.hidden = true; };
+    document.getElementById("rstYes").onclick = () => {   // wie beim allerersten Besuch: alles von Orange Trail löschen (nur die DEV-Sicherung bleibt)
+      try { Object.keys(localStorage).filter(k => /^(bvb|satsland)-/.test(k) && k !== "satsland-dev-backup").forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch(e){}
+      scrollTo(0, 0); location.replace(location.pathname); }; }
+  { const gl = document.getElementById("guideOn"); let off = false; try { off = localStorage.getItem(Lern.GK) === "1"; } catch(x){}   // Satoshi aus- und wieder einblenden
+    gl.textContent = off ? "Satoshi einblenden" : "Satoshi ausblenden";
+    gl.onclick = e => { e.preventDefault(); try { off ? localStorage.removeItem(Lern.GK) : localStorage.setItem(Lern.GK, "1"); } catch(x){} location.reload(); }; }
+  document.getElementById("album").innerHTML = Lern.BOSSES.map((b, k) => Lern.bossCard(k)).join("") + Lern.finalCard();
+  { const w5 = Lern.bossWon(), ready5 = Lern.BOSSES.every((x, k) => w5[k]);
+    document.getElementById("album").insertAdjacentHTML("afterend", `<button class="bossbtn ${w5.f ? "won" : ""}" id="finalBtn" type="button" ${ready5 ? "" : "disabled"}><span class="bi">${Lern.art(w5.f ? "mirror" : "hood")}</span><span>${w5.f ? "🪞 Altes Ich besiegt" : "★ Endboss: Dein altes Ich"}<small>${ready5 ? "13 alte Sprüche widerlegen, höchstens 2 Fehler" : "🔒 Besiege erst alle 6 Welt-Bosse"}</small></span></button>`);
+    document.getElementById("finalBtn").onclick = () => Lern.boss("f");
+    let tr = {}; try { tr = JSON.parse(localStorage.getItem("satsland-tresor")) || {}; } catch(e){}
+    document.getElementById("finalBtn").insertAdjacentHTML("afterend", w5.f ? `<a class="bossbtn tre ${tr.open ? "won" : ""}" href="tresor/"><span class="bi">${Lern.art("bag")}</span><span>${tr.open ? "🏆 Tresor geknackt" : "🗝️ Finale: Der Tresor"}<small>${tr.open ? "Urkunde ansehen" : "Vier Schlösser aus allem, was du gelernt hast"}</small></span></a>` : `<button class="bossbtn tre" type="button" disabled><span class="bi">${Lern.art("bag")}</span><span>🗝️ Finale: Der Tresor<small>🔒 Öffnet sich nach dem Endboss</small></span></button>`); }
+  document.getElementById("albN").textContent = `${Lern.BOSSES.filter((x, k) => Lern.bossWon()[k]).length} von ${Lern.BOSSES.length}${Lern.bossWon().f ? " · 👑" : ""}`;
+  // Klappbereiche: gemerkter Zustand, sonst sinnvoller Standard
+  let fold = {}; try { fold = JSON.parse(localStorage.getItem("satsland-fold")) || {}; } catch(e){}
+  const nxCh = nxS ? (nxS.w ? Lern.chapterOf(nxS.w) : nxS.b) + 1 : Lern.count(s) ? 6 : 1, dly = Lern.streak();
+  const def = {daily: false, album: false, rep: Lern.repDue().length > 0};
+  document.querySelectorAll("details.fold").forEach(d => {
+    const k = d.dataset.k; d.open = k in fold ? fold[k] : k in def ? def[k] : +k === nxCh;
+    d.addEventListener("toggle", () => { fold[k] = d.open; try { localStorage.setItem("satsland-fold", JSON.stringify(fold)); } catch(e){} });
+  });
+  document.getElementById("dlyS").textContent = dly.streak ? `🔥 ${dly.streak}` + (dly.last === new Date().toLocaleDateString("sv-SE") ? " · erledigt" : "") : "✨ Neue Frage";
+  document.getElementById("pathCount").innerHTML = ["6 Welten", `${Lern.PATH.length} Level`, "6 Bosse", "👑 Endboss", `🔬 ${Lern.PRO.flat().length} Profi`].map(t => `<span style="white-space:nowrap">${t}</span>`).join(" · ");
+  // Status-Kacheln: Rang, aktuelle Welt, Serie
+  const L = Lern.level(n), nx = Lern.LEVELS.find(l => l[0] > n), lv = Lern.LEVELS.find(l => l[2] === L.name), lo = lv ? lv[0] : 0, pct = nx ? (n - lo) / (nx[0] - lo) * 100 : 100;
+  document.getElementById("stats").innerHTML = `<div title="${nx ? `Noch ${nx[0] - n} bis ${nx[2]}` : "Höchster Rang"}"><small>Rang</small><span class="lvb"><i>${Lern.art(lv ? lv[3] : "plankton")}</i><b>${L.name}</b></span><span class="bar"><u style="width:${pct}%"></u></span></div>
+    <div title="Geschaffte Level in deiner aktuellen Welt"><small>Welt ${nxCh}</small><b>${Lern.CHAPTERS[nxCh - 1][3].filter(id => Lern.done(s, id)).length}/${Lern.CHAPTERS[nxCh - 1][3].length} <span style="font-size:12px;color:var(--muted)">Level</span></b></div>
+    <button type="button" id="stDl"><small>Serie</small><b>🔥 ${dly.streak || 0}</b></button>`;
+  document.getElementById("stDl").onclick = () => { const d = document.querySelector('details[data-k="daily"]'); d.open = true; d.scrollIntoView({behavior: "smooth", block: "start"}); };
+  Lern.renderNext("", "");
+
+  // ---------- Pfad-Ansicht: Lernpfad als Berg mit Profi-Abzweigungen ----------
+  const sec = document.querySelector(".card.path"), mapw = document.getElementById("mapw");
+  let view = "map"; try { view = localStorage.getItem("satsland-view") || "map"; } catch(e){}
+  function drawMap(first){
+    const L = Lern, W = Math.min(720, Math.max(320, mapw.clientWidth || 360)), nar = W < 520, R = nar ? 27 : 30, STEP = nar ? 92 : 96, GAP = 118;
+    const nodes = []; L.CHAPTERS.forEach((c, k) => { c[3].forEach(id => nodes.push({t: "w", id, k})); nodes.push({t: "b", k}); });
+    const N = nodes.length, H = 350 + N * STEP + 6 * GAP, BASE = H - 90, A = Math.min(118, W * .25);
+    const y = i => BASE - i * STEP - nodes[Math.min(i, N - 1)].k * GAP - (i >= 0 ? GAP * .55 : 0), x = i => W / 2 + Math.sin(i * .95) * A;
+    const P = nodes.map((n, i) => [x(i), y(i)]), peakY = y(N - 1) - 150;
+    const isDone = n => n.t === "b" ? !!won[n.k] : Lern.done(s, n.id);
+    let cur = nodes.findIndex(n => !isDone(n)); if (cur < 0) cur = N;
+    const CH = ["#ffc94d", "#34d982", "#7cc4ff", "#ff9a6a", "#b26bff", "#ff5c73"];
+    const curve = pts => { let d = `M${pts[0][0]},${pts[0][1]}`; for (let i = 0; i < pts.length - 1; i++){ const a = pts[i - 1] || pts[i], b = pts[i], c = pts[i + 1], e = pts[i + 2] || c;
+      d += ` C${b[0] + (c[0] - a[0]) / 5},${b[1] + (c[1] - a[1]) / 5} ${c[0] - (e[0] - b[0]) / 5},${c[1] - (e[1] - b[1]) / 5} ${c[0]},${c[1]}`; } return d; };
+    const art = (n, cx, cy, sz) => L.art(n).replace("<svg", `<svg x="${cx - sz / 2}" y="${cy - sz / 2}" width="${sz}" height="${sz}"`);
+    const chip = (cx, cy, t, side, col = "#dfe3ff", bg = "rgba(11,15,42,.88)", fs = 12.5) => { const L = t.split("\n"), lh = fs * 1.2, h = 26 + (L.length - 1) * lh, w = Math.max(...L.map(l => l.length)) * fs * .56 + 18, x0 = Math.max(4, Math.min(W - 4 - w, side > 0 ? cx : side < 0 ? cx - w : cx - w / 2));
+      return `<rect x="${x0}" y="${cy - h / 2}" width="${w}" height="${h}" rx="13" fill="${bg}"/><text x="${x0 + w / 2}" y="${cy + 4.5 - (L.length - 1) * lh / 2}" fill="${col}" font-size="${fs}" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">${L.map((l, k) => `<tspan x="${x0 + w / 2}" dy="${k ? lh : 0}">${l}</tspan>`).join("")}</text>`; };
+    let g = `<defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04061a"/><stop offset=".6" stop-color="#11174a"/><stop offset="1" stop-color="#1b2361"/></linearGradient>
+      <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3274"/><stop offset="1" stop-color="#161c4c"/></linearGradient>
+      <radialGradient id="mglow"><stop offset="0" stop-color="#ffc94d" stop-opacity=".75"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>
+      <filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${W}" height="${H}" fill="url(#msky)"/>`;
+    for (let i = 0; i < 110; i++) g += `<circle class="${i % 4 ? "" : "twk"}" style="animation-delay:${(i * .37) % 4}s" cx="${(i * 137.5) % W}" cy="${(i * 89.3) % (H * .8)}" r="${(i % 3) * .5 + .5}" fill="#fff" opacity="${.2 + (i % 5) / 10}"/>`;
+    g += `<circle cx="56" cy="${peakY - 70}" r="20" fill="#fff6d8" opacity=".9"/><circle cx="65" cy="${peakY - 76}" r="18" fill="#0a0e30"/>`;
+    // Pyramide als ruhige Silhouette im Hintergrund
+    g += `<path d="M${W / 2},${peakY - 70} L${W + 40},${H} L-40,${H}Z" fill="url(#mtn)" opacity=".75"/><path d="M${W / 2},${peakY - 70} L${W + 40},${H} L${W / 2 + 26},${H}Z" fill="#000" opacity=".16"/><path d="M${W / 2},${peakY - 70} l-34 62 15-6 19 20 20-24 14 8z" fill="#eef0ff" opacity=".9"/>`;
+    // Welt-Stimmung: zarte Farbe je Welt am Rand, weich ineinander übergehend
+    g += `<linearGradient id="wfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="wfm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#wfg)"/></mask>`;
+    { let st2 = 0, deco = ""; L.CHAPTERS.forEach((c, k) => { const a0 = st2, a1 = st2 + c[3].length; st2 = a1 + 1;
+      const top = y(a1) - R - 30, bot = a0 ? y(a0) + R + 30 : y(a0) + R + 30;
+      deco += `<rect x="0" y="${top}" width="${W}" height="${bot - top}" fill="url(#wt${k})" mask="url(#wfm)"/>`;
+      g += `<linearGradient id="wt${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${CH[k]}" stop-opacity=".09"/><stop offset=".5" stop-color="${CH[k]}" stop-opacity="0"/><stop offset="1" stop-color="${CH[k]}" stop-opacity=".09"/></linearGradient>`;
+      });
+      g += `<g class="deco" aria-hidden="true" pointer-events="none">${deco}</g>`; }
+    g += `<g class="shoot"><line x1="${W * .12}" y1="${peakY - 30}" x2="${W * .12 + 70}" y2="${peakY}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g><g class="shoot s2"><line x1="${W * .55}" y1="${H * .45}" x2="${W * .55 + 60}" y2="${H * .45 + 26}" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`;
+    for (let i = 0; i < 12; i++){ const n = (i * 7) % (N - 1); g += `<circle class="fly2" style="animation-delay:${(i * .53) % 6}s" cx="${(P[n][0] + ((i * 53) % 120 - 60)).toFixed(0)}" cy="${P[n][1].toFixed(0)}" r="2.2" fill="#ffe08a"/>`; }
+    // Weg: dunkle Spur, goldener erledigter Teil mit Glühen
+    const all = [[P[0][0], P[0][1] + R + 16], ...P, [W / 2, peakY]], done = all.slice(0, Math.min(all.length, cur + 2));
+    g += `<path d="${curve(all)}" fill="none" stroke="#0a0d26" stroke-width="${nar ? 30 : 34}" stroke-linecap="round"/><path d="${curve(all)}" fill="none" stroke="#283070" stroke-width="${nar ? 20 : 24}" stroke-linecap="round"/><path d="${curve(all)}" fill="none" stroke="#4a54a0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+    if (done.length > 1) g += `<path d="${curve(done)}" fill="none" stroke="#ffc94d" stroke-width="${nar ? 20 : 24}" stroke-linecap="round" filter="url(#gl)" opacity=".55"/><path class="${first ? "gold" : ""}" id="mgold" d="${curve(done)}" fill="none" stroke="#ffc94d" stroke-width="${nar ? 16 : 19}" stroke-linecap="round"/>`;
+    // Kapitel-Karten über die ganze Breite
+    let st = 0; L.CHAPTERS.forEach((c, k) => { const i = st; st += c[3].length + 1; const cy = i ? (y(i - 1) - R - 59 + y(i) + R + 8) / 2 : y(0) + R + 50, dn = c[3].filter(id => Lern.done(s, id)).length, all3 = dn === c[3].length, w = W - 28, h = 50;
+      g += `<g><rect x="14" y="${cy - h / 2 + 4}" width="${w}" height="${h}" rx="16" fill="#0a0d26"/><rect x="14" y="${cy - h / 2}" width="${w}" height="${h}" rx="16" fill="#1a2058" stroke="${CH[k]}" stroke-width="2.5"/>
+        <rect x="14" y="${cy - h / 2}" width="10" height="${h}" rx="5" fill="${CH[k]}"/><text x="38" y="${cy - 3}" fill="${CH[k]}" font-size="11" font-weight="900" font-family="system-ui" letter-spacing="1">WELT ${k + 1}</text>
+        <text x="38" y="${cy + 15}" fill="#fff" font-size="${nar ? 15 : 16}" font-weight="900" font-family="Arial Black,system-ui">${c[0]} ${c[1]}</text>
+        <rect x="${W - 104}" y="${cy - 5}" width="70" height="10" rx="5" fill="#0a0d26"/><rect x="${W - 104}" y="${cy - 5}" width="${70 * dn / c[3].length}" height="10" rx="5" fill="${CH[k]}"/>
+        <text x="${W - 69}" y="${cy - 11}" fill="#aab2d8" font-size="11" font-weight="800" text-anchor="middle" font-family="system-ui">${all3 ? "✓ fertig" : dn + "/" + c[3].length}</text></g>`; });
+    // Stationen
+    let bubble = "";
+    nodes.forEach((n, i) => { const [cx, cy] = P[i], ok = isDone(n), now = i === cur, boss = n.t === "b", r = boss ? R + 9 : R, locked = !ok && !now;
+      const lt = false, ready = boss && L.CHAPTERS[n.k][3].every(id => Lern.done(s, id)), base = boss ? (ok ? "#c4581c" : ready ? "#a33a5a" : "#3a2a4a")   : ok ? "#ff9f2e" : now ? "#ffc94d" : lt ? "#fff4ea" : "#323a7a";
+      const lip = boss ? (ok ? "#7a3410" : "#21162e") : ok ? "#c46a10" : now ? "#c98a00" : lt ? "#d9b4a4" : "#1c2256";
+      const name = boss ? L.BOSSES[n.k][1] : L.TITLES[n.id][0], fs = boss ? 13 : 12.5;
+      // Schild immer neben den Knoten: erst zur freien Seite, sonst andere Seite, sonst zweizeilig, nur notfalls darunter
+      const wOf = t => Math.max(...t.split("\n").map(l => l.length)) * fs * .56 + 18, fits = (t, sd) => sd > 0 ? cx + r + 8 + wOf(t) <= W - 4 : cx - r - 8 - wOf(t) >= 4;
+      const brk = t => { let b = -1; for (let k = 0; k < t.length; k++) if ((t[k] === " " || t[k] === "-") && k > 3 && (b < 0 || Math.abs(k - t.length / 2) < Math.abs(b - t.length / 2))) b = k; return b < 0 ? t : t[b] === "-" ? t.slice(0, b + 1) + "\n" + t.slice(b + 1) : t.slice(0, b) + "\n" + t.slice(b + 1); };
+      let lab = (boss && ok ? "🏆 " : "") + name, side = cx > W / 2 ? -1 : 1;
+      if (!fits(lab, side)){ if (fits(lab, -side)) side = -side; else { const l2 = brk(lab); if (fits(l2, side)) lab = l2; else if (fits(l2, -side)){ lab = l2; side = -side; } else side = 0; } }
+      g += boss ? `<g data-b="${n.k}" role="button" tabindex="0" aria-label="Boss: ${name}">` : `<a href="${L.TITLES[n.id][1]}" aria-label="${name}">`;
+      if (now) g += `<circle cx="${cx}" cy="${cy}" r="${r + 34}" fill="url(#mglow)"/><circle class="spin" cx="${cx}" cy="${cy}" r="${r + 10}" fill="none" stroke="#ffc94d" stroke-width="4" stroke-dasharray="7 7"/>`;
+      g += `<g class="${now ? "curr" : ""}"><ellipse cx="${cx}" cy="${cy + 8}" rx="${r}" ry="${r * .92}" fill="${lip}" stroke="#0a0d26" stroke-width="3"/><circle class="nb" cx="${cx}" cy="${cy}" r="${r}" fill="${base}" stroke="#0a0d26" stroke-width="3"/><ellipse cx="${cx - r * .3}" cy="${cy - r * .45}" rx="${r * .38}" ry="${r * .2}" fill="#fff" opacity="${locked ? .08 : .3}"/>
+        <g opacity="${locked && !boss ? .8 : 1}">${art(boss ? L.BOSSES[n.k][0] : L.CARD[n.id], cx, cy, boss ? r * 1.75 : r * 1.3)}</g></g>`;
+      if (ok) g += `<circle cx="${cx + r * .75}" cy="${cy - r * .7}" r="10" fill="#fff" stroke="#0a0d26" stroke-width="2.5"/><path d="M${cx + r * .75 - 5} ${cy - r * .7}l3.5 3.5 6.5-7.5" fill="none" stroke="#178a4c" stroke-width="3" stroke-linecap="round"/>`;
+      g += chip(cx + side * (r + 8), side ? cy : boss ? cy - r - (now ? 58 : 20) : cy + r + 24, lab, side, boss ? "#ffb3c2" : now ? "#ffc94d" : ok ? "#ffe2b8" : lt ? "#f6e3ee" : "#9aa2c8", boss ? "rgba(58,20,40,.92)" : lt ? "rgba(70,30,70,.86)" : "rgba(11,15,42,.88)", boss ? 13 : 12.5);
+      // Sprechblase zuletzt zeichnen (liegt dann oben) und vom nächsten Knoten weg schieben
+      if (now){ const nx = P[i + 1] ? P[i + 1][0] : cx, bx = Math.max(36, Math.min(W - 36, cx + (nx > cx ? -22 : 22))), by = cy - r - 14;
+        bubble = `<g class="bob"><path d="M${cx - 6} ${by - 3}l${(cx - bx) * .2 + 6} 12 6-12z" fill="#fff" stroke="#0a0d26" stroke-width="3" stroke-linejoin="round"/><rect x="${bx - 32}" y="${by - 30}" width="64" height="30" rx="15" fill="#fff" stroke="#0a0d26" stroke-width="3"/><rect x="${cx - 7}" y="${by - 4}" width="14" height="4" fill="#fff"/><text x="${bx}" y="${by - 10}" font-size="14" font-weight="900" text-anchor="middle" font-family="system-ui" fill="#0a0d26">${boss ? "KAMPF!" : "START"}</text></g>`; }
+      g += boss ? "</g>" : "</a>";
+      // Profi-Abzweigung: kleines Portal neben dem Boss
+      if (boss && L.PRO[n.k].length){ const ps = side || (cx > W / 2 ? -1 : 1); const open = !!won[n.k], pd = L.PRO[n.k].filter(id => Lern.done(s, id)).length, tot = L.PRO[n.k].length, px = Math.max(26, Math.min(W - 26, cx + ps * (nar ? 112 : 150))), py = cy + 46;
+        g += `<a href="#pro${n.k + 1}" data-pro="${n.k + 1}" aria-label="Profi-Pfad Welt ${n.k + 1}"><title>🔬 Profi-Pfad: ${pd}/${tot} Vertiefungen</title><path d="M${cx + ps * r * .8} ${cy + r * .5} Q${(cx + px) / 2} ${py + 12} ${px - ps * 20} ${py}" fill="none" stroke="#b26bff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" opacity="${open ? 1 : .55}"/>
+          <circle cx="${px}" cy="${py + 5}" r="20" fill="#2a1450"/><circle cx="${px}" cy="${py}" r="20" fill="${open ? "#7b3fe0" : "#3b2a66"}" stroke="#0a0d26" stroke-width="3"/><text x="${px}" y="${py + 7}" font-size="19" text-anchor="middle">🔬</text>
+          <circle cx="${px + 15}" cy="${py - 14}" r="10" fill="${open ? "#b26bff" : "#5a4a80"}" stroke="#0a0d26" stroke-width="2.5"/><text x="${px + 15}" y="${py - 10}" fill="#fff" font-size="11" font-weight="900" text-anchor="middle" font-family="system-ui">${open ? tot - pd || "✓" : "🔒"}</text></a>`; }
+    });
+    // Gipfel
+    g += bubble;
+    const fw = Lern.bossWon().f, finReady = [0, 1, 2, 3, 4, 5].every(k => won[k]), sx = W / 2, sy = peakY;
+    g += `<g data-b="f" role="button" tabindex="0" aria-label="Endboss: Dein altes Ich"><circle cx="${sx}" cy="${sy}" r="90" fill="url(#mglow)"/><ellipse cx="${sx}" cy="${sy + 9}" rx="46" ry="42" fill="${fw ? "#b8860b" : "#5a4a14"}" stroke="#0a0d26" stroke-width="3"/><circle class="nb ${cur >= N && !fw ? "curr" : ""}" cx="${sx}" cy="${sy}" r="46" fill="${fw || finReady ? "#ffd36b" : "#8a7a3a"}" stroke="#0a0d26" stroke-width="3"/>${art(fw ? "mirror" : "hood", sx, sy, 66)}
+      <path d="M${sx + 30} ${sy - 44}V${sy - 112}" stroke="#0a0d26" stroke-width="5"/><path class="flag" d="M${sx + 30} ${sy - 112}l46 13-46 15z" fill="#f7931a" stroke="#0a0d26" stroke-width="3.5"/><text x="${sx + 46}" y="${sy - 93}" font-size="14" font-weight="900" fill="#fff" font-family="Arial">₿</text>
+      ${chip(sx - 105, sy + 70, fw ? "🏆 Gipfel erreicht!" : "👑 Endboss: ?", 1, "#ffd36b", "rgba(11,15,42,.92)", 14)}</g>`;
+    document.getElementById("map").innerHTML = `<svg${first ? ' class="min"' : ""} viewBox="0 0 ${W} ${H}" role="img" aria-label="Lernpfad als Berg">${g}</svg>`;
+    const gp = document.getElementById("mgold"); if (gp && first){ gp.style.setProperty("--len", gp.getTotalLength()); gp.style.strokeDasharray = gp.getTotalLength(); }
+    const ty = (cur >= N ? peakY : P[cur][1]) * (mapw.clientWidth / W);
+    mapw.style.scrollBehavior = "auto"; mapw.scrollTop = Math.max(0, ty - mapw.clientHeight * .55); mapw.style.scrollBehavior = "";
+  }
+  // Profi-Portal: Vertiefungen als Karte direkt über dem Pfad (statt zur Liste zu springen)
+  document.body.insertAdjacentHTML("beforeend", `<div class="mback" id="mback" hidden></div><div class="mpop" id="mpop" role="dialog" aria-modal="true" aria-labelledby="mpT" hidden></div>`);
+  const mpop = document.getElementById("mpop"), mback = document.getElementById("mback");
+  const closePop = () => { mpop.hidden = mback.hidden = true; };
+  mback.onclick = closePop; addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+  mapw.addEventListener("click", e => { const a = e.target.closest("[data-pro]"); if (!a) return; e.preventDefault(); e.stopPropagation(); openPro(+a.dataset.pro - 1); }, true);
+  function openPro(k){ const open = !!won[k], L = Lern.PRO[k];
+    mpop.innerHTML = `<div class="mph"><b id="mpT">🔬 Profi-Pfad · ${Lern.CHAPTERS[k][0]} ${Lern.CHAPTERS[k][1]}</b><button type="button" id="mpx" aria-label="Schließen">✕</button></div>
+      <p class="muted">${open ? "Freigeschaltet! Vertiefungen für alle, die es genau wissen wollen." : "🔒 Empfohlen nach dem Boss " + Lern.BOSSES[k][1] + ". Reinschauen geht trotzdem."}</p>
+      <div class="mpl">${L.map(id => { const ok = Lern.done(s, id); return `<a href="${Lern.TITLES[id][1]}" class="${ok ? "ok" : ""}"><span class="ic">${Lern.art(Lern.CARD[id])}</span><span>${Lern.TITLES[id][0]}</span><em>${ok ? "✓" : open ? "→" : "🔒"}</em></a>`; }).join("")}</div>`;
+    mpop.hidden = mback.hidden = false; document.getElementById("mpx").onclick = closePop; document.getElementById("mpx").focus(); }
+  mapw.addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (!b) return; const k = b.dataset.b;
+    if (k === "f"){ if ([0, 1, 2, 3, 4, 5].every(k => won[k])) Lern.boss("f"); else Lern.toast && Lern.toast("👑 Erst alle 6 Bosse besiegen, dann wartet der Endboss am Gipfel!"); return; }
+    if (Lern.CHAPTERS[+k][3].every(id => Lern.done(s, id))) Lern.boss(+k); else Lern.toast && Lern.toast("🔒 Schaffe erst alle Level dieser Welt, dann wartet der Boss."); });
+  mapw.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest("[data-b]")) e.target.closest("[data-b]").dispatchEvent(new MouseEvent("click", {bubbles: true})); });
+  function setView(v, first){ view = v; try { localStorage.setItem("satsland-view", v); } catch(e){}
+    sec.classList.toggle("asmap", v === "map"); mapw.hidden = v !== "map";
+    document.querySelectorAll("#vsw [data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    if (v === "map") setTimeout(() => requestAnimationFrame(() => drawMap(first)), first ? 260 : 0); }
+  document.getElementById("vsw").onclick = e => { const b = e.target.closest("[data-v]"); if (b) setView(b.dataset.v, true); };
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (view === "map") drawMap(false); }, 250); });
+  setView(view, true);
+  // Rückkehr aus einer Vertiefung (#pro1 …): auf dem Pfad bleiben und das Profi-Fenster öffnen
+  { const ph = location.hash.match(/^#pro(\d)$/); if (ph && view === "map"){ history.replaceState(null, "", location.pathname); setTimeout(() => openPro(+ph[1] - 1), 400); } }
+  { const pd = document.querySelector('details[data-k="path"]'); if (pd) pd.addEventListener("toggle", () => { if (pd.open && view === "map") drawMap(false); }); }
+  // Ein klarer Weiter-Knopf: nächster Schritt im Pfad; zuletzt besuchte Welt nur als kleiner Zusatz
+  { const st = Lern.nextStep(""), r = document.getElementById("resume"), fresh = !Object.keys(s).length;
+    const last = Object.keys(Lern.TITLES).filter(id => s[id] && s[id].seen && !Lern.done(s, id) && Date.now() - s[id].seen < 30 * 864e5).sort((a, b) => s[b].seen - s[a].seen)[0];
+    if (st){ r.hidden = false;
+      if (st.w){ const k = Lern.chapterOf(st.w); r.href = Lern.TITLES[st.w][1];
+        r.innerHTML = `<span class="ic" aria-hidden="true">${Lern.art(Lern.CARD[st.w])}</span><span><small>${fresh ? "Los geht's mit" : "Weiter mit"} · Level ${k + 1}-${Lern.CHAPTERS[k][3].indexOf(st.w) + 1}</small>${Lern.TITLES[st.w][0]}</span>`; }
+      else { r.href = "#"; r.onclick = e => { e.preventDefault(); Lern.boss(st.b); };
+        r.innerHTML = `<span class="ic" aria-hidden="true">${Lern.art(Lern.BOSSES[st.b][0])}</span><span><small>Welt ${st.b + 1} geschafft! Jetzt der Boss</small>${Lern.BOSSES[st.b][1]}</span>`; } }
+    if (last && (!st || st.w !== last)){ const a = document.getElementById("alt"); a.hidden = false; a.innerHTML = `oder zurück zu <a href="${Lern.TITLES[last][1]}">${Lern.TITLES[last][0]}</a>`; } }
+})();
+</script>
+<!-- DEV-START: Entwickler-Werkzeuge. Vor der Veröffentlichung diesen ganzen Block bis DEV-END löschen. -->
+<div id="dev" style="position:fixed;left:10px;bottom:10px;z-index:55;font:600 13px system-ui">
+  <button type="button" id="devT" style="border:2px solid #0d1230;border-radius:12px;background:#ff5c73;color:#fff;font:900 12px system-ui;padding:6px 10px;cursor:pointer;box-shadow:2px 2px 0 #0d1230">🛠️ DEV</button>
+  <div id="devP" hidden style="margin-bottom:8px;width:230px;padding:10px;border-radius:14px;border:3px solid #0d1230;background:#1a1f55;color:#eef0ff;box-shadow:4px 4px 0 #0d1230;position:absolute;bottom:38px;left:0">
+    <b style="display:block;margin-bottom:6px">Entwickler-Modus</b>
+    <button type="button" data-d="all" style="width:100%;margin-bottom:6px">🔓 Alles freischalten</button>
+    <button type="button" data-d="reset" style="width:100%;margin-bottom:8px">↺ Mein Fortschritt zurück</button>
+    <small style="display:block;margin-bottom:4px;color:#aab2d8">Boss direkt testen:</small>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><button type="button" data-b="0">1</button><button type="button" data-b="1">2</button><button type="button" data-b="2">3</button><button type="button" data-b="3">4</button><button type="button" data-b="4">5</button><button type="button" data-b="5">6</button><button type="button" data-b="f" style="grid-column:span 2">👑 End</button></div>
+  </div>
+</div>
+<script>
+(() => {
+  const K = ["bvb-lernen", "satsland-boss", "satsland-titles", "satsland-daily", "satsland-intro", "satsland-rep", "satsland-tresor"], BK = "satsland-dev-backup";
+  document.getElementById("devT").onclick = () => { const p = document.getElementById("devP"); p.hidden = !p.hidden; };
+  document.getElementById("devP").onclick = e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.b){ document.getElementById("devP").hidden = true; return Lern.boss(b.dataset.b === "f" ? "f" : +b.dataset.b); }
+    if (b.dataset.d === "all"){
+      if (!localStorage.getItem(BK)){ const bk = {}; K.forEach(k => bk[k] = localStorage.getItem(k)); localStorage.setItem(BK, JSON.stringify(bk)); }
+      const p = {}; [...Lern.PATH.map(x => x[0]), ...Lern.PRO.flat()].forEach(id => p[id] = {quiz: 3, total: 3, seen: 1});
+      localStorage.setItem("bvb-lernen", JSON.stringify(p)); localStorage.setItem("satsland-boss", JSON.stringify({v2: 1, 0: true, 1: true, 2: true, 3: true, 4: true, 5: true, f: true})); localStorage.setItem("satsland-intro", "1");
+      location.reload(); }
+    if (b.dataset.d === "reset"){ const bk = JSON.parse(localStorage.getItem(BK) || "null"); if (!bk) return Lern.toast && Lern.toast("Kein Backup vorhanden.");
+      K.forEach(k => bk[k] == null ? localStorage.removeItem(k) : localStorage.setItem(k, bk[k])); localStorage.removeItem(BK); location.reload(); }
+  };
+})();
+</script>
+<!-- DEV-END -->
+</body>
+</html>

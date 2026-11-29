@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geld &amp; Inflation · Orange Trail</title>
+<meta name="description" content="Lernwelt: Wie Inflation dein Geld schrumpfen lässt, mit den offiziellen Zahlen für Deutschland, und warum Bitcoin eine feste Menge hat.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Geld &amp; Inflation · Orange Trail">
+<meta property="og:description" content="Der schrumpfende Einkaufswagen: Was 100 € von früher heute noch wert sind.">
+<meta property="og:image" content="https://orange-trail.github.io/og/inflation.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/inflation/">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Geld & Inflation": gleiche Farben und Schriften wie das Spiel. Nur Systemschriften, keine Cookies, kein Tracking. */
+
+/* 1 · Einkaufswagen */
+.shop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.yearRow{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.yearRow b{font:600 28px var(--f-num);min-width:4ch}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.big small{display:block;font-size:12px;color:var(--muted)}
+.big b{font:600 clamp(20px,3.6vw,28px) var(--f-num)}
+.big .bad{color:var(--bear)} .big .good{color:var(--bull)}
+.stk{display:grid} .stk > span{grid-area:1/1;visibility:hidden} .stk > span.on{visibility:visible}
+.say{margin:12px 0 0;font-size:15px}
+.cartBox{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:18px 16px 14px}
+.cart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 12px 16px;border:4px solid #8a93c9;border-top:0;border-radius:0 0 22px 22px;background:rgba(124,196,255,.05);min-height:180px;align-content:end}
+.cart span{font-size:clamp(22px,4.5vw,32px);text-align:center;transition:transform .5s, opacity .5s}
+.cart span.gone{opacity:0;transform:translateY(40px) rotate(25deg) scale(.6)}
+.wheels{display:flex;justify-content:space-between;padding:0 30px;margin-top:-4px}
+.wheels i{width:18px;height:18px;border-radius:50%;background:#8a93c9;border:3px solid #0b0f2a}
+.note{display:flex;align-items:center;justify-content:center;margin:0 auto 10px;height:58px}
+.bill{width:120px;height:58px;border-radius:6px;background:linear-gradient(135deg,#7fb7ff,#3b6fd8);border:2px solid #0d1230;display:flex;align-items:center;justify-content:center;font:900 22px var(--f-display);color:#fff;transition:transform .5s;transform-origin:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.cartCap{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+
+/* 2 · Inflation aktuell */
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.now div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
+.now small{display:block;font-size:12px;color:var(--muted)}
+.now b{font:600 26px var(--f-num)}
+.now p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+/* 3 · Euro vs Bitcoin */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px}
+.col h3{margin:0 0 6px;font:900 16px var(--f-display)}
+.col.eur h3{color:var(--eur)} .col.btc h3{color:var(--btc)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin:10px 0 6px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;max-width:70px;border-radius:8px 8px 0 0}
+.bar span{font:600 12px var(--f-num);margin-bottom:4px}
+.bar em{font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+.col p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.col p b{color:var(--ink)}
+
+/* 4 · Merksätze und Quiz */
+@media (max-width:760px){ .shop,.vs{grid-template-columns:1fr} .learn{grid-template-columns:repeat(2,minmax(0,1fr))} .learn span{font-size:13px}
+  .now{gap:8px} .now div{padding:10px} .now b{font-size:20px} .now p{display:none} .now small{font-size:11px;line-height:1.3;min-height:2.6em} }
+@media (max-width:340px){ .learn{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .cart span,.bill{transition:none} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1>Geld &amp; <span>Inflation</span></h1>
+    <p class="lead">Warum dein Geld mit der Zeit weniger wert wird, mit den offiziellen Zahlen für Deutschland.</p>
+  </div>
+
+  <!-- 1 · Der schrumpfende Einkaufswagen -->
+  <section class="card shop" aria-labelledby="h1s">
+    <div>
+      <h2 id="h1s">Der schrumpfende Einkaufswagen</h2>
+      <p class="muted" style="margin:0">Wähle ein Jahr und sieh, wie viel weniger 100 € von damals heute kaufen.</p>
+      <div class="yearRow"><input id="year" type="range" min="1991" max="2025" value="2002" aria-label="Jahr"><b id="yearVal" class="num">2002</b></div>
+      <div class="big">
+        <div><small>100 € von <span id="yA">2002</span> kaufen heute so viel wie</small><b class="bad num" id="power">–</b></div>
+        <div><small>Preise seit <span id="yB">2002</span></small><b class="bad num" id="rise">–</b></div>
+      </div>
+      <p class="say" id="say">–</p>
+    </div>
+    <div class="cartBox" aria-hidden="true">
+      <div class="note"><div class="bill" id="bill">100 €</div></div>
+      <div class="cart" id="cart"></div>
+      <div class="wheels"><i></i><i></i></div>
+      <div class="cartCap" id="cartCap">–</div>
+    </div>
+  </section>
+
+  <!-- 2 · Inflation aktuell -->
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Inflation zuletzt</h2>
+    <div class="now">
+      <div><small>Inflationsrate Deutschland</small><b class="num" id="rate">2,8 %</b><p>Oktober 2026 gegenüber dem Vorjahresmonat (Destatis, endgültig, 11.11.2026)</p></div>
+      <div><small>Ziel der Europäischen Zentralbank</small><b class="num">2 %</b><p>pro Jahr. Die EZB will also, dass Preise langsam, aber stetig steigen.</p></div>
+      <div><small>So schnell halbiert sich dein Geld</small><b class="num" id="half">–</b><p>wenn die Inflation dauerhaft so hoch bliebe und es keine Zinsen gäbe</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · Euro vs Bitcoin -->
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Euro gegen Bitcoin: Wer kann einfach mehr machen?</h2>
+    <div class="vs">
+      <div class="col eur">
+        <h3>€ Euro</h3>
+        <div class="bars">
+          <div class="bar"><span>4,7 Bio. €</span><i style="height:26.7%;background:#5b8cff"></i><em>Ende 1999</em></div>
+          <div class="bar"><span>17,6 Bio. €</span><i style="height:100%;background:#5b8cff"></i><em>Juli 2026</em></div>
+        </div>
+        <p>Die Geldmenge im Euroraum ist auf das <b>3,7-Fache</b> gewachsen.</p>
+      </div>
+      <div class="col btc">
+        <h3>₿ Bitcoin</h3>
+        <div class="bars">
+          <div class="bar"><span id="minedTxt">– Mio.</span><i id="minedBar" style="height:95%;background:#f7931a"></i><em>schon geschürft</em></div>
+          <div class="bar"><span>21 Mio.</span><i style="height:100%;background:repeating-linear-gradient(45deg,#f7931a 0 6px,#c46f0c 6px 12px)"></i><em>Höchstmenge, für immer</em></div>
+        </div>
+        <p><b>Nie mehr als 21 Millionen</b>, festgelegt im Code. Niemand kann mehr herstellen.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin:12px 0 0;font-size:14px"><b style="color:var(--ink)">Wichtig:</b> Mehr Geld ist nur <b>eine</b> Ursache für Inflation. Auch teure Energie, knappe Waren (wie 2022), hohe Nachfrage, steigende Löhne, Erwartungen und der Wechselkurs treiben die Preise.</p>
+    <p class="muted" style="margin:12px 0 0;font-size:14px"><b style="color:var(--ink)">Aber ehrlich:</b> Feste Menge heißt nicht, dass der Kurs nur steigt. Bitcoin hat schon −70 % und mehr in einem Jahr verloren, siehe Kurs-Achterbahn <span class="later">(Welt 6)</span>.</p>
+  </section>
+
+  <!-- 3b · Deflation -->
+  <section class="card" aria-labelledby="h5s">
+    <h2 id="h5s">Und das Gegenteil? Deflation</h2>
+    <p class="muted" style="margin:0">Bei <b style="color:var(--ink)">Deflation</b> sinken die Preise im Durchschnitt, dein Geld kauft mit der Zeit <b style="color:var(--ink)">mehr</b>. Stell eine Rate ein und sieh, was nach 10 Jahren passiert:</p>
+    <div class="yearRow"><input id="dRate" type="range" min="-3" max="6" step="0.5" value="2" aria-label="Preisänderung pro Jahr"><b id="dVal" class="num">+2 %</b></div>
+    <div class="big">
+      <div><small>100 € kaufen nach 10 Jahren so viel wie heute</small><b class="num" id="dPow">–</b></div>
+      <div><small>Ein Brot für 3 € kostet dann</small><b class="num" id="dBread">–</b></div>
+    </div>
+    <p class="say stk" id="dSay"><span><b>Deflation:</b> Preise sinken, dein Geld wird mehr wert. Klingt gut, aber wenn alle aufs Billigerwerden warten, kann die Wirtschaft ins Stocken geraten.</span><span><b>Stabile Preise:</b> 100 € kaufen in 10 Jahren genau so viel wie heute.</span><span><b>Leichte Inflation:</b> So will es die EZB. Dein Erspartes verliert langsam, aber stetig an Kaufkraft.</span><span><b>Über dem Ziel:</b> Mehr als die 2 % der EZB. Nach 10 Jahren fehlt schon ein spürbarer Teil der Kaufkraft.</span><span><b>Hohe Inflation:</b> Dein Erspartes schmilzt spürbar, so wie 2022 mit fast 7 %.</span></p>
+    <p class="bxh">Warum fürchten Notenbanken Deflation?</p>
+    <div class="learn bx">
+      <div><b>⏳ Abwarten</b><span>Wer glaubt, dass morgen alles billiger ist, kauft später. Firmen verkaufen weniger und sparen, auch bei Jobs.</span></div>
+      <div><b>🏋️ Schulden wiegen schwerer</b><span>Die Schuld bleibt gleich, aber Löhne und Preise sinken. Abzahlen wird <b>härter</b>.</span></div>
+      <div><b>📉 Echte Beispiele</b><span>USA ab 1929: Preise fielen um rund ein Viertel, mitten in der Weltwirtschaftskrise. Japan: viele Jahre leicht fallende Preise und schwaches Wachstum.</span></div>
+    </div>
+    <p class="bxh">Die andere Seite: „gute“ Deflation</p>
+    <div class="learn bx">
+      <div><b>📺 Alltag</b><span>Fernseher und Handys werden seit Jahren billiger, weil Technik besser wird, und trotzdem kauft man sie. Wer etwas braucht, kauft es.</span></div>
+      <div><b>💪 Fitnessprogramm</b><span>Sinken die Preise, kommt nur mit, wer <b>effizienter</b> wird: bessere Maschinen, klügere Abläufe, neue Ideen. Billiges neues Geld hält dagegen auch schwache Firmen am Leben.</span></div>
+      <div><b>💡 Erfinder-Zeit 1873–1896</b><span>Preise fielen rund <b>2 % pro Jahr</b>, die Wirtschaft wuchs trotzdem um 2–3 %. In dieser Zeit kamen <b>Telefon</b> (1876), <b>Glühbirne</b> (1879), erste <b>Kraftwerke</b> (1882) und das <b>Auto</b> (1886).</span></div>
+      <div><b>⚖️ Aber</b><span>Auch damals gab es Krisen, und Schuldner wie Bauern litten unter steigender Schuldenlast. Ob Deflation eher Fitnesskur oder Bremse ist, hängt davon ab, <b>warum</b> die Preise fallen.</span></div>
+    </div>
+    <p class="muted" style="margin:12px 0 0;font-size:14px"><b style="color:var(--ink)">Und Bitcoin?</b> Weil die Menge fest ist, könnten Preise in Bitcoin langfristig sinken. Ob das gut oder schlecht wäre, ist <b style="color:var(--ink)">umstritten</b>. Beide Seiten findest du im Kritik-Check <span class="later">(Welt 6)</span>.</p>
+  </section>
+
+  <!-- 4 · Merksätze und Quiz -->
+  <section class="card" aria-labelledby="h4s">
+    <h2 id="h4s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Was ist Inflation?</b><span>Preise steigen im Durchschnitt, dein Geld kauft dadurch <b>weniger</b>. 2 % klingen wenig, über 30 Jahre sind das fast <b>−45 % Kaufkraft</b>.</span></div>
+      <div><b>Woher kommt sie?</b><span>Zum Beispiel, wenn es <b>mehr Geld</b> gibt als Waren, wenn Energie teurer wird oder wenn viele gleichzeitig kaufen wollen.</span></div>
+      <div><b>Sparen &amp; Zinsen</b><span>Zählt nur, was nach der Inflation übrig bleibt: 1 % Zinsen bei 2,8 % Inflation sind <b>−1,8 %</b> pro Jahr (Realzins).</span></div>
+      <div><b>Bitcoin</b><span>Feste Menge, niemand kann mehr drucken. Dafür <b>starke Kursschwankungen</b>. Deshalb setzen viele auf kleine, regelmäßige Beträge statt auf einen großen Kauf.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 4 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b>Vertiefen:</b> <a href="../hyperinflation/">Hyperinflation-Akte</a> <span class="muted">(wenn Geld in Monaten verdampft: Deutschland 1923)</span></p></section>
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p> Verbraucherpreisindex Deutschland, Jahresdurchschnitte 2020 = 100 (<a href="https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html">Statistisches Bundesamt</a>, Tabelle <a href="https://www-genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0001">61111-0001</a>); Inflationsrate Oktober 2026: <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_382_611.html">Destatis-Pressemitteilung</a>; Geldmenge M3: <a href="https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.U2.Y.V.M30.X.1.U2.2300.Z01.E">EZB-Datenportal</a>; geschürfte Bitcoin aus der geschätzten Blockhöhe berechnet.  Gute und schlechte Deflation, 1873–1896: <a href="https://www.nber.org/papers/w10833">Bordo &amp; Filardo, NBER 2004</a>.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   GELD & INFLATION – Lernwelt von Orange Trail
+   Daten: VPI Deutschland (Jahresdurchschnitte, 2020 = 100), fest eingebaut aus den
+   offiziellen Werten des Statistischen Bundesamts. Geschürfte Bitcoin aus der (geschätzten) Blockhöhe.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+// Verbraucherpreisindex Deutschland, Jahresdurchschnitt (2020 = 100)
+const VPI = {1991:61.9,1992:65.0,1993:67.9,1994:69.7,1995:71.0,1996:72.0,1997:73.4,1998:74.0,1999:74.5,2000:75.5,2001:77.0,2002:78.1,2003:78.9,2004:80.2,2005:81.5,2006:82.8,2007:84.7,2008:86.9,2009:87.2,2010:88.1,2011:90.0,2012:91.7,2013:93.1,2014:94.0,2015:94.5,2016:95.0,2017:96.4,2018:98.1,2019:99.5,2020:100.0,2021:103.1,2022:110.2,2023:116.7,2024:119.3,2025:121.9};
+const NOW_VPI = 126.6, NOW_LABEL = "September 2026";   // neuester veröffentlichter Monatswert
+const RATE = 2.8;                                        // Inflationsrate Oktober 2026 (vorläufig)
+const ITEMS = ["🍞","🥛","🧀","🍎","🍌","🥚","🧈","☕","🍫","🥕","🍅","🥔","🍝","🧃","🍕","🥨","🧻","🍗","🥫","🍪"];
+const eur = v => v.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+
+// Einkaufswagen füllen
+const cart = $("cart");
+ITEMS.forEach(e => { const s = document.createElement("span"); s.textContent = e; cart.appendChild(s); });
+
+function update(){
+  const y = +$("year").value, ratio = VPI[y]/NOW_VPI, rise = (NOW_VPI/VPI[y] - 1)*100;
+  $("yearVal").textContent = y; $("yA").textContent = y; $("yB").textContent = y;
+  $("power").textContent = eur(100*ratio).replace(" €", " €");
+  $("rise").textContent = "+" + Math.round(rise).toLocaleString("de-DE") + " %";
+  const keep = Math.round(ITEMS.length*ratio);
+  [...cart.children].forEach((s, i) => s.classList.toggle("gone", i >= keep));
+  $("bill").style.transform = `scale(${Math.sqrt(ratio).toFixed(3)})`;
+  $("cartCap").textContent = `Von 20 Sachen, die 100 € ${y} kauften, bekommst du heute noch ${keep}.`;
+  const back = 100/ratio;
+  $("say").innerHTML = `Was ${y} genau <b>100 €</b> gekostet hat, kostet heute im Schnitt <b>${eur(back)}</b> (Stand ${NOW_LABEL}).`;
+}
+$("year").addEventListener("input", update);
+
+// Halbierungszeit bei der aktuellen Inflationsrate
+$("half").textContent = "ca. " + Math.round(Math.log(2)/Math.log(1 + RATE/100)) + " Jahre";
+
+// Geschürfte Bitcoin live (Blockhöhe von mempool.space), sonst letzter bekannter Näherungswert
+function mined(h){ let sat = 0, n = h + 1, r = 50e8; while (n > 0 && r >= 1){ const k = Math.min(n, 210000); sat += k*r; n -= k; r = Math.floor(r/2); } return sat/1e8; }
+function showMined(h, live){
+  const m = mined(h), pct = m/21e6*100;
+  $("minedTxt").textContent = (m/1e6).toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " Mio." + (live ? "" : " (ca.)");
+  $("minedBar").style.height = pct.toFixed(2) + "%";
+}
+showMined(975000, false);
+fetch(Lern.api("blocks/tip/height")).then(r => r.text()).then(t => { const h = parseInt(t, 10); if (h > 0) showMined(h, true); }).catch(() => {});
+
+// Deflation-Regler: 10 Jahre mit fester Preisänderung
+function defl(){
+  const r = +$("dRate").value, f = Math.pow(1 + r/100, 10), sg = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toLocaleString("de-DE") + " %";
+  $("dVal").textContent = sg(r);
+  $("dPow").textContent = eur(100/f); $("dPow").className = "num " + (r > 0 ? "bad" : r < 0 ? "good" : "");
+  $("dBread").textContent = eur(3*f);
+  const k = r < 0 ? 0 : r === 0 ? 1 : r <= 2 ? 2 : r <= 3.5 ? 3 : 4;
+  [...$("dSay").children].forEach((x, i) => x.classList.toggle("on", i === k));}
+$("dRate").addEventListener("input", defl); defl();
+
+// Mini-Quiz
+const QUIZ = [
+  ["Inflation liegt bei 2 % pro Jahr. Was passiert mit 1.000 € unter dem Kopfkissen nach 10 Jahren?", ["Sie kaufen genauso viel", "Sie kaufen etwa 18 % weniger", "Sie werden mehr wert"], 1, "Jedes Jahr 2 % weniger Kaufkraft summiert sich: 1,02 hoch 10 ergibt 1,22, deine 1.000 € kaufen nur noch so viel wie heute 820 €."],
+  ["Du bekommst 1 % Zinsen, die Inflation liegt bei 2,8 %. Wie viel gewinnst du wirklich?", ["+1 %", "+3,8 %", "−1,8 %"], 2, "Real zählt Zins minus Inflation. 1 % − 2,8 % = −1,8 %: Dein Geld verliert trotz Zinsen an Kaufkraft."],
+  ["Wer kann neue Bitcoin einfach herstellen, wenn mehr gebraucht werden?", ["Niemand, die Menge ist auf 21 Mio. begrenzt", "Die Zentralbank", "Die Börsen"], 0, "Neue Bitcoin entstehen nur nach festen Regeln beim Mining, und bei 21 Millionen ist Schluss. Das kann keine Bank und keine Regierung ändern."],
+  ["Was bedeutet Deflation?", ["Die Preise sinken im Durchschnitt, Geld kauft mehr", "Die Preise steigen besonders schnell", "Die Bank druckt neue Geldscheine"], 0, "Deflation ist das Gegenteil von Inflation. Klingt gut, kann aber gefährlich werden, wenn alle Käufe aufschieben und Schulden schwerer wiegen."],
+];
+Lern.quiz($("quiz"), "inflation", QUIZ, "../"); Lern.visit("inflation"); Lern.renderNext("inflation", "../");
+
+update();
+})();
+</script>
+</body>
+</html>

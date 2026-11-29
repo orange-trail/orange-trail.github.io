@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mempool-Bahnhof · Orange Trail</title>
+<meta name="description" content="Lernwelt: So kommt deine Bitcoin-Überweisung in einen Block. Der Mempool als Bahnhof zum Ausprobieren.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:title" content="Mempool-Bahnhof · Orange Trail">
+<meta property="og:description" content="So kommt deine Bitcoin-Überweisung in einen Block. Der Mempool als Bahnhof zum Ausprobieren.">
+<meta property="og:image" content="https://orange-trail.github.io/og/bahnhof.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/bahnhof/">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Mempool-Bahnhof": gleiche Farben und Schriften wie das Spiel. Nur Systemschriften, keine Cookies, kein Tracking. */
+.card > .mode{margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:19px}
+.stat{display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}   /* Werte stehen bündig, auch wenn eine Beschriftung umbricht */
+.stat small{display:block;font-size:12px;line-height:1.3;color:var(--muted)}
+.stat b{display:block;margin-top:3px;font:800 clamp(19px,5.2vw,24px) var(--f-display);white-space:nowrap;font-variant-numeric:tabular-nums} .stat b small{display:inline;font:600 12px var(--f-body);color:var(--muted);margin-left:3px}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0a0e26}
+canvas{display:block;width:100%;height:clamp(300px,52vw,430px)} @media (max-width:560px){canvas{height:265px}}
+.news{margin:0;font-size:15px;min-height:1.5em}
+.news b{font-family:var(--f-display);font-weight:900}
+.you{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
+.you h2,.how h2{margin:0 0 6px}
+.you p{margin:0;color:var(--muted);font-size:14px}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.cfRow{display:flex;align-items:center;gap:12px;margin-top:10px} .cfRow input{flex:1} .cfRow b{font:900 22px var(--f-num);min-width:2ch;text-align:right}
+.cfBlocks{--cl:clamp(8px,2.6vw,16px);--cs:min(56px,calc((100% - 5 * var(--cl)) / 6));display:flex;align-items:flex-start;margin-top:12px;min-height:76px}
+.cfc{display:flex;flex-direction:column;align-items:center;gap:4px;width:var(--cs);flex:none}
+.cfc svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));animation:cfDrop .55s cubic-bezier(.3,1.45,.5,1) both}
+.cfc small{font:800 11px var(--f-num);color:var(--muted);white-space:nowrap} .cfc.me small{color:var(--bull)}
+.cfc.wait svg{animation:cfWait 1.6s ease-in-out infinite;filter:none}
+.cfl{width:var(--cl);flex:none;margin-top:calc(var(--cs) * .42);height:8px;border-radius:5px;border:2.5px solid #f7931a;box-shadow:0 0 0 2px #0d1230;transform-origin:0 50%;animation:cfLink .3s .2s both}
+@keyframes cfDrop{from{transform:translateY(-40px) rotate(-10deg);opacity:0}}
+@keyframes cfLink{from{transform:scaleX(0)}}
+@keyframes cfWait{50%{opacity:.45;transform:translateY(-3px)}}
+.cfT{margin:8px 0 0;font-size:15px;line-height:1.5}
+.feeRow{display:flex;align-items:flex-start;gap:12px} .zsel{flex:1;min-width:0} .zsel input{width:100%} .zt{display:flex;justify-content:space-between;margin-top:4px;font:800 13px var(--f-display);color:var(--ink)} .zt span{text-align:center;width:4.6em} .zt span:first-child{text-align:left} .zt span:last-child{text-align:right} .zt small{display:block;font:500 11px var(--f-body);color:var(--muted)}
+.feeVal{font:600 20px var(--f-num);min-width:7.5ch;text-align:right}
+.feeVal small{font-size:12px;color:var(--muted)}
+.out{font-size:14px;line-height:1.45}
+.out b{color:var(--ink)}
+.out .z1{color:var(--bull)} .out .z2{color:var(--gold)} .out .z3{color:var(--bear)}
+.conf{display:flex;gap:6px;margin-top:8px}
+.conf i{width:22px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+.conf i.on{background:var(--bull)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.step{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
+.step > b{display:block;font:900 14px var(--f-display);margin-bottom:4px;color:var(--gold)}
+.step span b{color:var(--ink)}
+.step span{font-size:14px;color:var(--muted)}
+@media (max-width:760px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .you{grid-template-columns:minmax(0,1fr)} .steps{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:420px){ .steps{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .mode.live::before{animation:none} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../">← Orange Trail</a>
+    <a class="back" href="../lexikon/">📖 Lexikon</a>
+  </div>
+  <div>
+    <h1>Mempool-<span class="btc">Bahnhof</span></h1>
+    <p class="lead">So kommt eine Bitcoin-Überweisung in einen Block: Jede Transaktion ist ein Fahrgast, jeder Block ein Zug. Wer mehr Gebühr zahlt, darf zuerst einsteigen.</p>
+  </div>
+
+  <section class="card" aria-labelledby="hNetz">
+    <h2 id="hNetz" class="nh">📡 Das Bitcoin-Netz <span class="mode" id="mode">…</span></h2>
+    <div class="stats">
+      <div class="stat"><small>Wartende Zahlungen</small><b id="sWait">–</b></div>
+      <div class="stat"><small>Günstigste Gebühr</small><b id="sMin">–</b></div>
+      <div class="stat"><small id="lAgo">Ein Block alle</small><b id="sAgo">–</b></div>
+      <div class="stat"><small>Nächster Block</small><b id="sNext">–</b></div>
+    </div>
+  </section>
+
+  <p class="muted" style="margin:0 0 8px;font-size:14px">🎮 <b>Spiel-Bahnhof</b> (Beispiel mit viel Andrang, damit du jeden Platz ausprobieren kannst):</p>
+  <section class="stage"><canvas id="cv" role="img" aria-label="Bahnhof: Fahrgäste (Transaktionen) warten auf Züge (Blöcke). Vorne die mit der höchsten Gebühr."></canvas></section>
+  <section class="card you" aria-label="Deine Übungs-Überweisung" style="margin-top:10px">
+    <div>
+      <h2>🎫 Deine Übungs-Überweisung</h2>
+      <p>Gebühr wählen, Fahrgast losschicken. Es wird <b>kein echtes Bitcoin</b> bewegt.</p>
+    </div>
+    <div class="ctrl">
+      <div class="feeRow"><div class="zsel"><input id="fee" type="range" min="1" max="3" step="1" value="1" aria-label="Welchen Zug willst du nehmen?" aria-valuetext="Zug 1"><div class="zt" aria-hidden="true"><span>Zug 1<small>~10 Min.</small></span><span>Zug 2<small>~20 Min.</small></span><span>Zug 3<small>~30 Min.</small></span></div></div><span class="feeVal" id="feeVal">–</span></div>
+      <div class="out" data-hold id="out">–</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="send" type="button">Fahrgast losschicken</button><button class="btn ghost" type="button" id="simB">⛏️ Block gefunden</button></div>
+      <div class="conf" id="conf" hidden aria-label="Bestätigungen"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+  <p class="news" id="news" aria-live="polite">Der Bahnhof öffnet …</p>
+
+  <section class="card how" aria-label="So funktioniert es">
+    <h2>So funktioniert's</h2>
+    <div class="steps">
+      <div class="step"><b>1 · Abschicken</b><span>Deine Überweisung landet erst im <b>Mempool</b>, dem Wartesaal aller unbestätigten Transaktionen.</span></div>
+      <div class="step"><b>2 · Gebühr bieten</b><span>Miner nehmen zuerst die mit der höchsten Gebühr pro Platz (<b>sat/vB</b>). Ein Block hat nur begrenzt Platz.</span></div>
+      <div class="step"><b>3 · Zug fährt ab</b><span>Im Schnitt alle <b>10 Minuten</b> findet ein Miner einen Block. Das ist Zufall, manchmal 1 Minute, manchmal 40.</span></div>
+      <div class="step"><b>4 · Bestätigt</b><span>Jeder weitere Block obendrauf ist eine <b>Bestätigung</b>. Nach 6 gilt eine Zahlung als sicher, eine verbreitete Faustregel.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="hCs">
+    <h2 id="hCs" style="margin:0 0 6px;font:900 18px var(--f-display)">Wann ist meine Zahlung sicher?</h2>
+    <p class="muted" style="margin:0;font-size:14px">Ist deine Zahlung in einem Block, hat sie <b>1 Bestätigung</b>. Jeder weitere Block obendrauf ist eine weitere. Schieb den Regler und sieh, wie sicher sie wird.</p>
+    <div class="cfRow"><input id="cf" type="range" min="0" max="6" value="0" aria-label="Bestätigungen"><b id="cfV" class="num">0</b></div>
+    <div class="cfBlocks" id="cfB"></div>
+    <p class="cfT" data-hold id="cfT"></p>
+  </section>
+
+  <section class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b>Vertiefen:</b> <a href="../blockbau/">Bau deinen Block</a> <span class="muted">(du bist der Miner: welche Zahlungen packst du ein?)</span></p></section>
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <p class="foot">Realistische Beispielwerte. Unterhaltung und Lernen, keine Anlageberatung.</p>
+  <details class="foot priv"><summary>Datenschutz</summary>
+    <p>Keine Cookies, kein Tracking, keine Werbung. Für die Live-Daten verbindet sich dein Browser direkt mit mempool.space, das dabei, wie bei jedem Seitenaufruf, deine IP-Adresse sieht. Die Seite liegt bei GitHub Pages (GitHub Inc.).</p>
+  </details>
+</div>
+
+<details class="foot"><summary>Quellen</summary><p>Warteraum, Gebühren und Blöcke als realistische Beispielwerte (echte Werte z. B. auf <a href="https://mempool.space">mempool.space</a>); <a href="https://en.bitcoin.it/wiki/Transaction_fees">Bitcoin Wiki: Transaction fees</a>. Das Spiel ist eine Simulation mit vereinfachten Zahlen.</p></details>
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   MEMPOOL-BAHNHOF – Lernwelt von Orange Trail
+   ---------------------------------------------------------------------
+   Bild:   Transaktionen = Fahrgäste, Blöcke = Züge, Gebühr = Platz in der Schlange.
+   Daten:  mempool.space (WebSocket): vorausberechnete nächste Blöcke ("mempool-blocks"),
+           Mempool-Größe, neue Blöcke; Preise per REST für die Gebühr in Euro.
+   Ohne Verbindung: nach 8 Sekunden Testdaten (klar gekennzeichnet).
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const INK = "#0d1230", TAU = Math.PI*2;
+const fmt = n => Math.round(n).toLocaleString("de-DE");
+const fmtFee = v => v.toLocaleString("de-DE", {maximumFractionDigits: v < 10 ? 1 : 0});
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random()*(b - a);
+const VBYTES = 140;   // Größe einer typischen Überweisung (1 Eingang, 2 Ausgänge)
+
+// ---------- Zustand ----------
+let mode = "connecting", W = 0, H = 0, dpr = 1, t = 0;
+let mblocks = null;          // vorausberechnete Blöcke: [{nTx, feeRange:[min..max], medianFee}]
+let waiting = 0, tip = {h: 0, ts: 0}, eur = 0;
+let anim = null;             // Zugabfahrt {t0, h, pool}
+let mine = null;             // Übungs-Fahrgast {fee, state:"wait"|"in", h, conf}
+let crowd = [];              // gezeichnete Fahrgäste je Bahnsteig-Abschnitt
+
+// ---------- Größe ----------
+function resize(){
+  dpr = Math.min(2, devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  layoutCrowd();
+}
+addEventListener("resize", resize);
+
+// ---------- Live-Daten: nur für die Info-Karte oben (das Spiel unten läuft als flüssige Simulation) ----------
+const LV = {waiting: 0, tip: {h: 0, ts: 0}, min: 0, ok: false};
+function connect(){ if (Lern.DATA) poll(); }   // nur mit eigener Datenquelle, sonst läuft der Bahnhof als Simulation
+async function poll(){
+  const g = p => fetch(Lern.api(p)).then(r => r.json());
+  try { const [mp, bl, mb] = await Promise.all([g("mempool"), g("v1/blocks"), g("v1/fees/mempool-blocks")]);
+    if (mp.count) LV.waiting = mp.count;
+    if (bl[0]) LV.tip = {h: bl[0].height, ts: bl[0].timestamp};
+    if (mb[0]){ LV.min = mb[0].feeRange[0]; if (!LV.ok){ LV.ok = true; $("mode").className = "mode live"; $("mode").textContent = "Live"; } }
+    if (LV.tip.h && tip.h < LV.tip.h - 1) tip = {h: LV.tip.h, ts: tip.ts};
+  } catch(e){}
+  setTimeout(poll, 60000);
+}
+async function loadPrice(){ try { const j = await (await fetch(Lern.api("v1/prices"))).json(); if (j.EUR > 0) eur = j.EUR; } catch(e){} }
+
+// ---------- Spiel-Bahnhof: Beispiel mit Andrang, damit jeder Platz erreichbar ist ----------
+let demoIn = 25;
+function startDemo(){
+  mode = "demo"; tip = {h: LV.tip.h || Lern.height(), ts: Date.now()/1000 - rnd(4, 15)}; waiting = 42000; if (!eur) eur = Lern.PRICE.EUR;
+  demoBlocks(true);
+  say("<b>Spiel-Bahnhof:</b> Schick unten einen Übungs-Fahrgast los und schau zu, wie er aufrückt. Die Zeit läuft 20-mal schneller: Im Schnitt fährt alle 30 Sekunden ein Zug. Oder tippe auf „Block gefunden“.");
+}
+function demoBlocks(hi){
+  const base = hi ? rnd(18, 30) : rnd(2, 8); mblocks = [];
+  for (let i = 0; i < 8; i++){ const lo = Math.max(1, base/(1 + i*.7)); mblocks.push({nTx: Math.round(rnd(2800, 4200)), feeRange: [lo, lo*1.4, lo*2, lo*4, lo*12], medianFee: lo*1.6}); }
+  mblocks[7].nTx = Math.round(rnd(8000, 30000));
+  layoutCrowd(); renderYou();
+}
+function demoStep(dt){
+  if (mode !== "demo") return;
+  if ((demoIn -= dt) <= 0){ demoIn = Math.min(120, Math.max(3, -30*Math.log(1 - Math.random()))); newBlock({height: tip.h + 1, timestamp: Date.now()/1000, tx_count: mblocks[0].nTx, extras: {feeRange: mblocks[0].feeRange, pool: {name: ["Foundry USA", "AntPool", "ViaBTC", "F2Pool"][Math.floor(Math.random()*4)]}}});  }
+}
+
+// ---------- Neuer Block = Zug fährt ab ----------
+function newBlock(b){
+  if (!(b.height > tip.h)) return;
+  const minFee = (b.extras && b.extras.feeRange && b.extras.feeRange[0]) || (mblocks && mblocks[0] && mblocks[0].feeRange[0]) || 1;
+  tip = {h: b.height, ts: b.timestamp || Date.now()/1000};
+  anim = {t0: t, h: b.height, pool: (b.extras && b.extras.pool && b.extras.pool.name) || "", n: b.tx_count || 0};
+  const pool = anim.pool ? ` von ${anim.pool}` : "";
+  say(`<b>Zug ${fmt(b.height)} fährt ab!</b> ${fmt(anim.n)} Fahrgäste an Bord, gefunden${pool}. Mitgenommen wurde ab ca. ${fmtFee(minFee)} sat/vB.`);
+  // Übungs-Fahrgast: mitgekommen? Bestätigungen zählen
+  if (mine){
+    if (mine.state === "wait" && mine.fee >= minFee){ mine.state = "in"; mine.h = b.height; mine.conf = 1; say(`<b>Du bist eingestiegen!</b> Deine Übungs-Überweisung ist in Block ${fmt(b.height)}: 1 Bestätigung.`); }
+    else if (mine.state === "in"){ mine.conf = b.height - mine.h + 1; if (mine.conf === 6) say("<b>6 Bestätigungen!</b> Nach der gängigen Faustregel gilt deine Übungs-Überweisung jetzt als sicher."); }
+    else if (mine.state === "wait") say(`Zug ${fmt(b.height)} ist voll, dein Fahrgast mit ${fmtFee(mine.fee)} sat/vB wartet noch. Andere haben mehr geboten. Gleich rückt er einen Zug auf.`);
+  }
+  renderYou();
+}
+
+// Vorschau: Block sofort "finden", damit man nicht 10 Minuten warten muss (ändert keine echten Daten)
+$("simB").onclick = () => { if (!mblocks || (anim && t - anim.t0 < 5.2)) return; demoIn = Math.min(120, Math.max(3, -30*Math.log(1 - Math.random())));
+  newBlock({height: tip.h + 1, timestamp: Date.now()/1000, tx_count: mblocks[0].nTx, extras: {feeRange: mblocks[0].feeRange, pool: {name: "einem Miner"}}}); };
+
+// Nach der Abfahrt rücken alle einen Abschnitt nach vorne
+let shiftT = -9;
+function shiftZones(){ if (!mblocks || !mblocks.length) return; const last = mblocks[mblocks.length - 1];
+  mblocks = [...mblocks.slice(1), {nTx: last.nTx, feeRange: last.feeRange.map(v => Math.max(.1, v*.6)), medianFee: Math.max(.1, last.medianFee*.6)}];
+  layoutCrowd(); renderYou(); shiftT = t; }
+
+// ---------- Fahrgäste auf dem Bahnsteig ----------
+// Abschnitt 1 = nächster Block, 2 = übernächster, 3 = alle weiteren. 1 Figur steht für mehrere Transaktionen.
+let perFig = 100;
+function layoutCrowd(){
+  if (!mblocks || !W) return;
+  const z = [mblocks[0] ? mblocks[0].nTx : 0, mblocks[1] ? mblocks[1].nTx : 0, mblocks.slice(2).reduce((a, b) => a + b.nTx, 0)];
+  perFig = Math.max(25, Math.ceil(z[0]/34/25)*25);
+  crowd = z.map((n, zi) => Array.from({length: Math.min(zi === 2 && innerWidth >= 600 ? 60 : 40, Math.ceil(n/perFig))}, (_, i) => ({i, ph: Math.random()*TAU, hue: zi})));
+}
+function zoneRect(zi){
+  const pl = W < 560 ? 4 : W*.34, w = (W - pl - 12)/3;   // Handy: Bahnsteig über die ganze Breite
+  return {x: pl + zi*w + 6, w: w - 12};
+}
+
+// ---------- Übungs-Überweisung ----------
+// Regler logarithmisch von 0,1 bis 200 sat/vB (seit 2025 sind auch Gebühren unter 1 sat/vB üblich)
+// Regler wählt den Zug (1–3)
+const feeFromSlider = v => { const k = v - 1, r = f => f < 10 ? Math.round(f*10)/10 : Math.round(f);
+  if (!mblocks || !mblocks[k]) return [5, 3, 1.5][k];
+  // günstigste Gebühr, die sicher in genau diesen Zug passt (knapp über dessen Mindestgebühr)
+  const lo = mblocks[k].feeRange[0], up = k ? mblocks[k - 1].feeRange[0] : Infinity;
+  for (const f of [r(lo*1.1), r(lo) + .1, r(lo), r((lo + up)/2)]) if (f > 0 && zoneFor(f) === k) return f;
+  return r(Math.max(.1, lo)); };
+// Wie viel Prozent der Fahrgäste in einem Zug zahlen weniger als du? (feeRange = Perzentile: min, 10, 25, 50, 75, 90, max)
+function pctBelow(fee, mb){
+  const r = mb.feeRange, P = r.length === 7 ? [0, 10, 25, 50, 75, 90, 100] : r.map((_, i) => i/(r.length - 1)*100);
+  if (fee <= r[0]) return 0; if (fee >= r[r.length - 1]) return 100;
+  for (let i = 1; i < r.length; i++) if (fee <= r[i]) return P[i - 1] + (P[i] - P[i - 1])*(fee - r[i - 1])/Math.max(1e-9, r[i] - r[i - 1]);
+  return 100;
+}
+function zoneFor(fee){
+  if (!mblocks || !mblocks.length) return null;
+  for (let i = 0; i < mblocks.length; i++) if (fee >= mblocks[i].feeRange[0]) return i;
+  return mblocks.length;
+}
+const cheap0 = () => mblocks && mblocks[0] ? mblocks[0].feeRange[0] : 1;
+function renderYou(){
+  const fee = feeFromSlider(+$("fee").value);
+  $("feeVal").innerHTML = `${fmtFee(fee)} <small>sat/vB</small>`;
+  const sats = fee*VBYTES, euro = eur ? sats/1e8*eur : 0;
+  const zi = zoneFor(fee);
+  let place = "–", tip2 = "";
+  if (zi !== null){
+    const m0 = mblocks[0], cheap = m0.feeRange[0];
+    if (zi === 0){
+      const more = Math.round(100 - pctBelow(fee, m0));
+      place = `<b class="z1">Nächster Zug</b>, in ca. 10 Minuten bestätigt. ` + (more <= 0 ? "Du zahlst mit am meisten im ganzen Zug." : `Im Zug zahlen ca. ${more} % mehr als du.`);
+      if (fee > cheap*1.5) tip2 = `<br><b class="z2">Spartipp:</b> Gerade reichen schon <b>${fmtFee(cheap)} sat/vB</b> für den nächsten Zug. Mehr zu zahlen macht dich nicht schneller, nur teurer.`;
+    }
+    else if (zi < mblocks.length - 1) place = `<b class="z2">Zug ${zi + 1}</b>, in ca. ${(zi + 1)*10} Minuten bestätigt`;
+    else place = `<b class="z3">Ganz hinten</b>, eher Stunden. Vielleicht wartet er sogar, bis der Andrang nachlässt`;
+  }
+  const cost = `Kosten: <b>${fmt(sats)} sats</b>${euro ? ` ≈ <b>${euro.toLocaleString("de-DE", {maximumFractionDigits: 2, minimumFractionDigits: 2})} €</b>` : ""} für eine typische Überweisung`;
+  let st = "";
+  if (mine){
+    st = mine.state === "wait" ? `<br>Dein Fahrgast (${fmtFee(mine.fee)} sat/vB) <b>wartet</b> auf den nächsten Zug …`
+       : `<br>Dein Fahrgast ist <b>in Block ${fmt(mine.h)}</b>: ${Math.min(6, mine.conf)} von 6 Bestätigungen${mine.conf >= 6 ? " – final!" : ""}`;
+  }
+  if (zi !== null && cheap0() <= .2 && fee <= cheap0()*1.5) tip2 = `<br>Gerade ist <b>wenig los</b> im Netzwerk: Fast jede Gebühr passt in den nächsten Zug. Bei viel Andrang sieht das ganz anders aus.`;
+  $("out").innerHTML = `${cost}<br>Platz: ${place}${tip2}${st}`;
+  $("conf").hidden = !mine || mine.state !== "in";
+  [...$("conf").children].forEach((c, i) => c.classList.toggle("on", !!mine && mine.state === "in" && i < mine.conf));
+  $("send").textContent = mine ? "Neuen Fahrgast losschicken" : "Fahrgast losschicken";
+}
+$("fee").addEventListener("input", () => { $("fee").setAttribute("aria-valuetext", "Zug " + $("fee").value); renderYou(); });
+$("send").addEventListener("click", () => {
+  const fee = feeFromSlider(+$("fee").value);
+  mine = {fee, state: "wait", h: 0, conf: 0, t0: t};
+  const zi = zoneFor(fee);
+  const top = zi === 0 ? Math.round(100 - pctBelow(fee, mblocks[0])) : 0;
+  say(zi === 0 ? (top <= 10 ? `<b>Fahrgast unterwegs!</b> Mit ${fmtFee(fee)} sat/vB stehst du ganz vorne im nächsten Zug.`
+                            : `<b>Fahrgast unterwegs!</b> Mit ${fmtFee(fee)} sat/vB passt du in den nächsten Zug, ca. ${top} % zahlen aber mehr als du. Wird es voller, rutschst du nach hinten.`)
+               : `<b>Fahrgast unterwegs!</b> Mit ${fmtFee(fee)} sat/vB passt du nicht in den nächsten Zug und stellst dich weiter hinten an.`);
+  renderYou();
+});
+
+// ---------- Kommentar ----------
+function say(html){ $("news").innerHTML = html; }
+
+// ---------- Zeichnen ----------
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const ZCOL = ["#34d982", "#ffc94d", "#8a93c9"];
+// Ein Fahrgast im Sticker-Stil
+function passenger(x, y, s, col, ph, gold){
+  const bob = reduce ? 0 : Math.abs(Math.sin(t*3 + ph))*-1.5*s;
+  ctx.save(); ctx.translate(x, y + bob); ctx.scale(s, s);
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0, 1, 6, 1.6, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.ellipse(0, -7, 5.5, 7, 0, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-1.8, -9, 1.6, 0, TAU); ctx.arc(1.8, -9, 1.6, 0, TAU); ctx.fill();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-2.4, -9, .8, 0, TAU); ctx.arc(1.2, -9, .8, 0, TAU); ctx.fill();
+  if (gold){ ctx.fillStyle = "#f7931a"; ctx.beginPath(); ctx.moveTo(-4.5, -13); ctx.lineTo(0, -21); ctx.lineTo(4.5, -13); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.font = "900 5px Arial"; ctx.textAlign = "center"; ctx.fillText("₿", 0, -14.5); }
+  ctx.restore();
+}
+// Zug im Sticker-Stil: Lok mit ₿ und zwei Wagen
+function train(x, y, s, label){
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.strokeStyle = INK; ctx.lineWidth = 2;
+  for (let i = 0; i < 2; i++){ rr(46 + i*58, -34, 54, 30, 5); ctx.fillStyle = i ? "#e8780e" : "#f7931a"; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#cfe8ff"; for (let w = 0; w < 3; w++){ rr(52 + i*58 + w*16, -28, 11, 10, 2); ctx.fill(); ctx.lineWidth = 1.2; ctx.stroke(); ctx.lineWidth = 2; } }
+  rr(0, -40, 44, 36, 7); ctx.fillStyle = "#ffb347"; ctx.fill(); ctx.stroke();
+  rr(4, -52, 14, 14, 3); ctx.fillStyle = "#2c3258"; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.font = "900 20px Arial"; ctx.textAlign = "center"; ctx.fillText("₿", 26, -14);
+  ctx.fillStyle = INK; for (const wx of [10, 34, 60, 88, 118, 146]){ ctx.beginPath(); ctx.arc(wx, -2, 5, 0, TAU); ctx.fill(); }
+  if (label){ ctx.font = "900 9px Arial"; ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.fillText(label, 50, -38); }
+  ctx.restore();
+}
+function draw(){
+  const narrow = W < 560, k = narrow ? clamp(H/400, .7, .9) : clamp(Math.min(W/900, H/400), .55, 1.2);
+  // Halle
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#151c4d"); g.addColorStop(1, "#0b0f2a"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(124,196,255,.12)"; ctx.lineWidth = 3;
+  for (let i = 0; i < 6; i++){ const cx = (i + .5)*W/5.5; ctx.beginPath(); ctx.arc(cx, H*.62, W/5.5*.75, Math.PI*1.08, Math.PI*1.92); ctx.stroke(); }
+  // Oben rechts: „Letzter Zug: vor X Min“ (im Spiel in Spielzeit, 20-mal schneller)
+  { const ago = tip.ts ? Math.max(0, Date.now()/1000 - tip.ts)*(mode === "demo" ? 20 : 1) : 0, a = "Letzter Zug: ", b = `vor ${Math.floor(ago/60)} Min`;
+    const fs = Math.max(12, Math.round(9*k + 4)); ctx.font = `700 ${fs}px system-ui,sans-serif`; const wa = ctx.measureText(a).width; ctx.font = `900 ${fs}px system-ui,sans-serif`; const wb = ctx.measureText(b).width;
+    const ph = fs + 14, pw = wa + wb + 24, px = W - 12 - pw, py = 12;
+    ctx.fillStyle = "rgba(11,15,42,.85)"; ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(px, py, pw, ph, ph/2); ctx.fill(); ctx.stroke();
+    ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = `700 ${fs}px system-ui,sans-serif`; ctx.fillStyle = "#aab2d8"; ctx.fillText(a, px + 12, py + ph/2 + 1);
+    ctx.font = `900 ${fs}px system-ui,sans-serif`; ctx.fillStyle = "#ffc94d"; ctx.fillText(b, px + 12 + wa, py + ph/2 + 1); ctx.textBaseline = "alphabetic"; }
+  // Abfahrtstafel: die nächsten Züge (= vorausberechnete Blöcke)
+  if (mblocks && !narrow){
+    const bx = 14*k, by = 16*k, bw = Math.min(W*.3, 300*k), rows = Math.min(4, mblocks.length), lh = 17*k;
+    rr(bx, by, bw, 30*k + rows*lh, 8); ctx.fillStyle = "#06081c"; ctx.fill(); ctx.strokeStyle = "rgba(255,201,77,.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.textAlign = "left"; ctx.fillStyle = "#ffc94d"; ctx.font = `900 ${Math.round(9*k + 3)}px "Arial Black",Arial,sans-serif`; ctx.fillText("ABFAHRT", bx + 10*k, by + 19*k);
+    ctx.font = `600 ${Math.round(8*k + 3)}px ui-monospace,monospace`;
+    for (let i = 0; i < rows; i++){
+      const mb = mblocks[i], y = by + 30*k + i*lh + 11*k;
+      ctx.fillStyle = i === 0 ? "#34d982" : "#cfd4ff";
+      ctx.fillText(`${i < 3 ? "~" + (i + 1)*10 + " Min" : "später"}`, bx + 10*k, y);
+      ctx.fillText(`ab ${fmtFee(mb.feeRange[0])} sat/vB`, bx + bw*.36, y);
+      ctx.textAlign = "right"; ctx.fillText(`${fmt(mb.nTx)} Tx`, bx + bw - 10*k, y); ctx.textAlign = "left";
+    }
+  }
+  // Bahnsteig und Gleis
+  const plY = H*.78, trY = H*.92;
+  ctx.fillStyle = "#3a3f5e"; ctx.fillRect(0, plY, W, H*.06); ctx.fillStyle = "#ffc94d"; ctx.fillRect(0, plY + H*.06 - 3, W, 3);
+  ctx.fillStyle = "#20233a"; ctx.fillRect(0, plY + H*.06, W, H);
+  ctx.strokeStyle = "#5b6079"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, trY - 3); ctx.lineTo(W, trY - 3); ctx.moveTo(0, trY + 4); ctx.lineTo(W, trY + 4); ctx.stroke();
+  // Zug: steht links; bei neuem Block steigen Abschnitt-1-Fahrgäste ein, Zug fährt nach links, neuer kommt von rechts
+  // Zug hält direkt vor Abschnitt 1 (nicht ganz links am Rand)
+  const z0 = zoneRect(0), tx0 = Math.max(14*k, z0.x + z0.w/2 - 85*k*1.2);
+  let tx = tx0, boarding = 0;
+  if (anim){
+    const a = t - anim.t0;
+    if (a < 1.4) boarding = a/1.4;
+    else if (a < 3.2) tx = tx0 - Math.pow((a - 1.4)/1.8, 2)*(tx0 + 180*k*1.2);
+    else if (a < 5.2){ tx = tx0 + (1 - easeOut((a - 3.2)/2))*W; if (!anim.shifted && (anim.sim || mode === "demo")){ anim.shifted = true; shiftZones(); } }
+    else anim = null;
+    if (a >= 1.4 && a < 3.2 && !reduce && Math.random() < .4) puffs.push({x: tx + 11*k*1.2, y: trY - 64*k, life: 1});
+  }
+  for (const p of puffs){ p.life -= .016; p.y -= .5; p.x += .4; ctx.fillStyle = `rgba(220,225,240,${Math.max(0, p.life)*.45})`; ctx.beginPath(); ctx.arc(p.x, p.y, (1.2 - p.life)*14 + 4, 0, TAU); ctx.fill(); }
+  puffs = puffs.filter(p => p.life > 0);
+  const nextH = tip.h ? (anim && t - anim.t0 < 3.2 ? anim.h : tip.h + 1) : 0;
+  train(tx, trY, k*1.2, nextH ? "BLOCK " + fmt(nextH) : "");
+  // Abschnitte mit Schild und Fahrgästen
+  if (mblocks){
+    // gleiche Namen wie am Regler: Zug 1, Zug 2, Zug 3 (+ alle danach)
+    const ab = i => mblocks[i] ? ` · ab ${fmtFee(mblocks[i].feeRange[0])}` : "";
+    const labels = [`Zug 1${ab(0)}`, `Zug 2${ab(1)}`, `Zug 3+${ab(2)}`];   // überall gleich, Einheit (sat/vB) steht am Regler
+    for (let zi = 0; zi < 3; zi++){
+      const zr = zoneRect(zi), list = crowd[zi] || [];
+      ctx.fillStyle = "rgba(255,255,255,.05)"; rr(zr.x, plY - 118*k, zr.w, 118*k, 10); ctx.fill();
+      ctx.fillStyle = ZCOL[zi]; ctx.font = `900 ${Math.max(11, Math.round(9*k + 3))}px "Arial Black",Arial,sans-serif`; ctx.textAlign = "center"; ctx.fillText(labels[zi], zr.x + zr.w/2, plY - 124*k);
+      const cols = Math.max(4, Math.floor(zr.w/(15*k))), sp = zr.w/cols;
+      list.forEach((p, i) => {
+        let px = zr.x + sp*(i % cols + .5) + ((Math.floor(i/cols)) % 2 ? sp*.3 : 0), py = plY - 6*k - Math.floor(i/cols)*15*k;
+        if (py < plY - 112*k) return;
+        if (zi < 2 && t - shiftT < 1.2){ const q = 1 - easeOut((t - shiftT)/1.2); px += (zoneRect(zi + 1).x - zr.x)*q; }   // aufrücken
+        if (zi === 0 && boarding){ px += (tx + 110*k - px)*easeOut(boarding); py += (trY - 40*k - py)*easeOut(boarding); if (boarding > .85) return; }
+        passenger(px, py, k*1.05, ZCOL[zi], p.ph, false);
+      });
+    }
+    // Übungs-Fahrgast
+    // Einsteigen: dein Fahrgast läuft wie die anderen in den Zug
+    if (mine && mine.state === "in" && anim && mine.h === anim.h && t - anim.t0 < 1.4 && mine.px != null){
+      const q = easeOut((t - anim.t0)/1.4), yx = mine.px + (tx + 110*k - mine.px)*q, yy = plY + H*.05 + (trY - 40*k - plY - H*.05)*q;
+      passenger(yx, yy, k*1.7*(1 - q*.4), "#ffc94d", 0, true);
+    }
+    if (mine && mine.state === "wait"){
+      const zn = zoneFor(mine.fee), zi = Math.min(2, zn), zr = zoneRect(zi);
+      // steht vorne an der Bahnsteigkante; in „Weitere Züge“ je nach Zug-Nummer weiter hinten
+      const rank = zi === 0 && mblocks[0] ? pctBelow(mine.fee, mblocks[0])/100 : zi === 2 ? 1 - Math.min(1, (zn - 2)/6) : .5;
+      const tx2 = zr.x + 16*k + (1 - rank)*(zr.w - 32*k);
+      mine.px = mine.px == null ? tx2 : mine.px + (tx2 - mine.px)*.06;   // weich aufrücken statt springen
+      const yx = mine.px, yy = plY + H*.05, lab = zn >= mblocks.length ? `DU · Zug ${mblocks.length + 1}+` : `DU · Zug ${zn + 1}`;
+      passenger(yx, yy, k*1.7, "#ffc94d", 0, true);
+      ctx.font = `900 ${Math.round(9*k + 3)}px Arial`; ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeText(lab, yx, yy - 40*k); ctx.fillStyle = "#ffc94d"; ctx.fillText(lab, yx, yy - 40*k);
+    }
+    ctx.fillStyle = "#9aa2d6"; ctx.font = `600 ${Math.round(9*k + 2)}px ui-monospace,monospace`; ctx.textAlign = "left"; ctx.fillText(`1 Figur ≈ ${perFig} Tx`, 10, H - 8);
+  } else {
+    ctx.fillStyle = "#9aa2d6"; ctx.font = "600 14px system-ui"; ctx.textAlign = "center"; ctx.fillText("Verbinde mit dem Mempool …", W*.62, H*.5);
+  }
+}
+let puffs = [];
+const easeOut = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+
+// ---------- Werte oben ----------
+function renderStats(){
+  if (!Lern.DATA){   // ohne eigene Node: typische Werte (Stand Nov. 2026) statt Live-Zahlen
+    $("sWait").innerHTML = "30–60<small>Tsd.</small>"; $("sMin").innerHTML = "1–5<small>sat/vB</small>";
+    $("sAgo").innerHTML = "~10<small>Min.</small>"; $("sNext").textContent = "~" + fmt(Math.round(Lern.height()/100)*100); $("sNext").previousElementSibling.textContent = "Blockhöhe";   // geschätzt: auf 100 gerundet
+    $("mode").className = "mode demo"; $("mode").textContent = "Typischer Tag"; return; }
+  $("lAgo").textContent = "Letzter Block vor";
+  const no = !LV.ok && t > 6 ? "offline" : "–";   // echtes Netz nicht erreichbar: ehrlich sagen statt ewig Striche
+  $("sWait").textContent = LV.waiting ? fmt(LV.waiting) : no;
+  $("sMin").innerHTML = LV.min ? `${fmtFee(LV.min)}<small>sat/vB</small>` : no;
+  $("sAgo").innerHTML = LV.tip.ts ? `${Math.floor(Math.max(0, Date.now()/1000 - LV.tip.ts)/60)}<small>Min.</small>` : no;
+  $("sNext").textContent = LV.tip.h ? fmt(LV.tip.h + 1) : no; $("sNext").previousElementSibling.textContent = "Nächster Block";
+  if (!LV.ok && t > 6 && $("mode").textContent.startsWith("Verbinde")){ $("mode").className = "mode demo"; $("mode").textContent = "Beispielwerte"; }
+}
+
+// ---------- Schleife ----------
+let last = performance.now(), statT = 0;
+function frame(now){
+  const dt = clamp((now - last)/1000, 0, .05); last = now; t += dt;
+  demoStep(dt);
+  if ((statT -= dt) <= 0){ statT = 1; renderStats(); }
+  if (cvOn) draw();   // nur zeichnen, wenn der Bahnhof zu sehen ist (spart Akku)
+  requestAnimationFrame(frame);
+}
+let cvOn = true; if ("IntersectionObserver" in window) new IntersectionObserver(e => { cvOn = e[0].isIntersecting; }).observe(cv);
+// Bestätigungen: wie sicher ist die Zahlung nach n Blöcken?
+{
+  const T = ["⏳ <b>0 Bestätigungen:</b> Die Zahlung wartet noch in der Mempool. Theoretisch könnte sie noch durch eine andere ersetzt werden. Für einen Kaffee oft okay, für ein Auto nicht.",
+    "✅ <b>1 Bestätigung:</b> Die Zahlung steht in einem Block. Für kleine Beträge reicht das meist.",
+    "✅ <b>2 Bestätigungen:</b> Ein Block liegt schon obendrauf. Eine Umkehr wäre extrem teuer.",
+    "✅ <b>3 Bestätigungen:</b> Viele Händler sind jetzt zufrieden.",
+    "✅ <b>4 Bestätigungen:</b> Ein Angreifer müsste 4 Blöcke neu rechnen und schneller als alle anderen sein.",
+    "✅ <b>5 Bestätigungen:</b> Fast geschafft.",
+    "🛡️ <b>6 Bestätigungen (ca. 1 Stunde):</b> Eine <b>Faustregel</b>, keine mathematische Garantie. Je größer der Betrag, desto länger warten viele, Börsen oft so lange."];
+  // Blöcke als kleine 3D-Würfel mit Kettengliedern; nur neue fallen herein, bestehende bleiben stehen
+  const SK = 'stroke="#0d1230" stroke-width="5" stroke-linejoin="round"';
+  const cube = (side, top) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10l36 19v42L50 90 14 71V29z" fill="${side}" ${SK}/><path d="M14 29l36 19 36-19M50 48v42" fill="none" ${SK}/><path d="M50 10l36 19-36 19-36-19z" fill="${top}" ${SK}/><text x="32" y="74" font-size="22" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">₿</text></svg>`;
+  const B = document.getElementById("cfB");
+  const blocks = v => {
+    const cs = B.querySelectorAll(".cfc:not(.wait)");
+    if (!v){ B.innerHTML = `<div class="cfc wait"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10l36 19v42L50 90 14 71V29z" fill="none" stroke="#7d86c4" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/><text x="50" y="62" font-size="30" font-weight="900" text-anchor="middle" fill="#7d86c4" font-family="Arial">?</text></svg><small>wartet</small></div>`; return; }
+    if (B.querySelector(".wait")) B.innerHTML = "";
+    let n = B.querySelectorAll(".cfc").length;
+    while (n < v){ B.insertAdjacentHTML("beforeend", (n ? '<i class="cfl"></i>' : "") + `<div class="cfc ${n ? "" : "me"}">${n ? cube("#f7931a", "#ffb04a") : cube("#22b866", "#5ff0a0")}<small>${n ? "+" + n : "Du"}</small></div>`); n++; }
+    while (n > v){ B.lastElementChild.remove(); if (B.lastElementChild && B.lastElementChild.classList.contains("cfl")) B.lastElementChild.remove(); n--; }
+  };
+  const draw = () => { const v = +document.getElementById("cf").value; document.getElementById("cfV").textContent = v;
+    blocks(v);
+    document.getElementById("cfT").innerHTML = T[v] + (v ? ' <span class="muted">Warum? Wer eine bestätigte Zahlung rückgängig machen will, müsste alle Blöcke danach neu minen und das ehrliche Netz überholen.</span>' : ""); };
+  document.getElementById("cf").addEventListener("input", draw); draw();
+}
+
+const QUIZ = [
+  ["Wovon hängt ab, wie schnell deine Überweisung bestätigt wird?", ["Von der Höhe des Betrags", "Von der Gebühr pro Platz (sat/vB), wenn viel los ist", "Von der Uhrzeit"], 1, "Miner füllen jeden Block zuerst mit den Transaktionen, die pro vByte am meisten zahlen. Der Betrag selbst spielt keine Rolle."],
+  ["Wie oft kommt im Schnitt ein neuer Block?", ["Jede Minute", "Etwa alle 10 Minuten", "Einmal pro Stunde"], 1, "Im Schnitt alle 10 Minuten, aber das ist Zufall: Manchmal kommen zwei Blöcke in einer Minute, manchmal dauert es eine halbe Stunde."],
+  ["Ab wann gilt eine Bitcoin-Zahlung nach der Faustregel als sicher?", ["Sofort beim Abschicken", "Nach etwa 6 Bestätigungen", "Nach 30 Tagen"], 1, "Mit jedem weiteren Block obendrauf wird es schwerer, die Zahlung rückgängig zu machen. Nach 6 Blöcken gilt sie als sicher."],
+];
+Lern.quiz($("quiz"), "bahnhof", QUIZ, "../"); Lern.visit("bahnhof"); Lern.renderNext("bahnhof", "../");
+resize(); startDemo(); connect(); loadPrice(); setInterval(loadPrice, 5*60*1000);
+setInterval(renderYou, 30000);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

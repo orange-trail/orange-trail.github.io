@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wechselgeld-Kasse · Orange Trail</title>
+<meta name="description" content="Lernwelt: Wie Bitcoin in einer Wallet liegt (UTXO), warum es Wechselgeld gibt und wovon die Gebühr abhängt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wechselgeld-Kasse · Orange Trail">
+<meta property="og:description" content="Lernwelt: Wie Bitcoin in einer Wallet liegt (UTXO), warum es Wechselgeld gibt und wovon die Gebühr abhängt.">
+<meta property="og:image" content="https://orange-trail.github.io/og/utxo.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/utxo/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "UTXO": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.task{margin-top:14px;font-size:17px;font-weight:700} .task span{color:var(--gold)}
+.hint{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.coins{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px 10px;margin:0 10px 10px;border-radius:16px;background:rgba(0,0,0,.28);box-shadow:inset 0 3px 8px rgba(0,0,0,.45)}
+.wlt{margin-top:12px;border-radius:22px;border:3px solid #0d1230;background:linear-gradient(160deg,#2b347f,#161c4f);box-shadow:5px 5px 0 #0d1230;overflow:hidden;position:relative}
+.wlt::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(rgba(247,147,26,.35),transparent 70%);pointer-events:none}
+.wlh{display:flex;align-items:center;gap:10px;padding:12px 14px} .wlh .wi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#f7931a;border:2.5px solid #0d1230;box-shadow:2px 2px 0 #0d1230}
+.wlh b{display:block;font:900 16px var(--f-display)} .wlh small{display:block;font-size:12px;color:var(--muted)} .wlh em{margin-left:auto;font:900 17px var(--f-num);font-style:normal;color:var(--gold);white-space:nowrap}
+.coin{width:92px;height:92px;border-radius:50%;border:3px solid #b8700f;background:radial-gradient(circle at 35% 30%,#ffc46b,#f7931a 60%,#c66f08);color:#2a1600;font:800 14px var(--f-num);display:grid;place-items:center;text-align:center;cursor:pointer;line-height:1.15;transition:transform .15s,box-shadow .15s,opacity .3s}
+.coin small{display:block;font:600 11px var(--f-num);opacity:.75;white-space:nowrap}
+.coin[aria-pressed="true"]{transform:translateY(-6px);box-shadow:0 0 0 3px #fff,0 8px 18px rgba(0,0,0,.4)}
+.coin.new{animation:p-pop .5s} .coin.gone{opacity:0;transform:scale(.4)}
+.tx{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:14px}
+.tx .arr{align-self:center;font-size:24px;color:var(--muted)}
+.tx .col{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.tx h3{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.tx ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.tx li{display:flex;justify-content:space-between;gap:8px} .tx li b{font:700 14px var(--f-num);white-space:nowrap}
+.tx .sum{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:700}
+.tx .chg b{color:var(--bull)} .tx .fee b{color:var(--gold)}
+.st{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:15px;border:1px solid var(--line)} .st.ok{border-color:var(--bull)} .st.bad{border-color:var(--bear)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.real{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin-top:12px;align-items:start}
+.real .col{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}
+.real ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;font:13px var(--f-code)}
+.real .arr{align-self:center;font-size:22px;color:var(--muted)}
+.note{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.5} .note b{color:var(--ink)}
+@keyframes p-pop{from{transform:scale(.3);opacity:0}} .otag{display:block;margin:1px 0 0 26px;font:600 12px var(--f-body);color:var(--muted)} @keyframes p-swap{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:620px){ .tx,.real{grid-template-columns:1fr} .tx .arr,.real .arr{justify-self:center;transform:rotate(90deg)} .coin{width:80px;height:80px;font-size:13px} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Wechselgeld</span>-Kasse</h1>
+    <p class="lead">In deiner Wallet liegt kein Kontostand, sondern lauter einzelne <b>Bitcoin-Beträge</b>, wie Scheine im Portemonnaie. Bezahlen funktioniert fast wie mit Bargeld.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Bezahl mit deinen Bitcoin <span class="mode" id="mode">Verbinde …</span></h2>
+    <div class="idea">Wie an der Kasse: Du zahlst 15 € mit einem <b>20-€-Schein</b>. Zerreißen kannst du ihn nicht, also gibst du ihn <b>ganz</b> hin und bekommst <b>5 € zurück</b>. Bei Bitcoin ist es genauso.</div>
+    <div class="learn bx"><div><b>💵 Rein</b><span>Ganze Beträge aus deiner Wallet, wie Scheine. Fachwort: <b>UTXO</b>.</span></div><div><b>👤 Raus</b><span>Die Zahlung an den Empfänger, plus dein <b>Wechselgeld</b> als neuer Betrag an dich.</span></div><div><b>⛏ Rest</b><span>Was übrig bleibt, ist die <b>Gebühr</b> für die Miner.</span></div></div>
+    <p class="task" id="task"></p>
+    <p class="hint">Tippe auf deine Bitcoin, bis es reicht. Dann auf „Senden“.</p>
+    <div class="wlt"><div class="wlh"><span class="wi">👛</span><span><b>Deine Wallet</b><small>Guthaben = alle Beträge zusammen</small></span><em id="bal">–</em></div><div class="coins" id="coins"></div></div>
+    <div class="tx">
+      <div class="col"><h3>Rein: diese Bitcoin gibst du aus</h3><ul id="ins"></ul></div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="col"><h3>Raus: daraus werden neue Beträge</h3><ul id="outs"></ul></div>
+    </div>
+    <div class="st" id="st" aria-live="polite"></div>
+    <div class="acts"><button class="btn" id="send" type="button" disabled>📤 Senden</button><button class="btn ghost" id="reset" type="button">↺ Von vorn</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">So ist eine Zahlung aufgebaut <span class="mode" id="mode2">Verbinde …</span></h2>
+    <p class="muted" style="margin:0">Genau wie oben: ganze Beträge rein, Zahlung und Wechselgeld raus, der Rest ist Gebühr.</p>
+    <div class="real" id="real"><p class="muted">Lade …</p></div>
+    <div class="acts"><button class="btn ghost" id="again" type="button">🔄 Andere Zahlung</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Beträge statt Kontostand</b><span>Dein „Guthaben“ ist nur die <b>Summe deiner Bitcoin-Beträge</b>. Die Wallet zählt sie für dich zusammen.</span></div>
+      <div><b>Ganz oder gar nicht</b><span>Ein Betrag wird immer <b>komplett</b> ausgegeben. Der Rest kommt als Wechselgeld zurück.</span></div>
+      <div><b>Gebühr nach Größe</b><span>Die Gebühr hängt nicht vom Betrag ab, sondern davon, <b>wie viele Beträge</b> du einsetzt. Viele kleine Beträge machen es teurer.</span></div>
+      <div><b>Wechselgeld-Adresse</b><span>Gute Wallets schicken das Wechselgeld an eine <b>neue Adresse</b> von dir. Das schützt deine Privatsphäre.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Gebühren-Satz und Transaktion sind Beispiele; echte Transaktionen kannst du z. B. auf <a href="https://mempool.space">mempool.space</a> ansehen. Die Gebühr in der Übung ist geschätzt: etwa 68 vByte pro Betrag rein, 31 vByte pro Betrag raus, plus 11 vByte Grundgröße (typisch für moderne Adressen).</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   WECHSELGELD-KASSE – Lernwelt von Orange Trail
+   Übung: Bitcoin-Beträge (UTXOs) auswählen, Wechselgeld und Gebühr sehen.
+   Live: Gebühren-Satz und eine echte Transaktion von mempool.space.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const MP = Lern.api("");
+const btc = s => (s/1e8).toLocaleString("de-DE", {maximumFractionDigits: 8}) + " BTC";
+const START = [5000000, 2000000, 1000000, 300000];           // Startmünzen in sats
+const TASKS = [["Anna", 1500000], ["den Bäcker", 250000], ["Ben", 4000000], ["den Laden", 700000], ["Clara", 6000000]];
+let rate = 5, live = false, coins = [], sel = new Set(), t = 0, uid = 0;
+
+const vbytes = (nIn, nOut) => 11 + 68*nIn + 31*nOut;
+function reset(){ coins = START.map(v => ({id: ++uid, v, tag: "erhalten"})); sel.clear(); t = 0; draw(); }
+
+function draw(){
+  const [who, amt] = TASKS[t % TASKS.length];
+  $("task").innerHTML = `Aufgabe: Zahle <span>${btc(amt)}</span> an ${who}`;
+  $("coins").innerHTML = "";
+  coins.forEach(c => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "coin" + (c.fresh ? " new" : "");
+    b.setAttribute("aria-pressed", sel.has(c.id)); b.innerHTML = `${(c.v/1e8).toLocaleString("de-DE", {maximumFractionDigits: 5})}<small>BTC</small><small>${c.tag}</small>`; b.title = btc(c.v);
+    b.onclick = () => { sel.has(c.id) ? sel.delete(c.id) : sel.add(c.id); draw(); };
+    $("coins").appendChild(b); c.fresh = false;
+  });
+  $("bal").textContent = btc(coins.reduce((a, c) => a + c.v, 0));
+  calc();
+}
+// Berechnet Wechselgeld und Gebühr für die aktuelle Auswahl
+function plan(){
+  const amt = TASKS[t % TASKS.length][1], use = coins.filter(c => sel.has(c.id)), sum = use.reduce((a, c) => a + c.v, 0);
+  let fee = Math.ceil(vbytes(use.length, 2)*rate), chg = sum - amt - fee;
+  if (chg > 0 && chg < 546){ fee += chg; chg = 0; }   // zu kleines Wechselgeld lohnt nicht, wird zur Gebühr
+  if (chg === 0) fee = Math.min(fee, sum - amt);
+  return {amt, use, sum, fee, chg, ok: use.length > 0 && sum - amt - Math.ceil(vbytes(use.length, 1)*rate) >= 0};
+}
+function calc(){
+  const p = plan(), who = TASKS[t % TASKS.length][0];
+  $("ins").innerHTML = p.use.length ? p.use.map(c => `<li><span>🟠 Bitcoin</span><b>${btc(c.v)}</b></li>`).join("") + `<li class="sum"><span>Summe</span><b>${btc(p.sum)}</b></li>` : `<li class="muted">noch nichts gewählt</li>`;
+  $("outs").innerHTML = p.ok ? `<li><span>👤 an ${who}</span><b>${btc(p.amt)}</b></li>` + (p.chg > 0 ? `<li class="chg"><span>↩️ Wechselgeld an dich</span><b>${btc(p.chg)}</b></li>` : "") + `<li class="fee"><span>⛏ Gebühr an Miner</span><b>${p.fee.toLocaleString("de-DE")} sats</b></li>` : `<li class="muted">reicht noch nicht</li>`;
+  const st = $("st");
+  if (!p.use.length){ st.className = "st"; st.textContent = "Wähle Bitcoin aus, die zusammen mindestens den Betrag ergeben."; }
+  else if (!p.ok){ st.className = "st bad"; const miss = p.amt - p.sum; st.textContent = miss > 0 ? `Es fehlen noch ${btc(miss)} (plus Gebühr). Nimm noch einen Betrag dazu.` : "Der Betrag ist erreicht, aber für die Gebühr reicht es nicht. Nimm noch einen Betrag dazu."; }
+  else { st.className = "st ok"; st.innerHTML = `Passt! ${p.use.length} Betr${p.use.length > 1 ? "äge" : "ag"} = <b>${vbytes(p.use.length, p.chg > 0 ? 2 : 1)} vByte</b> × ${rate.toLocaleString("de-DE")} sat/vB = Gebühr.${p.use.length > 1 ? " Jeder zusätzliche Betrag macht die Zahlung größer und damit teurer." : ""}`; }
+  $("send").disabled = !p.ok;
+}
+$("send").onclick = () => {
+  const p = plan(); if (!p.ok) return;
+  coins = coins.filter(c => !sel.has(c.id));
+  if (p.chg > 0) coins.push({id: ++uid, v: p.chg, tag: "↩ Rückgeld", fresh: true});
+  sel.clear(); t++;
+  const left = coins.reduce((a, c) => a + c.v, 0), need = TASKS[t % TASKS.length][1];
+  draw();
+  $("st").className = "st ok";
+  $("st").innerHTML = `✓ Gesendet. Die ausgegebenen Bitcoin sind jetzt <b>komplett weg</b>${p.chg > 0 ? `, dafür hast du einen <b>neuen Betrag</b> über ${btc(p.chg)} als Wechselgeld (an eine neue Adresse von dir)` : ""}.` + (left < need ? ` Für die nächste Aufgabe reicht dein Geld nicht mehr. Tippe „Von vorn“.` : "");
+};
+$("reset").onclick = reset;
+
+// Live: aktueller Gebühren-Satz
+fetch(MP + "v1/fees/recommended").then(r => r.json()).then(j => { if (j.halfHourFee > 0){ rate = j.halfHourFee; live = true; } }).catch(() => {})
+  .finally(() => { $("mode").className = "mode " + (live ? "live" : "demo"); $("mode").textContent = live ? "Live" : "Beispielwerte"; calc(); });
+
+// Live: eine echte Transaktion von gerade eben
+const re = el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = "p-swap .35s"; };
+async function real(){
+  const li = (a, t) => a.slice(0, 6).map((v, i) => `<li>🪙 ${btc(v)}${t && t[i] ? `<small class="otag">${t[i]}</small>` : ""}</li>`).join("") + (a.length > 6 ? `<li class="muted">… und ${a.length - 6} weitere</li>` : "");
+  const show = (ins, outs, fee, link, tags) => { $("real").innerHTML = `<div class="col"><b>Rein: ${ins.length} Betr${ins.length > 1 ? "äge" : "ag"} aus der Wallet</b><ul>${li(ins)}</ul></div><span class="arr" aria-hidden="true">→</span><div class="col"><b>Raus: ${outs.length} Betr${outs.length > 1 ? "äge" : "ag"}</b><ul>${li(outs, tags)}</ul></div>
+      <p class="note" style="grid-column:1/-1">Gebühr: <b>${fee.toLocaleString("de-DE")} sats</b> = alles, was rein ging, minus alles, was raus geht.${link ? ` <a href="https://mempool.space/tx/${link}" rel="noopener">Auf mempool.space ansehen</a>` : ""}</p>`; };
+  try {
+    const rec = await (await fetch(MP + "mempool/recent")).json();
+    const pick = rec.filter(x => x.vsize < 1000)[Math.floor(Math.random()*Math.min(10, rec.length))] || rec[0];
+    const tx = await (await fetch(MP + "tx/" + pick.txid)).json();
+    show(tx.vin.map(v => v.prevout ? v.prevout.value : 0), tx.vout.map(v => v.value), tx.fee, tx.txid);
+    $("mode2").className = "mode live"; $("mode2").textContent = "Live";
+  } catch(e){   // ohne Live-Daten: bei jedem Klick ein neues, typisches Beispiel (Zahlung + Wechselgeld)
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), n = r(1, 3);
+    const ins = Array.from({length: n}, () => r(5, 400) * 10000 + r(0, 9) * 1000), sum = ins.reduce((x, y) => x + y, 0);
+    const fee = r(3, 30) * 100, pay = Math.max(10000, Math.round(sum * r(30, 85) / 100 / 50000) * 50000);
+    const outs = pay + fee < sum ? [pay, sum - pay - fee] : [sum - fee];
+    show(ins, outs, fee, "", ["→ an den Empfänger", "↩ Wechselgeld an dich"]); re($("real"));
+    $("mode2").className = "mode demo"; $("mode2").textContent = "Beispiel";
+  }
+}
+
+$("again").onclick = real; real();
+reset();
+
+const QUIZ = [
+  ["Du hast einen Bitcoin-Betrag über 0,05 BTC und zahlst 0,01 BTC. Was passiert?", ["Von dem Betrag werden 0,01 BTC abgezogen", "Der ganze Betrag wird ausgegeben, etwa 0,04 BTC kommen als Wechselgeld zurück", "Das geht nicht"], 1, "Beträge (UTXOs) werden immer ganz ausgegeben. Der Rest kommt als neuer Betrag zu dir zurück, minus Gebühr."],
+  ["Wovon hängt die Gebühr vor allem ab?", ["Vom Betrag", "Von der Größe der Transaktion, also wie viele Beträge rein und raus gehen", "Von der Uhrzeit"], 1, "Miner werden pro vByte bezahlt. Mehr Beträge bedeuten mehr Daten und damit eine höhere Gebühr, egal wie groß der Betrag ist."],
+  ["Wohin schickt eine gute Wallet das Wechselgeld?", ["An den Empfänger", "An eine neue Adresse, die dir gehört", "An die Miner"], 1, "Eine neue Adresse macht es schwerer, deine Zahlungen miteinander zu verbinden. Das schützt deine Privatsphäre."],
+];
+Lern.quiz($("quiz"), "utxo", QUIZ, "../"); Lern.visit("utxo"); Lern.renderNext("utxo", "../");
+})();
+</script>
+</body>
+</html>

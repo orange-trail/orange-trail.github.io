@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schlüssel-Labor · Orange Trail</title>
+<meta name="description" content="Lernwelt: Privater Schlüssel, öffentlicher Schlüssel und digitale Signatur. Selbst unterschreiben, fälschen versuchen und prüfen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schlüssel-Labor · Orange Trail">
+<meta property="og:description" content="Lernwelt: Privater Schlüssel, öffentlicher Schlüssel und digitale Signatur. Selbst unterschreiben, fälschen versuchen und prüfen.">
+<meta property="og:image" content="https://orange-trail.github.io/og/schluessel.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/schluessel/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Schlüssel": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.keys div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.keys small{display:block;font-size:12px;color:var(--muted)}
+.keys code{display:block;font:600 13px var(--f-code);word-break:break-all;margin-top:4px}
+.keys .priv{border-color:var(--bear)} .keys .priv code{color:#ff9b8f} .keys .pub{border-color:var(--bull)} .keys .pub code{color:#8ff0b5}
+.step{margin:18px 0 0;font-weight:700} .step span{color:var(--gold)}
+.sign{display:flex;gap:8px;margin-top:8px} .sign .btn{flex:none}
+.msg{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink);font:15px inherit}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.tabs .btn{padding:10px 4px;font-size:14px} .tabs .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)} .tabs .btn:disabled{opacity:.4}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:6px;margin-top:12px}
+.eq .op{align-self:center;color:var(--muted);font-weight:800}
+.part{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.03);font-size:13px;transition:border-color .2s,background .2s}
+.part small{display:block;color:var(--muted);font-size:12px} .part b{display:block;margin-top:2px;word-break:break-word}
+.part em{display:block;font-style:normal;font-size:12px;margin-top:4px;color:var(--bear);font-weight:700}
+.part.y{border-color:var(--bull)} .part.n{border-color:var(--bear);background:rgba(231,76,60,.12)}
+.res{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res strong{display:block;font-size:20px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)}
+.res code{font:12px var(--f-code)} .res i{font-style:normal;color:var(--bear)}
+.ex{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--muted)} .ex b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.calc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.calc li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);animation:p-pop .3s}
+.calc .who{grid-row:span 2;font-size:22px} .calc b{font-size:14px} .calc span{font-size:14px;color:var(--muted);line-height:1.5}
+.calc code{font:700 15px var(--f-code);color:var(--ink)} .calc .sec{color:#ff9b8f} .calc .pub{color:#8ff0b5}
+.cmp2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:10px;padding:12px;border-radius:14px;border:2px solid var(--line)}
+.cmp2 div{text-align:center;font-size:13px;color:var(--muted)} .cmp2 code{display:block;font:700 22px var(--f-code);color:var(--ink);margin:2px 0}
+.cmp2 .eqs{font:800 26px var(--f-code)} .cmp2.ok{border-color:var(--bull)} .cmp2.ok .eqs{color:var(--bull)} .cmp2.bad{border-color:var(--bear)} .cmp2.bad .eqs{color:var(--bear)}
+.cmp2 p{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.5}
+.der{grid-column:1/-1;border-collapse:collapse;font-size:13px;margin-top:6px;width:100%}
+.der td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top} .der td:nth-child(2){font:700 13px var(--f-num);color:var(--ink);white-space:nowrap}
+.der td:nth-child(3){font:12px var(--f-num);color:var(--muted)} .der td:nth-child(4){color:var(--gold);font-size:12px} .der .pub{color:#8ff0b5}
+@media (max-width:520px){ .der td:nth-child(3){display:none} }
+.tip{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:14px;line-height:1.55}
+@keyframes p-pop{from{opacity:0;transform:translateY(6px)}}
+.how{margin-top:12px;font-size:14px;color:var(--muted)} .how summary{cursor:pointer;color:var(--gold);font-weight:700} .how p{margin:8px 0 0;line-height:1.55} .how b{color:var(--ink)}
+@media (max-width:620px){ .eq{grid-template-columns:1fr;gap:2px} .eq .op{justify-self:center;line-height:1} .sign{flex-direction:column} }
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qz2{margin:16px 0 6px;font-weight:800} .zz{display:grid;gap:8px}
+.zz div{border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.zz code{display:block;font:700 13px/1.35 var(--f-code);color:var(--ink);word-break:break-all;margin-top:2px} .zz .me{border-color:rgba(255,92,115,.6);background:rgba(255,92,115,.08)} .zz .me code{color:#ff9aa8}
+.big div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.big b{display:block;font:600 19px var(--f-num);color:var(--ink)}
+@media (max-width:700px){ .keys,.big{grid-template-columns:1fr} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Schlüssel</span>-Labor</h1>
+    <p class="lead">Bitcoin gehört nicht dem, der ein Passwort kennt, sondern dem, der <b>unterschreiben</b> kann. Probier es mit echter Kryptografie direkt in deinem Browser.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">Unterschreiben und prüfen</h2>
+    <p class="muted" style="margin:0">Eine Zahlung ist nur gültig, wenn <b>drei Teile zusammenpassen</b>: der Text, die Signatur und dein öffentlicher Schlüssel.</p>
+
+    <p class="step"><span>1.</span> Deine zwei Schlüssel</p>
+    <div class="keys">
+      <div class="priv"><small>🔒 Privat · geheim, damit unterschreibst du</small><code id="kPriv">…</code></div>
+      <div class="pub"><small>🔓 Öffentlich · für alle, damit wird geprüft</small><code id="kPub">…</code></div>
+    </div>
+
+    <p class="step"><span>2.</span> Zahlung schreiben und unterschreiben</p>
+    <div class="sign"><input class="msg" id="msg" value="Zahle 0,01 BTC an Anna" aria-label="Zahlung"><button class="btn" id="sign" type="button">✍️ Unterschreiben</button></div>
+
+    <p class="step"><span>3.</span> Die Node prüft. Wähle einen Fall:</p>
+    <div class="tabs" id="tabs">
+      <button class="btn ghost" data-c="ok" type="button" disabled>✅ Echt</button>
+      <button class="btn ghost" data-c="tamper" type="button" disabled>✏️ Text geändert</button>
+      <button class="btn ghost" data-c="thief" type="button" disabled>🦹 Dieb</button>
+    </div>
+    <div class="eq" id="eq" hidden>
+      <div class="part" id="pT"><small>📝 Text</small><b id="pTv"></b><em id="pTe"></em></div><span class="op">+</span>
+      <div class="part" id="pS"><small>✍️ Signatur</small><b id="pSv"></b><em id="pSe"></em></div><span class="op">+</span>
+      <div class="part y"><small>🔓 Öffentlicher Schlüssel</small><b>deiner</b></div>
+    </div>
+    <div class="res" id="res" aria-live="polite">Erst bei Schritt 2 unterschreiben.</div>
+
+    <p class="how"><a href="#h5s">Wie rechnet die Node das genau? Schritt für Schritt ↓</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="h5s">
+    <h2 id="h5s">Die Rechnung dahinter, mit kleinen Zahlen</h2>
+    <p class="muted" style="margin:0">Bitcoin nutzt eine <b>Einbahn-Maschine</b>: Eine Zahl rein, eine andere raus. Vorwärts geht das blitzschnell, <b>rückwärts unmöglich</b>. Damit du mitrechnen kannst, ist unsere Maschine hier ganz einfach: <b>mal 7</b>.</p>
+    <ol class="calc" id="calc"></ol>
+    <div class="acts"><button class="btn" id="cNext" type="button">Nächster Schritt →</button><button class="btn ghost" id="cAgain" type="button" hidden>↺ Neue Zahlen</button></div>
+    <div class="tabs" id="cTabs" hidden>
+      <button class="btn ghost" data-t="ok" type="button">✅ Echt</button>
+      <button class="btn ghost" data-t="tamper" type="button">✏️ Text geändert</button>
+      <button class="btn ghost" data-t="thief" type="button">🦹 Dieb rät</button>
+    </div>
+    <div class="cmp2" id="cmp2" hidden></div>
+    <div class="tip" id="cTip" hidden><b>Kurz erklärt:</b> Die Node rechnet <b>dieselbe Zahl auf zwei Wegen</b> aus. Links mit der Signatur s, rechts nur mit öffentlichen Zahlen (R, e, P). Die rechte Seite ist nur die linke, umsortiert. Weil in s die Geheimzahl k steckt, kommen beide Wege nur bei einer <b>echten Signatur</b> auf dieselbe Zahl. Ändert sich der Text (anderes e) oder rät jemand s, passt es nicht mehr.</div>
+    <p class="ex" style="margin-top:10px"><b>Ehrlicher Hinweis:</b> „Mal 7“ könnte man natürlich durch 7 teilen. Die echte Maschine ist eine Rechnung auf einer elliptischen Kurve mit 78-stelligen Zahlen, und dort gibt es kein Zurück.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">Warum niemand deinen Schlüssel errät</h2>
+    <p class="muted" style="margin:0">Ein privater Schlüssel ist eine Zufallszahl mit 256 Bit. Raten ist hoffnungslos:</p>
+    <div class="big">
+      <div><b class="num">≈ 1,2 × 10⁷⁷</b>mögliche Schlüssel</div>
+      <div><b class="num">≈ 10⁵⁰</b>Atome, aus denen die ganze Erde besteht</div>
+      <div><b class="num" id="myRate">–</b>Schlüssel pro Sekunde schafft dein Gerät</div>
+      <div><b class="num" id="myTime">–</b>bräuchtest du im Schnitt, um einen bestimmten zu treffen</div>
+    </div>
+    <p class="qz2">Wie lang ist das? Zähl die Ziffern:</p>
+    <div class="zz" id="zz"></div>
+    <p class="note" id="zzN"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Privat = Besitz</b><span>Wer den <b>privaten Schlüssel</b> hat, kann die Coins ausgeben. Verlierst du ihn, sind sie weg.</span></div>
+      <div><b>Öffentlich = Prüfen</b><span>Mit dem öffentlichen Schlüssel kann jeder prüfen, aber <b>niemand unterschreiben</b>.</span></div>
+      <div><b>Fälschung fällt auf</b><span>Ändert jemand auch nur ein Zeichen, passt die Signatur <b>nicht mehr</b>.</span></div>
+      <div><b>Seed = alle Schlüssel</b><span>Deine 12 oder 24 Wörter sind die Quelle <b>aller</b> deiner privaten Schlüssel. Deshalb niemals teilen.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b>Vertiefen:</b> <a href="../kurven/">Kurven-Labor</a> <span class="muted">(die Mathematik dahinter)</span> · <a href="../signaturen/">Signatur-Duell</a> <span class="muted">(ECDSA gegen Schnorr)</span></p></section>
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary>Quellen</summary><p>Signaturen werden echt mit der Web-Crypto-Schnittstelle deines Browsers erzeugt (ECDSA, Kurve P-256). Bitcoin nutzt das gleiche Verfahren mit der Kurve secp256k1 und zusätzlich Schnorr-Signaturen (Taproot). Die Schlüssel hier sind nur zum Üben und werden nirgends gespeichert.</p></details>
+  <p class="foot">Lernen und Unterhaltung, keine Anlageberatung. Niemals echte Schlüssel oder Seed-Wörter auf Webseiten eingeben.</p>
+</div>
+
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   SCHLÜSSEL-LABOR – Lernwelt von Orange Trail
+   Echte ECDSA-Signaturen per Web Crypto: unterschreiben, prüfen, fälschen.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const C = crypto.subtle, ALG = {name: "ECDSA", namedCurve: "P-256"}, SIG = {name: "ECDSA", hash: "SHA-256"};
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+const b64u = s => hex(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)));
+const short = h => h.slice(0, 24) + "…" + h.slice(-8);
+const enc = t => new TextEncoder().encode(t);
+let pair = null, sig = null, signedMsg = "";
+const fp = t => Lern.sha256(t).slice(0, 12);   // Fingerabdruck (Hash) des Textes
+
+async function newKey(){
+  pair = await C.generateKey(ALG, true, ["sign", "verify"]);
+  const jwk = await C.exportKey("jwk", pair.privateKey);
+  $("kPriv").textContent = short(b64u(jwk.d));
+  $("kPub").textContent = short(hex(await C.exportKey("raw", pair.publicKey)));
+}
+const check = (msg, s) => C.verify(SIG, pair.publicKey, s, enc(msg));   // echte Prüfung im Browser
+const part = (id, ok, val, err) => { $(id).className = "part " + (ok ? "y" : "n"); $(id + "v").textContent = val; $(id + "e").textContent = ok ? "" : err; };
+
+$("sign").onclick = async () => {
+  signedMsg = $("msg").value.trim() || "Zahle 0,01 BTC an Anna"; $("msg").value = signedMsg;
+  sig = await C.sign(SIG, pair.privateKey, enc(signedMsg));
+  [...$("tabs").children].forEach(b => b.disabled = false);
+  run("ok");
+};
+$("msg").addEventListener("input", () => { if (sig && $("msg").value !== signedMsg) $("res").textContent = "Text geändert. Neu unterschreiben, damit die Signatur wieder passt."; });
+
+// Drei Fälle: echt, Text nachträglich geändert, Dieb mit eigenem Schlüssel
+async function run(c){
+  [...$("tabs").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+  let text = signedMsg, s = sig, valid, why;
+  if (c === "tamper"){ const r = signedMsg.replace(/\d+([,.]\d+)?/, "100"); text = r === signedMsg ? signedMsg + "!" : r; }
+  if (c === "thief"){ const t = await C.generateKey(ALG, false, ["sign", "verify"]); text = "Zahle alles an den Dieb"; s = await C.sign(SIG, t.privateKey, enc(text)); }
+  valid = await check(text, s);
+  $("eq").hidden = false;
+  part("pT", c !== "tamper", "„" + text + "“", "nachträglich geändert");
+  part("pS", c !== "thief", c === "thief" ? "vom Dieb, " + short(hex(s)).slice(0, 12) + "…" : "von dir, " + short(hex(s)).slice(0, 12) + "…", "mit fremdem Schlüssel erstellt");
+  if (c === "ok") why = "Alle drei Teile passen zusammen. Die Zahlung kommt nachweislich von dir und wurde nicht verändert.";
+  if (c === "tamper") why = `Die Signatur wurde für den alten Text erstellt. Der geänderte Text hat einen anderen Fingerabdruck:<br><code>alt ${fp(signedMsg)}</code><br><code>neu <i>${fp(text)}</i></code>`;
+  if (c === "thief") why = "Der Dieb kann unterschreiben, aber nur mit seinem eigenen Schlüssel. Geprüft wird mit deinem öffentlichen Schlüssel, und der passt nur zu deinem privaten.";
+  $("res").className = "res " + (valid ? "ok" : "bad");
+  $("res").innerHTML = `<strong>${valid ? "✓ Gültig" : "✗ Ungültig"}</strong>${why}`;
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) run(b.dataset.c); });
+
+// ---------- Die Rechnung dahinter (Schnorr-Prinzip mit "mal 7" als Spielzeug-Maschine) ----------
+const M = x => 7*x;   // Einbahn-Maschine (hier umkehrbar, in echt nicht)
+const TXT = "Zahle 0,01 BTC an Anna", FAKE = "Zahle 100 BTC an Anna";
+const E = t => parseInt(Lern.sha256(t).slice(0, 4), 16) % 9 + 2;   // kleiner Fingerabdruck 2–10
+const rnd = (a, b) => a + Math.floor(Math.random()*(b - a + 1));
+const n = v => v.toLocaleString("de-DE");
+let T = {}, stepN = 0;
+function fresh(){
+  const k = rnd(11, 49), r = rnd(11, 49), e = E(TXT);
+  T = {k, r, e, P: M(k), R: M(r), s: r + e*k};
+  stepN = 0; $("calc").innerHTML = ""; $("cTabs").hidden = $("cmp2").hidden = $("cTip").hidden = true; $("cNext").hidden = false; $("cAgain").hidden = true;
+}
+const STEPS = [
+  () => ["🔒", "Wallet: Geheimzahl würfeln", `Privater Schlüssel <code class="sec">k = ${T.k}</code>. Den kennt nur deine Wallet.`],
+  () => ["🔓", "Öffentlichen Schlüssel berechnen", `Maschine(${T.k}) = 7 × ${T.k} = <code class="pub">P = ${T.P}</code>. Diese Zahl darf jeder sehen.`],
+  () => ["🎲", "Wallet: Einmal-Zahl würfeln", `Für jede Zahlung neu: <code class="sec">r = ${T.r}</code>, daraus Maschine(${T.r}) = <code class="pub">R = ${T.R}</code>.`],
+  () => ["🧾", "Fingerabdruck des Textes", `Aus „${TXT}“ wird per Hash eine Zahl: <code>e = ${T.e}</code>. Anderer Text, andere Zahl.`],
+  () => ["✍️", "Signatur berechnen", `s = r + e × k = ${T.r} + ${T.e} × ${T.k} = <code>s = ${n(T.s)}</code>. Gesendet werden nur <b>R = ${T.R}</b> und <b>s = ${n(T.s)}</b>, nie k.`],
+  () => ["🖥", "Node prüft", `Die Node kennt nur Text, P, R und s. Sie rechnet zwei Seiten aus. Sind beide gleich, ist die Signatur echt.`],
+];
+$("cNext").onclick = () => {
+  const [w, t, d] = STEPS[stepN++]();
+  $("calc").insertAdjacentHTML("beforeend", `<li><span class="who">${w}</span><b>${stepN}. ${t}</b><span>${d}</span></li>`);
+  if (stepN === STEPS.length){ $("cNext").hidden = true; $("cAgain").hidden = false; $("cTabs").hidden = false; $("cTip").hidden = false; test("ok"); }
+};
+$("cAgain").onclick = () => { fresh(); $("cNext").click(); };
+function test(c){
+  [...$("cTabs").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.t === c));
+  const txt = c === "tamper" ? FAKE : TXT, e = E(txt), s = c === "thief" ? T.s + rnd(1, 40) : T.s;
+  const L = M(s), Rr = T.R + e*T.P, ok = L === Rr;
+  const why = c === "ok" ? `Warum sind beide Seiten gleich? So setzt sich die linke Seite zusammen:</p>
+    <table class="der"><tr><td>Links</td><td>7 × s</td><td>7 × ${n(T.s)}</td><td></td></tr>
+    <tr><td>=</td><td>7 × (r + e × k)</td><td>7 × (${T.r} + ${T.e} × ${T.k})</td><td>s ist ja r + e × k</td></tr>
+    <tr><td>=</td><td>7 × r + e × (7 × k)</td><td>7 × ${T.r} + ${T.e} × (7 × ${T.k})</td><td>die 7 auf beide Teile verteilt</td></tr>
+    <tr><td>=</td><td><b class="pub">R</b> + e × <b class="pub">P</b></td><td>${T.R} + ${T.e} × ${T.P}</td><td>7 × r ist R, 7 × k ist P</td></tr>
+    <tr><td>=</td><td colspan="3"><b>Rechts ✓</b></td></tr></table>
+    <p style="margin-top:6px">Die Node kennt k und r nicht. Sie braucht sie aber auch nicht: Links steht nur s, rechts nur die öffentlichen Zahlen R, e und P. Weil in s die Geheimzahl k steckt, geht die Rechnung nur auf, wenn wirklich der Besitzer von k unterschrieben hat.`
+    : c === "tamper" ? `Der Text „${FAKE}“ hat den Fingerabdruck e = ${e} statt ${T.e}. Die Signatur passt nur zum alten Text.`
+    : `Der Dieb kennt k nicht und rät s = ${n(s)}. Ohne k trifft er die richtige Zahl nicht.`;
+  const C2 = $("cmp2"); C2.hidden = false; C2.className = "cmp2 " + (ok ? "ok" : "bad");
+  C2.innerHTML = `<div>Links: Maschine(s)<code>${n(L)}</code>7 × ${n(s)}</div><span class="eqs">${ok ? "=" : "≠"}</span><div>Rechts: R + e × P<code>${n(Rr)}</code>${T.R} + ${e} × ${T.P}</div><p><b>${ok ? "✓ Gültig." : "✗ Ungültig."}</b> ${why}</p>`;
+}
+$("cTabs").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) test(b.dataset.t); });
+fresh();
+
+// Wie schnell rät dieses Gerät Schlüssel? (Zufallszahlen erzeugen, 300 ms lang)
+function rate(){
+  const buf = new Uint8Array(32), t0 = performance.now(); let n = 0;
+  while (performance.now() - t0 < 300){ for (let i = 0; i < 1000; i++) crypto.getRandomValues(buf); n += 1000; }
+  const r = n/((performance.now() - t0)/1000), yrs = 1.16e77/2/r/3.156e7;
+  $("myRate").textContent = Math.round(r).toLocaleString("de-DE");
+  const e = Math.floor(Math.log10(yrs)), sup = String(e).split("").map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("");
+  $("myTime").textContent = `≈ 10${sup} Jahre`;
+  const dg = n => "1" + "0".repeat(n), grp = t => t.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  $("zz").innerHTML = [["🧑 Ein Menschenleben", "80"], ["🏛️ Seit den Pyramiden", "4.500"], ["🦖 Seit den Dinosauriern", "66.000.000"], ["🌌 Alter des Universums", "13.800.000.000"]].map(([t, v]) => `<div>${t}<code>${v} Jahre</code></div>`).join("") + `<div class="me">🔑 Deinen Schlüssel erraten<code>${grp(dg(e))} Jahre</code></div>`;
+  $("zzN").innerHTML = `Das Universum ist ein <b>11-stelliges</b> Alter. Fürs Raten bräuchtest du eine Zahl mit <b>${e + 1} Stellen</b>. Selbst wenn jeder der 8 Milliarden Menschen eine Milliarde solcher Geräte hätte, blieben es noch rund 10${String(Math.max(0, e - 19)).split("").map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")} Jahre.`;
+}
+
+newKey().catch(() => { $("res").textContent = "Dein Browser unterstützt Web Crypto hier nicht. Öffne die Seite über https."; });
+setTimeout(rate, 400);
+
+const QUIZ = [
+  ["Was darfst du anderen zeigen?", ["Den privaten Schlüssel", "Den öffentlichen Schlüssel", "Die Seed-Wörter"], 1, "Der öffentliche Schlüssel (bzw. die Adresse daraus) ist zum Teilen da. Privater Schlüssel und Seed bleiben geheim."],
+  ["Jemand ändert in einer unterschriebenen Zahlung den Betrag. Was passiert?", ["Die Zahlung geht mit dem neuen Betrag durch", "Die Signatur passt nicht mehr, alle Nodes lehnen ab", "Nur große Beträge fallen auf"], 1, "Die Signatur gilt nur für genau diese Nachricht. Jede Änderung macht sie ungültig."],
+  ["Warum kann niemand deinen privaten Schlüssel erraten?", ["Weil er geheim gespeichert ist", "Weil es mehr mögliche Schlüssel gibt als Atome auf der Erde", "Weil Raten verboten ist"], 1, "2²⁵⁶ Möglichkeiten sind so viele, dass alle Computer der Welt zusammen keine Chance hätten."],
+];
+Lern.quiz($("quiz"), "schluessel", QUIZ, "../"); Lern.visit("schluessel"); Lern.renderNext("schluessel", "../");
+})();
+</script>
+</body>
+</html>

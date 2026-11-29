@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seed-Trainer · Orange Trail</title>
+<meta name="description" content="Lernwelt: Bitcoin sicher selbst verwahren. 12 oder 24 Wörter aufschreiben, prüfen, Backup-Plan und Brief für die Erben, nur mit Übungswörtern.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seed-Trainer · Orange Trail">
+<meta property="og:description" content="Lernwelt: Bitcoin sicher selbst verwahren. 12 oder 24 Wörter aufschreiben, prüfen, Backup-Plan und Brief für die Erben, nur mit Übungswörtern.">
+<meta property="og:image" content="https://orange-trail.github.io/og/seed.jpg">
+<meta property="og:url" content="https://orange-trail.github.io/seed/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=63">
+<style>
+/* Lernwelt "Seed-Trainer": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.warn{border-color:rgba(255,92,115,.45);background:rgba(255,92,115,.07)}
+.warn b{color:var(--bear)}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.words div{background:#0b0f2a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:700 15px var(--f-body)}
+.words div i{font:600 12px var(--f-num);font-style:normal;color:var(--muted);margin-right:6px}
+.words.hide div span{filter:blur(6px)} .words{cursor:pointer} .words.hide{position:relative} .words.hide::after{content:"Tippen zum Anzeigen · niemand schaut zu?";position:absolute;inset:0;display:grid;place-items:center;font:800 14px var(--f-display);color:var(--ink);text-shadow:0 1px 6px #000}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.cheer{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid rgba(52,217,130,.5);background:rgba(52,217,130,.08);font-size:14.5px;line-height:1.5}
+.ask label{font-size:13px;color:var(--muted)}
+.ask input{width:100%;font:600 16px var(--f-body);padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink)}
+.ask input.ok{border-color:var(--bull)} .ask input.no{border-color:var(--bear)}
+.sx{display:flex;align-items:center;justify-content:space-between;gap:2px;margin-top:14px}
+.sx button{flex:0 0 auto;width:52px;height:52px;border-radius:16px;border:3px solid #0d1230;background:#232a6a;font-size:24px;cursor:pointer;box-shadow:3px 3px 0 #0d1230;transition:transform .2s,background .2s;opacity:.55}
+.sx button.done{opacity:1;background:#2b5a4a} .sx button[aria-selected=true]{opacity:1;background:#ffc94d;transform:translateY(-4px) scale(1.08)}
+.sx i{flex:1;height:4px;border-radius:2px;background:#323a7a;position:relative} .sx i.on{background:#ffc94d} .sx i::after{content:"";position:absolute;right:-2px;top:-5px;border:7px solid transparent;border-left-color:inherit;border-left:7px solid #323a7a;border-right:0} .sx i.on::after{border-left-color:#ffc94d}
+@media (max-width:360px){ .sx button{width:44px;height:44px;font-size:20px;border-radius:13px} }
+.sxb{margin-top:14px;border-radius:16px;border:2px solid rgba(255,201,77,.5);background:rgba(255,201,77,.07);padding:14px;animation:fin .35s both}
+.sxb small{display:block;font:800 12px var(--f-body);color:var(--gold);letter-spacing:.5px;text-transform:uppercase} .sxb b.t{display:block;font:900 19px var(--f-display);margin:2px 0 6px}
+.sxb p{margin:0 0 10px;font-size:15px;line-height:1.5} .sxb .eg{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px} .sxb .eg span{font-size:26px}
+.sxb code{display:block;margin-top:8px;font:12px var(--f-code);color:var(--muted);word-break:break-all}
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.opt .ic{font-size:20px;line-height:1} .opt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(247,147,26,.14)} .opt[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--gold);font-weight:800}
+.score{display:flex;align-items:center;gap:12px;margin-top:16px} .score b{font:800 30px var(--f-num)}
+.score .bar{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden} .score .bar i{display:block;height:100%;width:0;background:var(--bull);transition:width .4s}
+.sc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.sc li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:2px solid var(--line);font-size:14px;line-height:1.45}
+.sc li .r{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.sc li.y{border-color:var(--bull)} .sc li.y .r{background:rgba(46,204,113,.25);color:var(--bull)} .sc li.n{border-color:var(--bear)} .sc li.n .r{background:rgba(231,76,60,.25);color:var(--bear)}
+.sc li b{display:block} .sc li span{color:var(--muted)}
+.letter{display:grid;gap:6px;margin-top:10px;font-size:14px} .letter div{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.letter .no{border-color:var(--bear);color:#ffb3aa}
+@media (max-width:620px){ .opts2{grid-template-columns:1fr} }
+.addrs{margin:10px 0 0;padding-left:22px;display:grid;gap:4px;font:13px var(--f-code)} .addrs li{animation:pop .3s}
+.addrs b{color:var(--gold)}
+.msg{margin:8px 0 0;font-weight:700;min-height:1.5em}
+.msg.ok{color:var(--bull)} .msg.no{color:var(--bear)}
+.score{margin:10px 0 0;font-weight:800;color:var(--gold)}
+@media (max-width:640px){ .words{grid-template-columns:repeat(3,minmax(0,1fr))} .ask{grid-template-columns:1fr 1fr} .sort{grid-template-columns:1fr} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot")</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Orange Trail</a><a class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1><span class="btc">Seed</span>-Trainer</h1>
+    <p class="lead">Wer seine Bitcoin selbst verwahrt, bekommt 12 oder 24 Wörter, den <b>Seed</b>. Mit diesen Wörtern stellst du deine <b>Wallet und alle Schlüssel</b> jederzeit wieder her. Wer sie hat, kann über deine Bitcoin verfügen. Hier übst du den Umgang damit.</p>
+  </div>
+
+  <section class="card warn"><b>Wichtig:</b> Hier gibt es nur <b>Übungswörter</b>, die nicht zu echten Wallets passen. Gib deinen echten Seed <b>niemals</b> auf einer Webseite ein, auch nicht hier. Niemand Seriöses fragt jemals danach.</section>
+
+  <!-- 1 · Merken und prüfen -->
+  <section class="card" aria-labelledby="h1s">
+    <h2 id="h1s">1 · Aufschreiben und prüfen</h2>
+    <p class="bxh">So läuft es bei einer echten Wallet:</p><div class="learn bx"><div><b>1 · Anzeigen</b><span>Die Wallet zeigt dir die Wörter einmal.</span></div><div><b>2 · Abschreiben</b><span><b>Alle</b> Wörter, in richtiger Reihenfolge, mit Nummer.</span></div><div><b>3 · Prüfen</b><span>Die Wallet fragt <b>alle Wörter</b> ab, damit dein Backup sicher stimmt.</span></div></div>
+    <div class="words" id="words" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" id="eye" type="button">👁 Wörter anzeigen</button><button class="btn" id="done" type="button">Hab ich aufgeschrieben</button><button class="btn ghost" id="newW" type="button">Neue Wörter</button></div>
+    <p class="cheer">💪 <b>Ja, das ist ein bisschen Arbeit.</b> 12 Wörter abschreiben und prüfen dauert ein paar Minuten. Aber du machst es <b>nur einmal</b>, und es schützt dein Erspartes für Jahrzehnte. Hier übst du es in Ruhe.</p>
+    <div id="check" hidden>
+      <div class="ask" id="ask"></div>
+      <div class="row"><button class="btn" id="test" type="button">Prüfen</button><button class="btn ghost" id="peek" type="button">Wörter nochmal zeigen</button></div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </section>
+
+  <!-- 2 · Sicher oder unsicher? -->
+  <section class="card" aria-labelledby="h2s">
+    <h2 id="h2s">2 · Dein Backup-Plan: Was, wenn etwas passiert?</h2>
+    <div class="idea">Tippe an, was du machen würdest. Darunter siehst du sofort, ob dein Plan <b>fünf Notfälle</b> übersteht.</div>
+    <div class="opts2" id="opts"></div>
+    <div class="score"><b class="num" id="pts">0/5</b><div class="bar"><i id="bar"></i></div></div>
+    <ul class="sc" id="sc"></ul>
+    <p class="bxh">Der Brief an deine Erben</p>
+    <p class="muted" style="margin:4px 0 0">Deine Familie muss wissen, <b>dass</b> es Bitcoin gibt und <b>wie</b> sie herankommt. Ein Brief, sicher verwahrt, sollte enthalten:</p>
+    <div class="letter">
+      <div>✅ Dass du Bitcoin besitzt und ungefähr wie viel</div>
+      <div>✅ Welche Wallet du nutzt und wo das Gerät liegt</div>
+      <div>✅ Wo die Seed-Wörter liegen (der Ort, nicht die Wörter selbst)</div>
+      <div>✅ Eine Vertrauensperson, die sich mit Bitcoin auskennt</div>
+      <div>✅ Eine Warnung: Seed niemals in ein Handy tippen oder jemandem online geben</div>
+      <div class="no">❌ Nicht ins Testament schreiben: Das Nachlassgericht eröffnet es, und alle Beteiligten können es lesen</div>
+    </div>
+
+    <p class="bxh"><b>Nicht verwechseln:</b></p><div class="learn bx"><div><b>Seed-Wörter</b><span>12 oder 24 Wörter. Stellen deine Wallet <b>wieder her</b>.</span></div><div><b>App-Passwort / PIN</b><span>Sperrt nur die App auf deinem Gerät.</span></div><div><b>Passphrase (optional)</b><span>Oft „25. Wort“ genannt. Ergibt eine <b>ganz andere Wallet</b>. Vergessen? Dann helfen auch die richtigen Wörter nicht.</span></div></div>
+  </section>
+
+  <!-- 3 · Merksätze und Quiz -->
+  <section class="card" aria-labelledby="hAs">
+    <h2 id="hAs">3 · Vom Seed zu deinen Adressen</h2>
+    <p class="muted" style="margin:0">Klingt kompliziert, funktioniert aber wie ein <b>Rezept</b>: gleiche Zutaten, immer das gleiche Ergebnis. Tippe dich durch die 5 Schritte.</p>
+    <div class="sx" id="sx" role="tablist" aria-label="Schritte"></div>
+    <div class="sxb" id="sxb" aria-live="polite"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="sxP" type="button">← Zurück</button><button class="btn" id="sxN" type="button">Weiter →</button></div>
+    <p class="note">➡️ <b>Jeder Pfeil geht nur vorwärts.</b> Aus der Adresse kommt niemand an deinen Schlüssel und aus dem Schlüssel niemand an deine Wörter. Aber aus den Wörtern kann jede Wallet <b>alles</b> jederzeit neu berechnen.</p>
+    <p class="qlbl" style="margin:16px 0 0;font-weight:800">Probier's: ein Seed, viele Adressen</p>
+    <div class="row" style="margin-top:8px"><button class="btn" id="nextAddr" type="button">➕ Nächste Adresse ableiten</button><span class="muted" style="font-size:13px">Neue Adresse, gleicher Seed</span></div>
+    <ol class="addrs" id="addrs"></ol>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Vereinfachte Rechnung zum Zeigen. Echte Wallets nutzen dafür die Standards BIP39 und BIP32, das Prinzip ist dasselbe: <b>Seed weg = alle Adressen weg, Seed da = alles wiederherstellbar.</b></p>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b>Seed = Schlüssel</b><span>Die Wörter stellen deine <b>privaten Schlüssel</b> wieder her. Die Bitcoin selbst liegen nicht in den Wörtern, sie sind auf der Blockchain verzeichnet. Wer die Wörter hat, hat trotzdem die volle Kontrolle.</span></div>
+      <div><b>Nur offline</b><span>Auf <b>Papier oder Metall</b>, nie als Foto, Cloud-Notiz oder Nachricht. Alles Digitale kann gehackt werden.</span></div>
+      <div><b>Niemals verraten</b><span>Support, Börsen, Freunde: <b>Niemand</b> braucht deinen Seed. Wer danach fragt, will dich bestehlen.</span></div>
+      <div><b>Backup planen</b><span>Lieber an <b>zwei sicheren Orten</b>. Und überleg, wie deine Familie im Notfall drankommt.</span></div>
+    </div>
+    <details class="qz"><summary>Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b>Vertiefen:</b> <a href="../ableitung/">Seed-Fabrik</a> <span class="muted">(was die Wallet aus deinen Wörtern genau berechnet)</span> · <a href="../entropie/">Würfel-Seed</a> <span class="muted">(wie sicher 12 Wörter wirklich sind)</span></p></section>
+  <section class="card next" id="next" aria-label="Weiter"></section>
+  <p class="foot">Lernen und Unterhaltung, keine Anlage- oder Sicherheitsberatung. Die Übungswörter stammen nicht aus der echten Bitcoin-Wortliste.</p>
+</div>
+
+<details class="foot"><summary>Quellen</summary><p><a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki">BIP 39: Seed-Wörter (12, 15, 18, 21 oder 24 Wörter, optionale Passphrase)</a>; <a href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki">BIP 32: Ableitung der Schlüssel</a>. Alle Wörter auf dieser Seite sind Übungsdaten.</p></details>
+<script src="../lern.js?v=89"></script>
+<script>
+/* =====================================================================
+   SEED-TRAINER – Lernwelt von Orange Trail
+   Nur deutsche Übungswörter (absichtlich NICHT die echte BIP39-Liste), nichts wird gespeichert oder gesendet.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+const POOL = ("Apfel Anker Ampel Banane Berg Blitz Brücke Burg Dach Delfin Drache Eiche Eimer Esel Fackel Feder Fenster Fisch Flöte Frosch Gabel Garten Geige Gurke Hafen Hammer Hase Himmel Honig Hut Igel Insel Jacke Kaktus Kamel Kerze Kiste Koffer Krone Kuchen Lampe Leiter Löwe Mantel Mond Möwe Nebel Nuss Ofen Orgel Palme Pinsel Pirat Pilz Quelle Rabe Rakete Regen Ring Rose Säge Schaf Schiff Sonne Spiegel Stern Tiger Tisch Tomate Tulpe Turm Uhr Vogel Vulkan Wagen Wald Welle Wolke Zebra Zelt Zwerg").split(" ");
+let words = [], askIdx = [];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--){ const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+function newWords(){
+  words = shuffle(POOL).slice(0, 12);
+  $("words").classList.add("hide"); eyeTxt();   // wie in echten Wallets: erst verdeckt, damit niemand mitliest
+  $("words").innerHTML = words.map((w, i) => `<div><i>${i + 1}</i><span>${w}</span></div>`).join("");
+  $("check").hidden = true; $("done").hidden = false; $("eye").hidden = false; $("msg").textContent = "";
+}
+// Wörter ein-/ausblenden (Knopf oder Tippen auf die Wörter)
+function eyeTxt(){ const h = $("words").classList.contains("hide"); $("eye").textContent = h ? "👁 Wörter anzeigen" : "🙈 Verbergen"; $("peek").textContent = h ? "Wörter nochmal zeigen" : "Wörter verbergen"; }
+const eye = () => { $("words").classList.toggle("hide"); eyeTxt(); };
+$("eye").addEventListener("click", eye); $("words").addEventListener("click", eye);
+$("newW").addEventListener("click", newWords);
+$("done").addEventListener("click", () => {
+  $("words").classList.add("hide"); eyeTxt(); $("done").hidden = true; $("eye").hidden = true; $("check").hidden = false;
+  askIdx = [...Array(12).keys()];   // echte Wallets fragen meist alle Wörter ab
+  $("ask").innerHTML = askIdx.map(i => `<div><label for="a${i}">Wort Nr. ${i + 1}</label><input id="a${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join("");
+  $("msg").textContent = ""; $("msg").className = "msg";
+});
+$("peek").addEventListener("click", eye);
+$("test").addEventListener("click", () => {
+  let right = 0;
+  askIdx.forEach(i => { const el = $("a" + i), ok = el.value.trim().toLowerCase() === words[i].toLowerCase(); el.className = ok ? "ok" : "no"; if (ok) right++; });
+  const m = $("msg");
+  if (right === askIdx.length){ m.className = "msg ok"; m.textContent = "Perfekt, alle 12 richtig! Genau so prüft eine echte Wallet dein Backup. Geschafft: Das musst du bei einer echten Wallet nur ein einziges Mal machen."; Lern.confetti && Lern.confetti(); }
+  else { m.className = "msg no"; m.textContent = `${right} von ${askIdx.length} richtig. Bei echten Wörtern wäre das gefährlich: Ein falsches Wort, und die Wiederherstellung scheitert. Schau nochmal nach und verbessere die roten Felder.`; }
+});
+
+{ // Backup-Plan
+// Bausteine: [Schlüssel, Symbol, Titel, Hinweis]
+const O = [
+  ["paper", "📝", "Seed auf Papier", "zu Hause aufbewahrt"],
+  ["metal", "🔩", "Seed in Metall", "übersteht Feuer und Wasser"],
+  ["second", "🏠", "Zweite Kopie woanders", "z. B. bei Familie oder im Schließfach"],
+  ["pass", "🔑", "Zusätzliche Passphrase", "ein 25. Wort, getrennt vom Seed"],
+  ["letter", "✉️", "Brief für die Erben", "wo was liegt und wie es geht"],
+  ["cloud", "☁️", "Foto vom Seed in der Cloud", "praktisch, oder?"],
+];
+let on = new Set(["paper"]);
+// Notfälle: Titel und Prüfung -> [überstanden?, Grund]
+const S = [
+  ["📵 Wallet geht kaputt", p => (p.paper || p.metal || p.second || p.cloud) ? [1, "Mit den Seed-Wörtern stellst du alles auf einem neuen Gerät wieder her."] : [0, "Ohne aufgeschriebene Seed-Wörter sind die Bitcoin für immer weg."]],
+  ["🔥 Feuer zu Hause", p => p.metal ? [1, "Das Metall übersteht den Brand."] : p.second ? [1, "Die zweite Kopie an einem anderen Ort rettet dich."] : p.cloud ? [1, "Das Cloud-Foto überlebt. Aber es ist ein großes Risiko, siehe unten."] : [0, (p.paper ? "Der Papier-Zettel verbrennt mit dem Gerät." : "Es gibt kein Backup.") + " Alles weg."]],
+  ["🦹 Einbrecher findet den Seed", p => !(p.paper || p.metal) ? [1, "Zu Hause liegt kein Seed, also nichts zu finden."] : p.pass ? [1, "Ohne die Passphrase nützen ihm die Wörter nichts."] : [0, "Mit den Wörtern räumt er deine Wallet in Minuten leer."]],
+  ["☁️ Dein Cloud-Konto wird gehackt", p => !p.cloud ? [1, "Kein Seed online, also nichts zu holen."] : p.pass ? [0, "Die Passphrase bremst den Hacker noch, aber er hat schon die Hälfte. Seed gehört nie online."] : [0, "Hacker suchen gezielt nach Seed-Fotos. Alles weg."]],
+  ["🕯 Dir passiert etwas", p => !p.letter ? [0, "Deine Familie weiß nicht, dass es Bitcoin gibt oder was die Wörter bedeuten."] : !(p.paper || p.metal || p.second || p.cloud) ? [0, "Der Brief nützt nichts, es gibt keine Seed-Wörter zu finden."] : [1, "Dein Brief erklärt, wo alles liegt" + (p.pass ? " und wo die Passphrase steht." : ".")]],
+];
+function draw(){
+  $("opts").innerHTML = O.map(([k, ic, t, h]) => `<button class="opt" type="button" data-k="${k}" aria-pressed="${on.has(k)}"><span class="ic">${ic}</span><span>${t}<small>${h}</small></span></button>`).join("");
+  const p = Object.fromEntries(O.map(o => [o[0], on.has(o[0])])), res = S.map(([t, f]) => [t, ...f(p)]), n = res.filter(r => r[1]).length;
+  $("pts").textContent = n + "/5"; $("bar").style.width = n*20 + "%"; $("bar").style.background = n === 5 ? "var(--bull)" : n >= 3 ? "var(--gold)" : "var(--bear)";
+  $("sc").innerHTML = res.map(([t, ok, why]) => `<li class="${ok ? "y" : "n"}"><span class="r">${ok ? "✓" : "✗"}</span><div><b>${t}</b><span>${why}</span></div></li>`).join("")
+    + (n === 5 ? `<li class="y"><span class="r">★</span><div><b>Starker Plan!</b><span>Dein Plan übersteht alle fünf Notfälle.</span></div></li>` : "");
+}
+$("opts").onclick = e => { const b = e.target.closest(".opt"); if (!b) return; const k = b.dataset.k; on.has(k) ? on.delete(k) : on.add(k); draw(); };
+draw();
+
+}
+
+// Vom Seed zur Adresse (vereinfacht mit SHA-256 aus lern.js, Prinzip wie BIP32); nutzt die Übungswörter von oben
+{
+  const H = Lern.sha256, addr = h => "bc1q" + h.slice(0, 30);
+  let n = 0, master = "", ws = "", st = 0;
+  const S = () => { const p1 = H(master + 0), pub = "02" + H("pub" + p1).slice(0, 62); return [
+    ["📝", "Deine Wörter", "Die Wörter sind eigentlich <b>eine riesige Zufallszahl</b>, nur in Wörtern aufgeschrieben. So kannst du sie leicht und ohne Tippfehler abschreiben.", "🧾", "Wie die Zutatenliste eines Rezepts.", ws.split(" ").slice(0, 6).join(" ") + " …"],
+    ["🌱", "Hauptschlüssel", "Die Wallet steckt die Wörter in einen <b>Mixer</b> (eine Hash-Funktion). Heraus kommt der <b>Hauptschlüssel</b>. Gleiche Wörter ergeben immer genau denselben.", "🌰", "Wie ein Samen: Aus demselben Samen wächst immer derselbe Baum.", master.slice(0, 32) + "…"],
+    ["🔑", "Private Schlüssel", "Aus dem Hauptschlüssel wachsen <b>durchnummerierte Äste</b>: Schlüssel Nr. 1, Nr. 2, Nr. 3 … Mit ihnen <b>unterschreibst</b> du Zahlungen. Sie bleiben geheim.", "🌳", "Jede Wallet zählt gleich, darum findet sie alle Äste wieder.", "Nr. 1: " + p1.slice(0, 24) + "…<br>Nr. 2: " + H(master + 1).slice(0, 24) + "…"],
+    ["🔓", "Öffentlicher Schlüssel", "Aus jedem privaten Schlüssel wird ein <b>öffentlicher</b> berechnet. Damit kann jeder prüfen, dass deine Unterschrift echt ist. Zurückrechnen geht nicht.", "🔒", "Wie ein offenes Vorhängeschloss: Verteilen ist okay, den Schlüssel dazu hast nur du.", pub.slice(0, 34) + "…"],
+    ["📮", "Adresse", "Der öffentliche Schlüssel wird <b>gekürzt</b> und bekommt einen <b>Tippfehler-Schutz</b>. Fertig ist die Adresse, die du anderen gibst.", "📬", "Wie ein Briefkasten: Jeder kann etwas einwerfen, öffnen kannst nur du.", addr(H(H(master + 0)))]]; };
+  const show = () => { const L = S();
+    $("sx").innerHTML = L.map((x, i) => `<button type="button" role="tab" data-s="${i}" aria-selected="${i === st}" class="${i < st ? "done" : ""}" aria-label="Schritt ${i + 1}: ${x[1]}">${x[0]}</button>`).join(`<i></i>`);
+    [...$("sx").querySelectorAll("i")].forEach((e, i) => e.classList.toggle("on", i < st));
+    const x = L[st]; $("sxb").innerHTML = `<small>Schritt ${st + 1} von 5</small><b class="t">${x[0]} ${x[1]}</b><p>${x[2]}</p><div class="eg"><span>${x[3]}</span>${x[4]}</div><code>${x[5]}</code>`;
+    $("sxb").style.animation = "none"; void $("sxb").offsetWidth; $("sxb").style.animation = "";
+    $("sxP").disabled = !st; $("sxN").textContent = st === 4 ? "↺ Nochmal" : "Weiter →"; };
+  $("sx").onclick = e => { const b = e.target.closest("[data-s]"); if (b){ st = +b.dataset.s; show(); } };
+  $("sxP").onclick = () => { if (st){ st--; show(); } };
+  $("sxN").onclick = () => { st = st === 4 ? 0 : st + 1; show(); };
+  const build = () => {
+    ws = (words && words.length ? words : ["Übungswörter"]).join(" ");
+    master = H("seed:" + ws); n = 0; $("addrs").innerHTML = ""; show();
+    add();
+  };
+  const add = () => { const a = addr(H(H(master + n))); $("addrs").insertAdjacentHTML("beforeend", `<li>Adresse <b>#${n + 1}</b>: ${a.slice(0, 22)}…</li>`); n++; };
+  $("nextAddr").onclick = add;
+  new MutationObserver(build).observe($("words"), {childList: true});   // neue Übungswörter = neue Adressen
+  build();
+}
+
+const QUIZ = [
+  ["Ein Mitarbeiter deiner Börse schreibt dir und braucht deine 12 Wörter, um dein Konto zu „retten“. Was tust du?", ["Ich gebe sie ihm, er will ja helfen", "Nichts verraten, das ist Betrug", "Ich schicke nur die Hälfte"], 1, "Niemand Seriöses fragt nach dem Seed. Wer ihn hat, kann sofort alles abziehen, auch mit der Hälfte der Wörter wird es gefährlich."],
+  ["Deine Hardware-Wallet ist kaputt. Wie kommst du an deine Bitcoin?", ["Gar nicht mehr", "Mit den 12 bzw. 24 Wörtern in einer neuen Wallet", "Nur über den Hersteller"], 1, "Die Bitcoin liegen nicht im Gerät, sondern in der Blockchain. Mit dem Seed stellst du alles in jeder kompatiblen Wallet wieder her."],
+  ["Welche Aufbewahrung ist am sichersten?", ["Foto in der Cloud", "Passwort-Manager im Browser", "Offline auf Papier oder Metall, an sicheren Orten"], 2, "Offline-Backups kann niemand aus der Ferne stehlen. Metall schützt zusätzlich vor Feuer und Wasser."],
+];
+Lern.quiz($("quiz"), "seed", QUIZ, "../"); Lern.visit("seed"); Lern.renderNext("seed", "../");
+newWords();
+})();
+</script>
+</body>
+</html>
