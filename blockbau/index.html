@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bau deinen Block · Bitcoin Voyage</title>
+<meta name="description" content="Profi-Vertiefung: Du bist Miner. Pack die besten Zahlungen in deinen Block, rette eine festhängende Zahlung, erkenn Betrug und sieh, wovon Miner in Zukunft leben.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bau deinen Block · Bitcoin Voyage">
+<meta property="og:description" content="Profi-Vertiefung: Du bist Miner. Pack die besten Zahlungen in deinen Block, rette eine festhängende Zahlung, erkenn Betrug und sieh, wovon Miner in Zukunft leben.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og/blockbau.jpg">
+<meta property="og:url" content="https://bitcoinvoyage.de/blockbau/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=85">
+<style>
+/* Lernwelt "Bau deinen Block": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
+.rt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.rt button{font:800 13px var(--f-body);padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;line-height:1.25}
+.rt button small{display:block;font-weight:600;font-size:11px}
+.rt button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:rgba(247,147,26,.14)} .rt button.won{color:var(--bull)} .rt button.won::after{content:" ✓"}
+.bar{position:sticky;top:6px;z-index:3;margin-top:12px;padding:8px;border-radius:14px;background:#141a45;border:1px solid var(--line);box-shadow:0 8px 18px -10px #000}
+.fill{position:relative;height:34px;border-radius:10px;background:rgba(255,255,255,.06);overflow:hidden}
+.fill i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#f7931a,#ffc94d);transition:width .3s}
+.fill i.full{background:linear-gradient(90deg,#34d982,#7ff0b4)}
+.fill span{position:relative;display:flex;justify-content:space-between;align-items:center;height:100%;padding:0 10px;font:800 13px var(--f-num);color:#fff;text-shadow:0 1px 2px #0008}
+.tools{display:flex;gap:6px;margin-top:8px;align-items:center} .tools .btn{flex:1;min-height:34px;padding:3px 6px;font-size:13px;justify-content:center} .tools .btn[aria-pressed="true"]{border-color:var(--gold);background:rgba(247,147,26,.18);color:var(--ink)}
+.tools .sl{font-size:12px;color:var(--muted);flex:none}
+.mp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.mtx{position:relative;text-align:left;font:13px/1.35 var(--f-body);color:var(--ink);padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
+.mtx:active{transform:scale(.97)}
+.mtx b{display:block;font-size:14px;margin-bottom:3px;padding-right:22px}
+.mtx .m{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px}
+.mtx .r{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;font:800 12px var(--f-num);color:#0b0f2a}
+.mtx .x{display:block;margin-top:5px;font-size:12px;color:var(--muted)} .mtx .x.w{color:var(--gold)} .mtx .x.bad{color:#ff8a9a;font-weight:700} .mtx .x.ok{color:#7ff0b4}
+.mtx.in{border-color:var(--gold);background:rgba(247,147,26,.16)} .mtx.in::after{content:"✓";position:absolute;top:7px;right:9px;font-weight:900;color:var(--gold)}
+.mtx.no{border-color:var(--bear);animation:shake .4s}
+.mtx.best{outline:3px dashed var(--bull);outline-offset:1px}
+.fb{margin:10px 0 0;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;background:rgba(255,255,255,.04);border:1px solid var(--line)} .fb.ok{border-color:var(--bull)} .fb.no{border-color:var(--bear)}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res strong{display:block;font-size:18px;margin-bottom:2px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
+.res .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.5} .note b{color:var(--ink)} .note a{color:var(--gold)}
+.yrs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px} .yrs .btn{min-height:38px;padding:4px 12px;font-size:14px} .yrs .btn[aria-pressed="true"]{outline:2px solid var(--gold);background:rgba(247,147,26,.15)}
+.lohn{margin-top:12px;display:grid;gap:10px}
+.lohn .row2{display:grid;grid-template-columns:7.5em 1fr 6.5em;gap:8px;align-items:center;font-size:14px}
+.lohn .tr{height:22px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden} .lohn .tr i{display:block;height:100%;width:0;transition:width .4s}
+.lohn b{font:800 14px var(--f-num);text-align:right}
+.pie{display:flex;align-items:center;gap:14px;margin-top:4px;font-size:15px;line-height:1.45}
+.pie .big2{font:900 34px var(--f-num);color:var(--gold);flex:none}
+@media (max-width:440px){ .tools .sl{display:none} .tools .btn{font-size:12px;padding:3px 4px} }
+@media (max-width:420px){ .mp{grid-template-columns:1fr 1fr;gap:6px} .mtx{padding:8px} .mtx b{font-size:13px} .lohn .row2{grid-template-columns:6.2em 1fr 5.6em;font-size:13px} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=4"><\/script>')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1 data-i="k3">Bau deinen <span class="btc">Block</span></h1>
+    <p data-i="k4" class="lead">Jetzt bist <b>du</b> der Miner. Im Warteraum (Mempool) stehen Zahlungen, jede mit Größe und Gebühr. Dein Block hat aber nur begrenzt Platz. Welche nimmst du mit? In vier Runden lernst du, wie Miner wirklich denken.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 data-i="k5" id="h1s">Das Spiel</h2>
+    <div data-i="k28" class="rt" id="rt" role="tablist" aria-label="Runden"></div>
+    <div class="idea" id="intro" style="margin-top:12px"></div>
+    <div id="game">
+      <div class="bar" id="bar">
+        <div class="fill"><i id="fi"></i><span><span data-i="k6" id="fv">0 / 1.000 vB</span><span data-i="k7" id="ff">0 sat</span></span></div>
+        <div class="tools"><span data-i="k8" class="sl">Sortieren</span><button data-i="k9" class="btn ghost" type="button" data-s="0" aria-pressed="true">Warteraum</button><button data-i="k10" class="btn ghost" type="button" data-s="1" aria-pressed="false">Gebühr</button><button data-i="k11" class="btn ghost" type="button" data-s="2" aria-pressed="false">sat/vB</button></div>
+      </div>
+      <p class="fb" id="fb" aria-live="polite" hidden></p>
+      <div class="mp" id="mp"></div>
+      <div class="seg"><button data-i="k12" class="btn" type="button" id="go">⛏ Block abschicken</button><button data-i="k13" class="btn ghost" type="button" id="chk" hidden>🔍 Wie eine Node prüfen</button><button data-i="k14" class="btn ghost" type="button" id="clr">↺ Leeren</button></div>
+      <div class="res" id="res" hidden aria-live="polite"></div>
+    </div>
+    <div id="pay" hidden>
+      <div class="yrs" id="yrs"></div>
+      <div class="lohn" id="lohn"></div>
+      <div class="res" id="payTxt" style="display:block"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hMs">
+    <h2 data-i="k15" id="hMs">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b data-i="k16">Gebühr pro Platz</b><span data-i="k17">Miner rechnen in <b>sat/vB</b>, nicht in der Gesamtgebühr. Eine kleine Zahlung kann mehr wert sein als eine große.</span></div>
+      <div><b data-i="k18">Eltern &amp; Kind</b><span data-i="k19">Hängt deine Zahlung fest, kann eine <b>Folgezahlung mit hoher Gebühr</b> sie mitziehen. Fachbegriff: CPFP.</span></div>
+      <div><b data-i="k20">Ein Fehler, alles weg</b><span data-i="k21">Steckt <b>eine</b> ungültige Zahlung im Block, lehnen alle Nodes den ganzen Block ab. Der Miner bekommt nichts.</span></div>
+      <div><b data-i="k22">Gebühren sind die Zukunft</b><span data-i="k23">Die neuen Bitcoin pro Block halbieren sich alle vier Jahre. Langfristig müssen <b>Gebühren</b> die Miner bezahlen.</span></div>
+    </div>
+    <details class="qz"><summary data-i="k24">Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section data-i="k29" class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary data-i="k25">Quellen</summary><p data-i="k26">Vereinfachtes Spiel: Ein echter Block fasst bis zu rund 1.000.000 vB, also etwa 1.000-mal so viel wie hier, und enthält meist 3.000 bis 4.000 Zahlungen. Gebührenanteil am Miner-Lohn zuletzt unter 1 %: <a href="https://cointelegraph.com/news/bitcoin-miners-earn-under-07-of-revenue-from-fees-in-new-10-year-low">Cointelegraph, August 2026</a> · <a href="https://bitcoinops.org/en/topics/cpfp/">Bitcoin Optech: CPFP</a> · <a href="https://developer.bitcoin.org/devguide/block_chain.html">Bitcoin Developer Guide: Block Chain</a></p></details>
+  <p data-i="k27" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "Build your <span class=\"btc\">block<\/span>", "k4": "Now <b>you<\/b> are the miner. Payments wait in the waiting room (mempool), each with a size and a fee. But your block only has limited space. Which ones do you take? In four rounds you'll learn how miners really think.", "k5": "The game", "k6": "0 / 1,000 vB", "k7": "0 sat", "k8": "Sort", "k9": "Waiting room", "k10": "Fee", "k11": "sat/vB", "k12": "⛏ Submit block", "k13": "🔍 Check like a node", "k14": "↺ Clear", "k15": "Remember this", "k16": "Fee per space", "k17": "Miners calculate in <b>sat/vB<\/b>, not in the total fee. A small payment can be worth more than a big one.", "k18": "Parent &amp; child", "k19": "If your payment is stuck, a <b>follow-up payment with a high fee<\/b> can pull it along. Technical term: CPFP.", "k20": "One mistake, everything gone", "k21": "If <b>one<\/b> invalid payment is in the block, all nodes reject the whole block. The miner gets nothing.", "k22": "Fees are the future", "k23": "The new bitcoin per block halve every four years. In the long run, <b>fees<\/b> must pay the miners.", "k24": "Test yourself: 3 questions", "k25": "Sources", "k26": "Simplified game: a real block holds up to about 1,000,000 vB, i.e. about 1,000 times as much as here, and usually contains 3,000 to 4,000 payments. Fee share of miner pay most recently below 1 %: <a href=\"https://cointelegraph.com/news/bitcoin-miners-earn-under-07-of-revenue-from-fees-in-new-10-year-low\">Cointelegraph, August 2026<\/a> · <a href=\"https://bitcoinops.org/en/topics/cpfp/\">Bitcoin Optech: CPFP<\/a> · <a href=\"https://developer.bitcoin.org/devguide/block_chain.html\">Bitcoin Developer Guide: Block Chain<\/a>", "k27": "Entertainment and learning, not investment advice.", "k28@aria-label": "Rounds", "k29@aria-label": "Next", "_title": "Build Your Block · Bitcoin Voyage", "_desc": "Profi-Vertiefung: Du bist Miner. Pack die besten Zahlungen in deinen Block, rette eine festhängende Zahlung, erkenn Betrug und sieh, wovon Miner in Zukunft leben."}</script>
+<script src="../lern.js?v=130"></script>
+<script>
+/* =====================================================================
+   BAU DEINEN BLOCK – Lernwelt von Bitcoin Voyage
+   Spielblock: 1.000 vB (echt: bis ca. 1.000.000 vB)
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id), nf = n => n.toLocaleString(Lern.EN ? "en-US" : "de-DE");
+// Zahlung: [Name, vB, Gebühr in sat, Extra]  Extra: {p:Eltern-Index} | {coin:"…"} | {sig:0}
+const ROUNDS = [
+  {t: Lern.t("Voll machen", "Fill it up"), cap: 1000, intro: Lern.t("<b>Runde 1:</b> Hol so viele Gebühren wie möglich in deinen Block. Tipp eine Zahlung an, um sie einzupacken, nochmal, um sie herauszunehmen.", "<b>Round 1:</b> get as many fees as possible into your block. Tap a payment to pack it, tap again to take it out."),
+   tx: [["Anna → Ben", 140, 2800], ["Cem → Dana", 220, 3300], [Lern.t("Börse → 40 Kunden", "Exchange → 40 customers"), 600, 7200], ["Finn → Gil", 110, 3850], ["Hana → Ida", 250, 2500], ["Jan → Kai", 180, 5400], ["Lea → Max", 140, 700], ["Nia → Ole", 300, 7500], ["Pia → Quinn", 160, 4000], ["Rio → Sam", 200, 1000]]},
+  {t: Lern.t("Eltern & Kind", "Parent & child"), cap: 1000, intro: Lern.t("<b>Runde 2:</b> Tom hat zu wenig Gebühr gezahlt, seine Zahlung hängt seit Tagen fest. Uwe will das Geld sofort weiterschicken und zahlt dafür <b>extra viel</b>. Seine Zahlung gilt aber nur, wenn Toms Zahlung auch im Block ist.", "<b>Round 2:</b> Tom paid too little fee; his payment has been stuck for days. Uwe wants to send the money on immediately and pays <b>extra much</b> for it. But his payment only counts if Tom's payment is also in the block."),
+   tx: [["Tom → Uwe", 200, 400, {stuck: 1}], ["Uwe → Vera", 150, 8350, {p: 0}], ["Ali → Bea", 200, 3000], ["Carl → Doro", 150, 3000], ["Emil → Fay", 300, 6000], ["Gina → Hugo", 120, 1800], ["Ivo → Jule", 250, 5000], ["Karl → Lina", 100, 1200]]},
+  {t: Lern.t("Schummel-Check", "Cheat check"), cap: 1000, intro: Lern.t("<b>Runde 3:</b> Normalerweise fischen Nodes Betrug schon im Warteraum heraus. Aber zwei Zahlungen hat dir jemand <b>direkt geschickt, an den Nodes vorbei</b>, mit verdächtig hohen Gebühren. Jede Zahlung nennt die Münze (Coin), die sie ausgibt. Mit „🔍 Wie eine Node prüfen“ siehst du, was jede Node prüft.", "<b>Round 3:</b> normally nodes fish out fraud already in the waiting room. But someone sent you two payments <b>directly, bypassing the nodes</b>, with suspiciously high fees. Every payment names the coin it spends. With “🔍 Check like a node” you see what every node checks."),
+   tx: [[Lern.t("Lea → Shop", "Lea → shop"), 200, 6000, {coin: "#7"}], ["Mia → Nils", 180, 3600, {coin: "#2"}], ["??? → Rio", 150, 12000, {coin: "#9", sig: 0, dm: 1}], ["Otto → Pam", 220, 4400, {coin: "#4"}], [Lern.t("Lea → eigene Wallet", "Lea → own wallet"), 200, 9000, {coin: "#7", dm: 1}], ["Quirin → Ria", 150, 2250, {coin: "#5"}], ["Sven → Tara", 250, 5000, {coin: "#1"}], ["Udo → Vio", 120, 3000, {coin: "#8"}], ["Wim → Xena", 200, 2000, {coin: "#3"}]]},
+  {t: Lern.t("Dein Lohn", "Your pay")}
+];
+let R = 0, sort = 0, checked = false, won = new Set();
+const sel = ROUNDS.map(() => new Set());
+const rate = t => t[2]/t[1];
+const rateCol = r => r >= 40 ? "#ff8a9a" : r >= 25 ? "#ffc94d" : r >= 15 ? "#a7f3c8" : "#9aa5d6";
+const used = s => [...s].reduce((a, i) => a + ROUNDS[R].tx[i][1], 0);
+const fees = (s, r = R) => [...s].reduce((a, i) => a + ROUNDS[r].tx[i][2], 0);
+// Beste Lösung: Rucksack-Rechnung über Gruppen (Eltern+Kind gemeinsam, doppelte Münze nur einmal, falsche Unterschrift nie)
+function best(r){
+  const T = ROUNDS[r].tx, cap = ROUNDS[r].cap/10, groups = [], seen = new Set();
+  T.forEach((t, i) => { if (seen.has(i)) return; const e = t[3] || {};
+    if (e.sig === 0 || e.dm){ seen.add(i); return; }   // Betrug und Zahlungen an den Nodes vorbei zählen nicht zur fairen Bestlösung
+    const kids = T.map((u, j) => (u[3] || {}).p === i ? j : -1).filter(j => j >= 0);
+    if (kids.length){ groups.push([[i], [i, ...kids]]); seen.add(i); kids.forEach(k => seen.add(k)); return; }
+    if (e.coin){ const tw = T.map((u, j) => (u[3] || {}).coin === e.coin && (u[3] || {}).sig !== 0 && !(u[3] || {}).dm ? j : -1).filter(j => j >= 0); groups.push(tw.map(j => [j])); tw.forEach(j => seen.add(j)); return; }
+    groups.push([[i]]); seen.add(i); });
+  let dp = Array(cap + 1).fill(null).map(() => ({f: 0, ids: []}));
+  groups.forEach(g => { const nx = dp.map(x => ({...x}));
+    g.forEach(opt => { const w = opt.reduce((a, i) => a + T[i][1], 0)/10, f = opt.reduce((a, i) => a + T[i][2], 0);
+      for (let c = cap; c >= w; c--) if (dp[c - w].f + f > nx[c].f) nx[c] = {f: dp[c - w].f + f, ids: dp[c - w].ids.concat(opt)}; });
+    dp = nx; });
+  return dp[cap];
+}
+function fb(ok, html){ const F = $("fb"); F.hidden = false; F.className = "fb " + (ok ? "ok" : "no"); F.innerHTML = html; }
+function tabs(){
+  $("rt").innerHTML = ROUNDS.map((x, i) => `<button type="button" role="tab" data-r="${i}" aria-pressed="${i === R}" class="${won.has(i) ? "won" : ""}">${i + 1}<small>${x.t}</small></button>`).join("");
+}
+function draw(bestIds){
+  tabs(); const Q = ROUNDS[R]; $("intro").innerHTML = Q.intro || Lern.t("<b>Runde 4:</b> Wovon lebt ein Miner? Sein Lohn besteht aus <b>neuen Bitcoin</b> plus den <b>Gebühren</b>. Tipp ein Jahr an und sieh, wie sich das verschiebt.", "<b>Round 4:</b> what does a miner live on? His pay consists of <b>new bitcoin</b> plus the <b>fees</b>. Tap a year and see how it shifts.");
+  $("game").hidden = R === 3; $("pay").hidden = R !== 3; if (R === 3) return pay(2024);
+  const S = sel[R], u = used(S), f = fees(S), full = Q.cap - u < Math.min(...Q.tx.filter((t, i) => !S.has(i)).map(t => t[1]).concat([1e9]));
+  $("fi").style.width = u/Q.cap*100 + "%"; $("fi").classList.toggle("full", full);
+  $("fv").textContent = `${nf(u)} / ${nf(Q.cap)} vB`; $("ff").textContent = `${nf(f)} sat`;
+  $("chk").hidden = R !== 2; $("chk").textContent = checked ? Lern.t("🙈 Prüfung ausblenden", "🙈 Hide check") : Lern.t("🔍 Wie eine Node prüfen", "🔍 Check like a node");
+  const coins = {}; Q.tx.forEach(t => { const c = (t[3] || {}).coin; if (c) coins[c] = (coins[c] || 0) + 1; });
+  const order = Q.tx.map((t, i) => i); if (sort === 1) order.sort((a, b) => Q.tx[b][2] - Q.tx[a][2]); if (sort === 2) order.sort((a, b) => rate(Q.tx[b]) - rate(Q.tx[a]));
+  $("mp").innerHTML = order.map(i => { const t = Q.tx[i], e = t[3] || {}, r = rate(t); let x = "";
+    if (e.stuck) x = Lern.t(`<span class="x w">⏳ hängt seit Tagen fest</span>`, `<span class="x w">⏳ stuck for days</span>`);
+    if (e.p !== undefined) x = Lern.t(`<span class="x w">🔗 braucht „${Q.tx[e.p][0]}“ · zusammen ${nf(Math.round((t[2] + Q.tx[e.p][2])/(t[1] + Q.tx[e.p][1])))} sat/vB</span>`, `<span class="x w">🔗 needs “${Q.tx[e.p][0]}” · together ${nf(Math.round((t[2] + Q.tx[e.p][2])/(t[1] + Q.tx[e.p][1])))} sat/vB</span>`);
+    if (e.coin) x = (e.dm ? Lern.t(`<span class="x w">📨 direkt an dich geschickt</span>`, `<span class="x w">📨 sent directly to you</span>`) : "") + Lern.t(`<span class="x">🪙 zahlt mit Coin ${e.coin}</span>`, `<span class="x">🪙 pays with coin ${e.coin}</span>`) + (checked ? (e.sig === 0 ? Lern.t(`<span class="x bad">✍️ Unterschrift falsch ✗</span>`, `<span class="x bad">✍️ Signature wrong ✗</span>`) : coins[e.coin] > 1 ? Lern.t(`<span class="x bad">⚠ Coin ${e.coin} steckt in 2 Zahlungen, nur eine darf in den Block</span>`, `<span class="x bad">⚠ Coin ${e.coin} is in 2 payments, only one may go into the block</span>`) : Lern.t(`<span class="x ok">✓ Unterschrift und Coin ok</span>`, `<span class="x ok">✓ Signature and coin ok</span>`)) : "");
+    return `<button type="button" class="mtx${S.has(i) ? " in" : ""}${bestIds && bestIds.includes(i) ? " best" : ""}" data-i="${i}" aria-pressed="${S.has(i)}"><b>${t[0]}</b><span class="m"><span>${nf(t[1])} vB</span><span>${nf(t[2])} sat</span></span><span class="r" style="background:${rateCol(r)}">${nf(Math.round(r))} sat/vB</span>${x}</button>`; }).join("");
+  $("rt").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", +b.dataset.r === R));
+}
+function tap(i){
+  const Q = ROUNDS[R], S = sel[R], t = Q.tx[i], e = t[3] || {}; let ok = true;
+  $("res").hidden = true;
+  if (S.has(i)){ S.delete(i); const kids = Q.tx.map((u, j) => (u[3] || {}).p === i && S.has(j) ? j : -1).filter(j => j >= 0);
+    kids.forEach(k => S.delete(k));
+    fb(true, kids.length ? Lern.t(`↩ „${t[0]}“ herausgenommen. „${Q.tx[kids[0]][0]}“ muss mit raus, ohne Eltern ist das Kind ungültig.`, `↩ “${t[0]}” taken out. “${Q.tx[kids[0]][0]}” has to go too; without its parent the child is invalid.`) : Lern.t(`↩ „${t[0]}“ wieder in den Warteraum gelegt.`, `↩ “${t[0]}” put back in the waiting room.`)); }
+  else if (e.p !== undefined && !S.has(e.p)){ ok = false; fb(false, Lern.t(`🔗 <b>Geht nicht allein:</b> „${t[0]}“ gibt Geld aus, das erst mit „${Q.tx[e.p][0]}“ ankommt. Pack zuerst die Eltern ein.`, `🔗 <b>Doesn't work alone:</b> “${t[0]}” spends money that only arrives with “${Q.tx[e.p][0]}”. Pack the parent first.`)); }
+  else if (used(S) + t[1] > Q.cap){ ok = false; fb(false, Lern.t(`📦 <b>Passt nicht mehr:</b> noch ${nf(Q.cap - used(S))} vB frei, diese Zahlung braucht ${nf(t[1])} vB.`, `📦 <b>Doesn't fit anymore:</b> ${nf(Q.cap - used(S))} vB still free, this payment needs ${nf(t[1])} vB.`)); }
+  else { S.add(i); fb(true, Lern.t(`✅ „${t[0]}“ eingepackt: <b>+${nf(t[2])} sat</b>`, `✅ “${t[0]}” packed: <b>+${nf(t[2])} sat</b>`) + (e.stuck ? Lern.t(". Allein lohnt sie sich kaum, aber schau dir mal ihr Kind an …", ". On its own it's hardly worth it, but take a look at its child …") : "")); }
+  draw(); const b = $("mp").querySelector(`[data-i="${i}"]`); if (!ok && b){ b.classList.add("no"); if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch(e){} }
+}
+function finish(){
+  const Q = ROUNDS[R], S = sel[R], B = best(R), f = fees(S), el = $("res"); el.hidden = false;
+  if (!S.size){ el.className = "res warn"; el.innerHTML = Lern.t("<strong>Leerer Block?</strong>Geht tatsächlich, aber dann bekommst du nur die neuen Bitcoin und keine einzige Gebühr. Pack erst ein paar Zahlungen ein.", "<strong>Empty block?</strong>That actually works, but then you only get the new bitcoin and not a single fee. Pack a few payments first."); return; }
+  if (R === 2){ const T = Q.tx, c = {}; let why = "";
+    [...S].forEach(i => { const e = T[i][3] || {}; if (e.sig === 0) why = Lern.t(`„${T[i][0]}“ hat eine <b>gefälschte Unterschrift</b>. Wer den Schlüssel nicht hat, kann keine gültige erzeugen.`, `“${T[i][0]}” has a <b>forged signature</b>. Whoever doesn't have the key can't create a valid one.`); c[e.coin] = (c[e.coin] || 0) + 1; });
+    const dbl = Object.keys(c).find(k => c[k] > 1); if (!why && dbl) why = Lern.t(`Coin ${dbl} wird <b>zweimal ausgegeben</b>. Das ist genau der Betrug, den Bitcoin verhindern soll.`, `Coin ${dbl} is <b>spent twice</b>. That's exactly the fraud Bitcoin is meant to prevent.`);
+    if (why){ el.className = "res bad"; el.innerHTML = Lern.t(`<strong>❌ Block abgelehnt! Lohn: 0</strong>${why} Jede Node prüft jede Zahlung <b>zweimal</b>: wenn sie im Warteraum ankommt und nochmal im fertigen Block. Ein einziger Fehler, und der ganze Block mit Strom und Arbeit ist wertlos.<div class="acts"><button class="btn ghost" type="button" data-a="chk">🔍 Wie eine Node prüfen</button></div>`, `<strong>❌ Block rejected! Pay: 0</strong>${why} Every node checks every payment <b>twice</b>: when it arrives in the waiting room and again in the finished block. A single mistake, and the whole block with its electricity and work is worthless.<div class="acts"><button class="btn ghost" type="button" data-a="chk">🔍 Check like a node</button></div>`); return; } }
+  if (R === 2 && [...S].some(i => (Q.tx[i][3] || {}).dm)){ el.className = "res warn"; el.innerHTML = Lern.t(`<strong>⚠️ Gültig, aber du hast beim Betrug geholfen</strong>Lea hat den Shop schon bezahlt und schickt dieselbe Münze jetzt heimlich an sich selbst zurück. Packst du das ein, ist der Block zwar gültig, aber der Shop geht leer aus. Genau deshalb warten Händler bei großen Beträgen ein paar <b>Bestätigungen</b> ab.<div class="acts"><button class="btn ghost" type="button" data-a="best">💡 Faire Bestlösung zeigen</button></div>`, `<strong>⚠️ Valid, but you helped with fraud</strong>Lea has already paid the shop and is now secretly sending the same coin back to herself. If you pack it, the block is valid, but the shop gets nothing. That's exactly why merchants wait for a few <b>confirmations</b> for large amounts.<div class="acts"><button class="btn ghost" type="button" data-a="best">💡 Show the fair best solution</button></div>`); return; }
+  const p = Math.round(f/B.f*100), top = f >= B.f;
+  if (top){ won.add(R); try { Lern.sfx && Lern.sfx("win"); } catch(e){} if (won.size === 3) try { Lern.confetti && Lern.confetti(); } catch(e){} }
+  const tip = R === 0 ? Lern.t("Sortier mal nach <b>sat/vB</b>: Die 600-vB-Sammelzahlung hat die höchste Gebühr, frisst aber über die Hälfte des Platzes.", "Try sorting by <b>sat/vB</b>: the 600 vB batch payment has the highest fee, but eats up more than half of the space.")
+    : R === 1 ? Lern.t("Tom allein zahlt fast nichts. Zusammen mit Uwes Zahlung sind beide aber ein <b>Paket mit 25 sat/vB</b>, und das lohnt sich.", "Tom alone pays almost nothing. But together with Uwe's payment both are a <b>package at 25 sat/vB</b>, and that's worth it.")
+    : Lern.t("Gültige Zahlungen mit gutem sat/vB, keine doppelte Münze, keine falsche Unterschrift.", "Valid payments with good sat/vB, no double coin, no wrong signature.");
+  const lesson = R === 0 ? Lern.t("Miner sortieren nach <b>Gebühr pro vB</b>, nicht nach der Gesamtgebühr. So holen sie aus dem knappen Platz am meisten heraus.", "Miners sort by <b>fee per vB</b>, not by the total fee. That's how they get the most out of the scarce space.")
+    : R === 1 ? Lern.t("So rettet man eine festhängende Zahlung: Der Empfänger (oder du über dein Wechselgeld) schickt eine Folgezahlung mit hoher Gebühr. Fachbegriff: <b>CPFP</b>, Child Pays For Parent.", "This is how you rescue a stuck payment: the receiver (or you via your change) sends a follow-up payment with a high fee. Technical term: <b>CPFP</b>, child pays for parent.")
+    : Lern.t("Du hast Betrug erkannt. Nodes prüfen zweimal: jede Zahlung, wenn sie ankommt, und jeden Block, bevor sie ihn annehmen. Deshalb lohnt sich Ehrlichkeit für Miner.", "You spotted fraud. Nodes check twice: every payment when it arrives, and every block before they accept it. That's why honesty pays for miners.");
+  el.className = "res " + (top ? "ok" : p >= 80 ? "warn" : "bad");
+  el.innerHTML = Lern.t(`<strong>${top ? "🏆 Bestmögliche Ausbeute!" : `${p} % der besten Lösung`}</strong>Du: <b>${nf(f)} sat</b> · Bestmöglich: <b>${nf(B.f)} sat</b><br>${top ? lesson : tip}<div class="acts">${top ? (R < 3 ? `<button class="btn" type="button" data-a="next">Weiter zu Runde ${R + 2} →</button>` : "") : `<button class="btn ghost" type="button" data-a="best">💡 Beste Lösung zeigen</button>`}</div>`, `<strong>${top ? "🏆 Best possible yield!" : `${p} % of the best solution`}</strong>You: <b>${nf(f)} sat</b> · Best possible: <b>${nf(B.f)} sat</b><br>${top ? lesson : tip}<div class="acts">${top ? (R < 3 ? `<button class="btn" type="button" data-a="next">On to round ${R + 2} →</button>` : "") : `<button class="btn ghost" type="button" data-a="best">💡 Show the best solution</button>`}</div>`);
+  tabs();
+}
+// Runde 4: Lohn nach Halvings (Gebühren bleiben auf heutigem Niveau, zuletzt unter 1 % des Lohns)
+const FEE = 0.022, YRS = [2024, 2028, 2032, 2036, 2040, 2060, 2100, 2140];
+const sub = y => y >= 2140 ? 0 : 50/2 ** Math.floor((y - 2008)/4);   // Halving etwa alle 4 Jahre, 2024: 3,125 BTC
+function pay(y){
+  $("yrs").innerHTML = YRS.map(v => `<button class="btn ghost" type="button" data-y="${v}" aria-pressed="${v === y}">${v === 2024 ? Lern.t("Heute", "Today") : v}</button>`).join("");
+  const s = sub(y), tot = s + FEE, sh = FEE/tot*100, mx = 3.125 + FEE, f4 = v => v.toLocaleString(Lern.EN ? "en-US" : "de-DE", {maximumFractionDigits: v < .01 ? 4 : 3});
+  $("lohn").innerHTML = Lern.t(`<div class="row2"><span>⛏ Neue Bitcoin</span><div class="tr"><i style="width:${s/mx*100}%;background:#f7931a"></i></div><b>${f4(s)} BTC</b></div>
+    <div class="row2"><span>🧾 Gebühren</span><div class="tr"><i style="width:${Math.max(FEE/mx*100, .8)}%;background:#34d982"></i></div><b>${f4(FEE)} BTC</b></div>`, `<div class="row2"><span>⛏ New bitcoin</span><div class="tr"><i style="width:${s/mx*100}%;background:#f7931a"></i></div><b>${f4(s)} BTC</b></div>
+    <div class="row2"><span>🧾 Fees</span><div class="tr"><i style="width:${Math.max(FEE/mx*100, .8)}%;background:#34d982"></i></div><b>${f4(FEE)} BTC</b></div>`);
+  $("payTxt").className = "res " + (y >= 2140 ? "bad" : y >= 2040 ? "warn" : "ok");
+  $("payTxt").innerHTML = Lern.t(`<div class="pie"><span class="big2">${sh < 1 ? "<1" : nf(Math.round(sh))} %</span><span>des Lohns kommen ${y === 2024 ? "heute" : "dann"} aus <b>Gebühren</b>${y > 2024 && y < 2140 ? ", wenn die Gebühren so niedrig bleiben wie 2026" : ""}.</span></div>`, `<div class="pie"><span class="big2">${sh < 1 ? "<1" : nf(Math.round(sh))} %</span><span>of the pay comes ${y === 2024 ? "today" : "then"} from <b>fees</b>${y > 2024 && y < 2140 ? ", if fees stay as low as in 2026" : ""}.</span></div>`)
+    + (y >= 2140 ? Lern.t("<p class=\"note\" style=\"margin-top:8px\">Ab etwa 2140 gibt es <b>keine neuen Bitcoin</b> mehr. Dann bezahlen nur noch Gebühren die Miner und damit die Sicherheit des Netzes. Ob das reicht, ist unter Fachleuten <b>offen</b>: Steigen Kurs, Nutzung oder Gebühren, kann es klappen.</p>", "<p class=\"note\" style=\"margin-top:8px\">From about 2140 there will be <b>no new bitcoin</b>. Then only fees pay the miners, and with them the security of the network. Whether that's enough is <b>open</b> among experts: if price, usage or fees rise, it can work.</p>")
+      : y === 2024 ? Lern.t("<p class=\"note\" style=\"margin-top:8px\">Bisher bezahlen fast nur die <b>neuen Bitcoin</b> die Miner. Gebühren sind ein kleines Extra, nur in vollen Zeiten werden sie wichtig.</p>", "<p class=\"note\" style=\"margin-top:8px\">So far almost only the <b>new bitcoin</b> pay the miners. Fees are a small extra; they only become important in busy times.</p>")
+      : Lern.t("<p class=\"note\" style=\"margin-top:8px\">Mit jedem Halving schrumpfen die neuen Bitcoin. Damit Mining sich lohnt, muss der Rest aus <b>Gebühren</b> oder einem höheren Kurs kommen.</p>", "<p class=\"note\" style=\"margin-top:8px\">With every halving the new bitcoin shrink. For mining to pay off, the rest must come from <b>fees</b> or a higher price.</p>"));
+}
+$("rt").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; R = +b.dataset.r; $("fb").hidden = true; $("res").hidden = true; draw(); });
+$("mp").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) tap(+b.dataset.i); });
+$("bar").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; sort = +b.dataset.s; $("bar").querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+$("go").onclick = finish;
+$("chk").onclick = () => { checked = !checked; draw(); };
+$("clr").onclick = () => { sel[R].clear(); $("fb").hidden = true; $("res").hidden = true; draw(); };
+$("res").addEventListener("click", e => { const a = (e.target.closest("[data-a]") || {}).dataset?.a; if (!a) return;
+  if (a === "next"){ R++; $("fb").hidden = true; $("res").hidden = true; draw(); $("h1s").scrollIntoView({behavior: "smooth"}); }
+  if (a === "chk"){ checked = true; draw(); }
+  if (a === "best"){ const B = best(R); sel[R] = new Set(B.ids); draw(B.ids); fb(true, Lern.t("💡 Grün gestrichelt: die bestmögliche Auswahl. Schick den Block ab, um sie zu prüfen.", "💡 Green dashed: the best possible selection. Submit the block to check it.")); $("res").hidden = true; } });
+$("yrs").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (b) pay(+b.dataset.y); });
+draw();
+
+const QUIZ = [[Lern.t("Zwei Zahlungen: 600 vB mit 7.200 sat und 110 vB mit 3.850 sat. Welche ist für den Miner pro Platz wertvoller?", "Two payments: 600 vB with 7,200 sat and 110 vB with 3,850 sat. Which is more valuable per space for the miner?"), [Lern.t("Die große, sie zahlt mehr", "The big one, it pays more"), Lern.t("Die kleine: 35 sat/vB statt 12 sat/vB", "The small one: 35 sat/vB instead of 12 sat/vB"), Lern.t("Beide gleich", "Both the same")], 1, Lern.t("Platz im Block ist knapp. Darum zählt die Gebühr pro vByte, nicht die Gesamtgebühr.", "Space in the block is scarce. That's why the fee per vbyte counts, not the total fee.")],
+  [Lern.t("Deine Zahlung hängt wegen zu niedriger Gebühr fest. Was kann helfen?", "Your payment is stuck because of a too-low fee. What can help?"), [Lern.t("Eine Folgezahlung mit hoher Gebühr, die sie mitzieht (CPFP)", "A follow-up payment with a high fee that pulls it along (CPFP)"), Lern.t("Die gleiche Zahlung einfach nochmal senden", "Simply sending the same payment again"), Lern.t("Nichts, die Zahlung ist für immer verloren", "Nothing, the payment is lost forever")], 0, Lern.t("Miner schauen auf das Paket aus Eltern und Kind. Zahlt das Kind genug, lohnt sich beides zusammen.", "Miners look at the package of parent and child. If the child pays enough, both together are worth it.")],
+  [Lern.t("Ein Miner packt eine Zahlung mit gefälschter Unterschrift in seinen Block. Was passiert?", "A miner packs a payment with a forged signature into his block. What happens?"), [Lern.t("Nur diese eine Zahlung wird aus dem Block gestrichen", "Only that one payment is removed from the block"), Lern.t("Alle Nodes lehnen den ganzen Block ab, der Miner bekommt nichts", "All nodes reject the whole block; the miner gets nothing"), Lern.t("Der Block gilt, der Miner zahlt nur eine Geldstrafe", "The block counts; the miner only pays a fine")], 1, Lern.t("Ein Block ist nur gültig, wenn jede einzelne Zahlung gültig ist. Betrug kostet den Miner seinen ganzen Lohn.", "A block is only valid if every single payment is valid. Fraud costs the miner his entire pay.")]];
+Lern.quiz($("quiz"), "blockbau", QUIZ, "../"); Lern.visit("blockbau"); Lern.renderNext("blockbau", "../");
+})();
+</script>
+</body>
+</html>

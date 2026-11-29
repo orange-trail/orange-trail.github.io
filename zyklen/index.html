@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurs-Achterbahn · Bitcoin Voyage</title>
+<meta name="description" content="Lernwelt: Bitcoin-Kurszyklen und Crashs. Alle großen Abstürze von über 50 Prozent, wie lange die Erholung dauerte, und ein Halten-oder-Verkaufen-Simulator.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kurs-Achterbahn · Bitcoin Voyage">
+<meta property="og:description" content="Lernwelt: Bitcoin-Kurszyklen und Crashs. Alle großen Abstürze von über 50 Prozent, wie lange die Erholung dauerte, und ein Halten-oder-Verkaufen-Simulator.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og/zyklen.jpg">
+<meta property="og:url" content="https://bitcoinvoyage.de/zyklen/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=85">
+<style>
+/* Lernwelt "Kurs-Achterbahn": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kv div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)} .kv b{display:block;font:700 18px var(--f-num);color:var(--ink)} .kv .g{color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);font-size:15px;line-height:1.5}
+.res strong{display:block;font-size:18px} .res.ok{border-color:var(--bull)} .res.ok strong{color:var(--bull)} .res.bad{border-color:var(--bear)} .res.bad strong{color:var(--bear)} .res.warn{border-color:var(--gold)} .res.warn strong{color:var(--gold)}
+.note{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.5} .note b{color:var(--ink)} .note a{color:var(--gold)}
+@media (max-width:620px){ .kv{grid-template-columns:1fr 1fr} .kv > :nth-child(odd):last-child:not(:first-child){grid-column:1/-1} }
+.lbl2{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.ctl .row{display:flex;align-items:center;gap:10px;margin-top:8px} .ctl .row input{flex:1} .ctl .row b{font:900 18px var(--f-num);min-width:5ch;text-align:right}
+.chart{margin-top:12px;border-radius:14px;background:#0b0f2a;border:1px solid var(--line);overflow:hidden} .chart svg{width:100%;height:auto;display:block}
+
+.cyc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.cyc button{padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:800 13px var(--f-body);cursor:pointer}
+.cyc button b{display:block;font:900 16px var(--f-num);color:var(--bear)} .cyc button.up b{color:var(--bull)} .lbl2{margin:14px 0 0;font-size:14px;color:var(--muted)} .cyc button[aria-pressed="true"]{border-color:var(--gold);background:rgba(247,147,26,.15)}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} .dec button{font-size:17px;padding:14px}
+.big{font:900 34px var(--f-num);text-align:center;margin-top:10px;transition:color .3s} .big small{display:block;font:700 13px var(--f-body);color:var(--muted)}
+@media (max-width:620px){ .cyc{grid-template-columns:repeat(3,minmax(0,1fr))} }
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=4"><\/script>')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1 data-i="k3">Die <span class="btc">Kurs</span>-Achterbahn</h1>
+    <p data-i="k4" class="lead">Bitcoin ist in seiner Geschichte <b>mehrmals um 75 bis 90 % abgestürzt</b> und hat sich danach jedes Mal erholt. Wer das vorher weiß, verkauft im Crash nicht panisch. Wichtig: Was früher passiert ist, ist <b>keine Garantie</b> für die Zukunft. Auch dauerhafte Verluste sind möglich.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 data-i="k5" id="h1s">1 · 15 Jahre Achterbahn: Crashs und Rallyes <span class="mode demo">gerundete Werte in $</span></h2>
+    <div class="chart nogl" id="chart"></div>
+    <div class="seg" id="sc"><button data-i="k6" class="btn ghost" type="button" data-s="lin" aria-pressed="true">Normale Skala</button><button data-i="k7" class="btn ghost" type="button" data-s="log">Log-Skala</button></div>
+    <p data-i="k8" class="lbl2">Tippe eine Phase an: <b style="color:var(--bear)">▼ Crash</b> oder <b style="color:var(--bull)">▲ Rallye</b> (×8 heißt: achtmal so viel)</p>
+    <div class="cyc" id="cyc"></div>
+    <div class="kv" id="ckv"></div>
+    <p class="note" id="cN"></p>
+    <p class="note" id="scN"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 data-i="k9" id="h3s">2 · Simulator: Hältst du durch?</h2>
+    <p data-i="k10" class="muted" style="margin:0">Du hast am Hoch von Dezember 2017 für <b>1.000 $</b> Bitcoin gekauft. Dann beginnt der Absturz … <small class="usd">💵 Beträge in US-Dollar, denn darin wird Bitcoin weltweit gehandelt.</small></p>
+    <div class="big" id="sv">1.000 $<small data-i="k11">Wert deiner Bitcoin</small></div>
+    <div class="row" style="display:flex;justify-content:center;margin-top:10px"><button data-i="k12" class="btn" type="button" id="sGo">▶ Zeit laufen lassen</button></div>
+    <div class="dec" id="dec" hidden><button data-i="k13" class="btn" type="button" data-d="sell">😱 Verkaufen!</button><button data-i="k14" class="btn" type="button" data-d="hold">💎 Halten</button></div>
+    <div id="sRes"></div>
+  </section>
+
+  <section class="card" aria-labelledby="hMs">
+    <h2 data-i="k15" id="hMs">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b data-i="k16">Crashs sind normal</b><span data-i="k17">Bitcoin fiel schon <b>vier Mal um über 75 %</b> und seit 2025 erneut um über 50 %.</span></div>
+      <div><b data-i="k18">Erholung dauerte Jahre</b><span data-i="k19">Bis zum nächsten Rekord vergingen oft <b>2 bis 3 Jahre</b>. Geduld ist Pflicht.</span></div>
+      <div><b data-i="k20">Panik kostet</b><span data-i="k21">Wer im Tief verkauft, macht den Verlust <b>endgültig</b>. Nur Geld investieren, das man lange entbehren kann.</span></div>
+      <div><b data-i="k22">Keine Garantie</b><span data-i="k23">Die Vergangenheit zeigt Muster, aber <b>keine Sicherheit</b> für die Zukunft.</span></div>
+    </div>
+    <details class="qz"><summary data-i="k24">Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section data-i="k31" class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔁 <b data-i="k25">Nochmal nachlesen:</b> <a data-i="k26" href="../sparplan/">Sparplan</a> <span data-i="k27" class="muted">(regelmäßig kaufen statt Timing)</span></p></section>
+  <section data-i="k32" class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary data-i="k28">Quellen</summary><p data-i="k29">Gerundete Kurswerte nach öffentlichen Kursdaten · <a href="https://www.finanzen.net/nachricht/devisen/kryptomarkt-fuenfte-verlustwoche-in-folge-bitcoin-startet-bei-74-200-dollar-in-die-cpi-woche-ether-faellt-auf-2-100-dollar-00-16049754">finanzen.net (9. Nov. 2026)</a> · <a href="https://www.bilanz.ch/invest/krypto/bitcoin-crash-2026-kurs-ursachen-und-verlierer-im-uberblick/2hbvwkh">Bilanz: Bitcoin-Crash 2026</a>. Rückgänge jeweils vom vorherigen Allzeithoch bis zum Tiefpunkt, in US-Dollar. „Erholt“ heißt: neues Allzeithoch erreicht. Vergangene Erholungszeiten sind keine Prognose.</p></details>
+  <p data-i="k30" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Price<\/span> Roller Coaster", "k4": "In its history Bitcoin has <b>crashed by 75 to 90 % several times<\/b> and recovered each time afterwards. If you know this beforehand, you won't sell in panic during a crash. Important: what happened in the past is <b>no guarantee<\/b> for the future. Permanent losses are possible too.", "k5": "1 · 15 years of roller coaster: crashes and rallies <span class=\"mode demo\">rounded values in $<\/span>", "k6": "Normal scale", "k7": "Log scale", "k8": "Tap a phase: <b style=\"color:var(--bear)\">▼ crash<\/b> or <b style=\"color:var(--bull)\">▲ rally<\/b> (×8 means: eight times as much)", "k9": "2 · Simulator: can you hold on?", "k10": "You bought <b>$1,000<\/b> of bitcoin at the peak in December 2017. Then the crash begins … <small class=\"usd\">💵 Amounts in US dollars, because that's what bitcoin is traded in worldwide.<\/small>", "k11": "Value of your bitcoin", "k12": "▶ Let time run", "k13": "😱 Sell!", "k14": "💎 Hold", "k15": "Remember this", "k16": "Crashes are normal", "k17": "Bitcoin has already fallen <b>four times by more than 75 %<\/b>, and since 2025 again by more than 50 %.", "k18": "Recovery took years", "k19": "It often took <b>2 to 3 years<\/b> until the next record. Patience is a must.", "k20": "Panic costs", "k21": "Whoever sells at the bottom makes the loss <b>final<\/b>. Only invest money you can do without for a long time.", "k22": "No guarantee", "k23": "The past shows patterns, but <b>no certainty<\/b> for the future.", "k24": "Test yourself: 3 questions", "k25": "Read again:", "k26": "Savings Plan", "k27": "(buy regularly instead of timing)", "k28": "Sources", "k29": "Rounded prices based on public price data · <a href=\"https://www.finanzen.net/nachricht/devisen/kryptomarkt-fuenfte-verlustwoche-in-folge-bitcoin-startet-bei-74-200-dollar-in-die-cpi-woche-ether-faellt-auf-2-100-dollar-00-16049754\">finanzen.net (9 Nov 2026)<\/a> · <a href=\"https://www.bilanz.ch/invest/krypto/bitcoin-crash-2026-kurs-ursachen-und-verlierer-im-uberblick/2hbvwkh\">Bilanz: Bitcoin crash 2026<\/a>. Declines each from the previous all-time high to the low, in US dollars. “Recovered” means: a new all-time high was reached. Past recovery times are not a forecast.", "k30": "Entertainment and learning, not investment advice.", "k31@aria-label": "Related", "k32@aria-label": "Next", "_title": "Price Roller Coaster · Bitcoin Voyage", "_desc": "Lernwelt: Bitcoin-Kurszyklen und Crashs. Alle großen Abstürze von über 50 Prozent, wie lange die Erholung dauerte, und ein Halten-oder-Verkaufen-Simulator."}</script>
+<script src="../lern.js?v=130"></script>
+<script>
+/* =====================================================================
+   KURS-ACHTERBAHN – Lernwelt von Bitcoin Voyage
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id);
+// Gerundete Monatswerte in US-Dollar (Stützpunkte)
+const H = [["2011-01",0.3],["2011-06",30],["2011-11",2],["2012-08",12],["2013-04",200],["2013-07",80],["2013-12",1000],["2014-06",600],["2015-01",200],["2015-12",430],["2016-12",960],["2017-06",2500],["2017-12",19000],["2018-02",7000],["2018-12",3300],["2019-06",12000],["2019-12",7200],["2020-03",5000],["2020-12",29000],["2021-04",63000],["2021-07",31000],["2021-11",67000],["2022-06",19000],["2022-11",16000],["2023-06",30000],["2023-12",42000],["2024-03",71000],["2024-08",55000],["2024-12",100000],["2025-04",78000],["2025-10",124000],["2026-02",62000],["2026-11",65000]];
+const C = [["2011", 32, 2, -93, "Jun 2011 → Nov 2011", Lern.t("rund 20 Monate", "about 20 months"), "2011-06", "2011-11"], ["2013", 1150, 160, -86, Lern.t("Dez 2013 → Jan 2015", "Dec 2013 → Jan 2015"), Lern.t("gut 3 Jahre", "a good 3 years"), "2013-12", "2015-01"], ["2017", 19700, 3150, -84, Lern.t("Dez 2017 → Dez 2018", "Dec 2017 → Dec 2018"), Lern.t("rund 3 Jahre", "about 3 years"), "2017-12", "2018-12"], ["2021", 69000, 15500, -77, Lern.t("Nov 2021 → Nov 2022", "Nov 2021 → Nov 2022"), Lern.t("rund 2 Jahre und 4 Monate", "about 2 years and 4 months"), "2021-11", "2022-11"], ["2025", 126000, 60000, -52, Lern.t("Okt 2025 → Feb 2026", "Oct 2025 → Feb 2026"), Lern.t("läuft noch", "still ongoing"), "2025-10", "2026-02"]];
+// Rallyes: vom Tief zum nächsten Hoch (gerundet)
+const U = [["2011–13", 2, 1150, Lern.t("Nov 2011 → Dez 2013", "Nov 2011 → Dec 2013"), Lern.t("rund 2 Jahre", "about 2 years"), "2011-11", "2013-12"], ["2015–17", 160, 19700, Lern.t("Jan 2015 → Dez 2017", "Jan 2015 → Dec 2017"), Lern.t("rund 3 Jahre", "about 3 years"), "2015-01", "2017-12"], ["2018–21", 3150, 69000, Lern.t("Dez 2018 → Nov 2021", "Dec 2018 → Nov 2021"), Lern.t("rund 3 Jahre", "about 3 years"), "2018-12", "2021-11"], ["2022–25", 15500, 126000, Lern.t("Nov 2022 → Okt 2025", "Nov 2022 → Oct 2025"), Lern.t("rund 3 Jahre", "about 3 years"), "2022-11", "2025-10"]];
+// Alles chronologisch: Crash, Rallye, Crash, …
+const P = []; C.forEach((c, i) => { P.push({up: 0, l: c[0], a: c[1], b: c[2], pct: c[3], per: c[4], dur: c[5], d0: c[6], d1: c[7], i}); if (U[i]) { const u = U[i]; P.push({up: 1, l: u[0], a: u[1], b: u[2], pct: Math.round((u[2] / u[1] - 1) * 100), per: u[3], dur: u[4], d0: u[5], d1: u[6]}); } });
+const pf = p => p.up ? "×" + Math.round(p.b / p.a).toLocaleString(Lern.EN ? "en-US" : "de-DE") : p.pct + " %";
+const t = s => +s.slice(0, 4) + (+s.slice(5) - 1) / 12;
+let log = false, sel = 4;
+function chart(){
+  const W = 640, Hh = 320, T0 = 2011, T1 = 2027, x = d => 50 + (t(d) - T0) / (T1 - T0) * (W - 70);
+  const y = v => log ? Hh - 36 - (Math.log10(v) + 1) / 6.3 * (Hh - 60) : Hh - 36 - v / 130000 * (Hh - 60);
+  const c = P[sel], col = c.up ? "#34d982" : "#ff5c73";
+  const pts = H.map(([d, v]) => x(d) + "," + y(v)).join(" ");
+  const grid = (log ? [1, 100, 10000, 1000000 / 10] : [0, 50000, 100000]).map(v => `<line x1="50" x2="${W - 10}" y1="${y(v || 0.0001)}" y2="${y(v || 0.0001)}" stroke="#232a62"/><text x="44" y="${y(v || 0.0001) + 6}" fill="#8890b8" font-size="20" text-anchor="end">${v >= 1000 ? v / 1000 + "k" : v}</text>`).join("");
+  const yrs = [2012, 2015, 2018, 2021, 2024, 2027].map(j => `<text x="${50 + (j - T0) / (T1 - T0) * (W - 70)}" y="${Hh - 8}" fill="#8890b8" font-size="20" text-anchor="middle">${j}</text>`).join("");
+  const band = `<rect x="${x(c.d0)}" y="10" width="${x(c.d1) - x(c.d0)}" height="${Hh - 46}" fill="${c.up ? "rgba(52,217,130,.16)" : "rgba(255,92,115,.16)"}"/>`;
+  const lx = Math.max(90, Math.min(W - 70, (x(c.d0) + x(c.d1)) / 2));
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Bitcoin-Kurs seit 2011">${grid}${band}<polyline points="${pts}" fill="none" stroke="#ffc94d" stroke-width="4" stroke-linejoin="round"/><circle cx="${x(c.d0)}" cy="${y(c.a)}" r="7" fill="${col}" stroke="#0d1230" stroke-width="3"/><circle cx="${x(c.d1)}" cy="${y(c.b)}" r="7" fill="${col}" stroke="#0d1230" stroke-width="3"/>${yrs}<text x="${lx}" y="34" fill="${col}" font-size="22" font-weight="900" text-anchor="middle">${pf(c)}</text></svg>`;
+  $("scN").innerHTML = log ? Lern.t("Auf der <b>Log-Skala</b> ist jeder Strich das Hundertfache. So sieht man: Auch die frühen Crashs und Rallyes waren gewaltig, und der Langzeit-Trend ging trotzdem nach oben.", "On the <b>log scale</b> every line is a hundredfold. That way you can see: the early crashes and rallies were huge too, and the long-term trend still went up.") : Lern.t("Auf der normalen Skala sehen frühe Phasen winzig aus, obwohl sie prozentual sogar <b>größer</b> waren. Schalte auf die Log-Skala um!", "On the normal scale, early phases look tiny, although in percentage terms they were even <b>bigger</b>. Switch to the log scale!");
+}
+function cyc(){
+  $("cyc").innerHTML = P.map((c, i) => `<button type="button" class="${c.up ? "up" : ""}" data-i="${i}" aria-pressed="${i === sel}">${c.up ? "▲" : "▼"} ${c.l}<b>${pf(c)}</b></button>`).join("");
+  const c = P[sel];
+  $("ckv").innerHTML = Lern.t(`<div>${c.up ? "Tief → Hoch" : "Hoch → Tief"}<b style="font-size:15px">${c.a.toLocaleString(Lern.EN ? "en-US" : "de-DE")} → ${c.b.toLocaleString(Lern.EN ? "en-US" : "de-DE")} $</b></div><div>Zeitraum<b class="g" style="font-size:15px">${c.per}</b></div><div>${c.up ? "Dauer" : "Bis zum neuen Rekord"}<b style="font-size:15px">${c.dur}</b></div>`, `<div>${c.up ? "Low → high" : "High → low"}<b style="font-size:15px">$${c.a.toLocaleString("en-US")} → $${c.b.toLocaleString("en-US")}</b></div><div>Period<b class="g" style="font-size:15px">${c.per}</b></div><div>${c.up ? "Duration" : "Until the new record"}<b style="font-size:15px">${c.dur}</b></div>`);
+  $("cN").innerHTML = c.up ? Lern.t("Aus 1.000 $ im Tief wurden am Hoch rund <b>", "$1,000 at the low became about <b>$") + Math.round(1000 * c.b / c.a).toLocaleString(Lern.EN ? "en-US" : "de-DE") + Lern.t(" $</b>. Aber: Wer erst am Hoch kaufte, verlor danach oft den Großteil.", "</b> at the high. But: those who only bought at the high often lost most of it afterwards.") : c.i === 4 ? Lern.t("Der aktuelle Crash: Vom Rekord von rund <b>126.000 $</b> im Oktober 2025 fiel Bitcoin bis Februar 2026 um <b>mehr als die Hälfte</b>. Anfang November 2026 lag er bei rund <b>74.000 $</b>. Wie es weitergeht, weiß niemand.", "The current crash: from the record of about <b>$126,000</b> in October 2025, Bitcoin fell by <b>more than half</b> by February 2026. In early November 2026 it was at about <b>$74,000</b>. Nobody knows what happens next.") : Lern.t("Aus 1.000 $ am Hoch wurden im Tief <b>", "$1,000 at the high became <b>$") + Math.round(1000 * c.b / c.a).toLocaleString(Lern.EN ? "en-US" : "de-DE") + Lern.t(" $</b>. Wer gehalten hat, war Jahre später trotzdem im Plus.", "</b> at the low. Those who held on were still in profit years later.");
+  chart();
+}
+$("cyc").onclick = e => { const b = e.target.closest("[data-i]"); if (b){ sel = +b.dataset.i; cyc(); } };
+$("sc").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; log = b.dataset.s === "log"; $("sc").querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x === b)); chart(); };
+cyc();
+// Simulator: Hoch Dez 2017 (19.000 $) bis Tief Dez 2018 (3.300 $), dann Ende 2020 (29.000 $) und heute (~74.000 $)
+const PATH = [19000, 15000, 11000, 8000, 7000, 9500, 7500, 6500, 6300, 6400, 5500, 4000, 3300];
+$("sGo").onclick = () => { $("sGo").disabled = true; $("sRes").innerHTML = ""; let i = 0;
+  const tm = setInterval(() => { const v = 1000 * PATH[i] / 19000; $("sv").innerHTML = Lern.t(`${Math.round(v).toLocaleString(Lern.EN ? "en-US" : "de-DE")} $<small>Monat ${i + 1}: Bitcoin bei ${PATH[i].toLocaleString(Lern.EN ? "en-US" : "de-DE")} $</small>`, `$${Math.round(v).toLocaleString("en-US")}<small>Month ${i + 1}: bitcoin at $${PATH[i].toLocaleString("en-US")}</small>`); $("sv").style.color = v < 500 ? "var(--bear)" : "";
+    if (++i >= PATH.length){ clearInterval(tm); $("dec").hidden = false; Lern.say && Lern.say(Lern.t("Minus 83 %! Alle reden von Bitcoin-Tod. Was machst du?", "Minus 83 %! Everyone is talking about Bitcoin's death. What do you do?"), 4000); } }, 260); };
+$("dec").onclick = e => { const b = e.target.closest("[data-d]"); if (!b) return; $("dec").hidden = true; $("sGo").disabled = false; $("sGo").textContent = Lern.t("↺ Nochmal", "↺ Again");
+  const hold = b.dataset.d === "hold", v20 = Math.round(1000 * 29000 / 19000), now = Math.round(1000 * 74000 / 19000);
+  $("sRes").innerHTML = hold ? Lern.t(`<div class="res ok"><strong>💎 Durchgehalten!</strong>Ende 2020 war Bitcoin bei rund 29.000 $, deine Bitcoin waren <b>${v20.toLocaleString(Lern.EN ? "en-US" : "de-DE")} $</b> wert. Im November 2026, mitten im nächsten Crash, immer noch rund <b>${now.toLocaleString(Lern.EN ? "en-US" : "de-DE")} $</b>. Ohne Garantie, dass es immer so läuft.</div>`, `<div class="res ok"><strong>💎 You held on!</strong>At the end of 2020 Bitcoin was at about $29,000; your bitcoin were worth <b>$${v20.toLocaleString("en-US")}</b>. In November 2026, in the middle of the next crash, still about <b>$${now.toLocaleString("en-US")}</b>. No guarantee it always goes this way.</div>`)
+    : Lern.t(`<div class="res bad"><strong>😱 Verkauft für 174 $</strong>Der Verlust von <b>826 $</b> ist jetzt endgültig. Hättest du gehalten, wären es Ende 2020 rund ${v20.toLocaleString(Lern.EN ? "en-US" : "de-DE")} $ gewesen. Panik ist der teuerste Berater.</div>`, `<div class="res bad"><strong>😱 Sold for $174</strong>The loss of <b>$826</b> is now final. If you had held on, it would have been about $${v20.toLocaleString("en-US")} at the end of 2020. Panic is the most expensive adviser.</div>`);
+  if (hold) Lern.confetti && Lern.confetti(); };
+
+const QUIZ = [[Lern.t("Wie oft ist Bitcoin schon um mehr als 75 % gefallen?", "How often has Bitcoin already fallen by more than 75 %?"), [Lern.t("Noch nie", "Never"), Lern.t("Einmal", "Once"), Lern.t("Vier Mal", "Four times"), Lern.t("Jedes Jahr", "Every year")], 2, Lern.t("2011, 2013 bis 2015, 2017 bis 2018 und 2021 bis 2022 fiel Bitcoin jeweils um 77 bis 93 %.", "In 2011, 2013 to 2015, 2017 to 2018 and 2021 to 2022 Bitcoin fell by 77 to 93 % each time.")], [Lern.t("Wie lange dauerte es meist bis zum nächsten Rekordhoch?", "How long did it usually take until the next record high?"), [Lern.t("Ein paar Tage", "A few days"), Lern.t("Etwa 2 bis 3 Jahre", "About 2 to 3 years"), Lern.t("20 Jahre", "20 years"), Lern.t("Es gab nie ein neues Hoch", "There was never a new high")], 1, Lern.t("Nach den großen Crashs dauerte es meist 2 bis 3 Jahre bis zum nächsten Rekord.", "After the big crashes it usually took 2 to 3 years until the next record.")], [Lern.t("Was ist im Crash meistens der teuerste Fehler?", "What's usually the most expensive mistake in a crash?"), [Lern.t("Einfach ruhig halten", "Simply holding calmly"), Lern.t("In Panik verkaufen", "Selling in panic"), Lern.t("Gar nichts mehr tun", "Doing nothing at all"), Lern.t("Erst mal weiterlernen", "Keep learning first")], 1, Lern.t("Wer im Tief verkauft, macht den Verlust endgültig. Darum nur Geld investieren, das man lange nicht braucht.", "Whoever sells at the bottom makes the loss final. That's why you should only invest money you won't need for a long time.")]];
+Lern.quiz($("quiz"), "zyklen", QUIZ, "../"); Lern.visit("zyklen"); Lern.renderNext("zyklen", "../");
+})();
+</script>
+</body>
+</html>
