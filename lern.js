@@ -135,7 +135,7 @@ const Lern = (() => {
       const after = level(count(s));
       res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${right} von ${QUIZ.length} richtig. ${done(load(), id) ? "✓ Dieses Level ist in deinem Lernpfad abgehakt." : "Ab 1 richtigen Antwort ist das Level abgehakt."}`;
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
-      badge(); renderNext(id, root); titles();
+      badge(); renderNext(id, root); titles(); if (first && done(load(), id) && typeof bvCount !== "undefined") bvCount.quiz(id, right, QUIZ.length);
       setTimeout(() => lvDone(right, QUIZ.length, first, after.name !== before.name ? after : null, after), 700);
       if (after.name !== before.name) setTimeout(() => { const g = document.querySelector(".guide .gs"); if (g) g.innerHTML = art("pk_" + after.art); hop(); }, 900);
     }
@@ -631,7 +631,7 @@ const Lern = (() => {
       sfx(win ? "ko" : "lose"); if (!(fin && win)){ const st = document.createElement("div"); st.className = "stamp " + (win ? "ko" : "go"); st.textContent = win ? "K.O.!" : "GAME OVER"; A.appendChild(st); }
       if (win && fin){ const s = load(), lv = level(count(s)); A.classList.add("won", "mirW"); bub.style.opacity = 0; im.classList.remove("idle"); im.innerHTML = art("mirror"); re(im, "rise");
         A.insertAdjacentHTML("beforeend", `<div class="mirr"><b>„Du hast dein altes Ich besiegt.“</b><span>${lv.ico} ${lv.name} · ${count(s)} Level · 6 Bosse</span></div>`); }
-      if (win){ if (!fin){ im.classList.remove("idle"); im.classList.add("down", "ko-" + img); A.classList.add("won"); say2(KO[img] || "Neiiin … besiegt!"); if (img === "squid") A.insertAdjacentHTML("beforeend", '<i class="ink"></i>'); if (img === "siren") im.style.setProperty("--hk", 1); } const w = bossWon(); w[k] = perf ? "perfect" : (w[k] === "perfect" ? "perfect" : true); try { localStorage.setItem(BK, JSON.stringify(w)); } catch(e){} setTimeout(confetti, 500); if (fin) toast("🪞 Dein Spiegelbild ist besiegt! Die goldene Karte gehört dir."); titles(); }
+      if (win){ if (!fin){ im.classList.remove("idle"); im.classList.add("down", "ko-" + img); A.classList.add("won"); say2(KO[img] || "Neiiin … besiegt!"); if (img === "squid") A.insertAdjacentHTML("beforeend", '<i class="ink"></i>'); if (img === "siren") im.style.setProperty("--hk", 1); } const w = bossWon(); if (!w[k] && typeof bvCount !== "undefined") bvCount.boss(k); w[k] = perf ? "perfect" : (w[k] === "perfect" ? "perfect" : true); try { localStorage.setItem(BK, JSON.stringify(w)); } catch(e){} setTimeout(confetti, 500); if (fin) toast("🪞 Dein Spiegelbild ist besiegt! Die goldene Karte gehört dir."); titles(); }
       else { re(im, "laugh"); say2(pickOne(MISS)); }
       box.innerHTML = `<div class="end"><b>${win ? (fin ? "🪞 Das bist jetzt du." : "🏆 Boss besiegt!") : fin ? "😴 Dein Spiegelbild bleibt noch" : "💀 Der Boss gewinnt diesmal"}</b><p class="muted">${win ? fin ? (perf ? "Ohne einen Fehler! ✨ Die goldene Karte gehört dir, dazu deine Urkunde." : "Die goldene Karte liegt jetzt in deinem Album. Hol dir jetzt deine Urkunde.") : (perf ? "Ohne einen Fehler! ✨ Du bekommst die Glanz-Bosskarte." : `Die Boss-Karte liegt in deinem Album. Du hattest ${LIVES - lives} Fehler (auch „Zeit um“ zählt). Schaffst du den Kampf ganz ohne Fehler, wird sie zur ✨ Glanzkarte.`) : "Lies die Erklärungen in den Leveln nochmal und versuch es erneut."}</p>
         ${win && fin ? '<label class="muted sm" style="display:block;margin-top:8px">Name für die Urkunde (bleibt auf deinem Gerät)<input id="shN" maxlength="28" autocomplete="off" style="display:block;width:100%;margin-top:4px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:inherit;font:inherit"></label>' : ""}
@@ -1211,11 +1211,23 @@ addEventListener("DOMContentLoaded", () => {
 })();
 
 // 12) Besucherzählung (GoatCounter): kein fremdes Skript, keine Cookies, nichts im Browser gespeichert.
-//     Gesendet werden nur Seitenpfad, Seitentitel und die Herkunftsseite (nur Domain). Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC.
-(function(){ try {
-  if (!/(^|\.)bitcoinvoyage\.de$/.test(location.hostname)) return;
-  if (localStorage.getItem("bv-dev") === "1" || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
-  let r = ""; try { const u = new URL(document.referrer); if (u.hostname !== location.hostname) r = u.hostname; } catch(e){}
-  const q = new URLSearchParams({p: location.pathname, t: document.title, r, rnd: Math.random().toString(36).slice(2)});
-  new Image().src = "https://bitcoinvoyage.goatcounter.com/count?" + q;
-} catch(e){} })();
+//     Pfade bekommen die Welt vorangestellt (/w3-technik/mining/), Profi-Seiten zusätzlich /profi/. Im Dashboard filtert "w3" die ganze Welt.
+//     Ereignisse: erstes geschafftes Quiz je Level (quiz/w3-technik/mining) und erster Boss-Sieg je Welt (boss/w3-technik, boss/finale).
+//     Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC. Gesendet: Pfad, Titel, Herkunfts-Domain.
+const bvCount = (function(){
+  const W = ["w1-geld", "w2-warum", "w3-technik", "w4-sicher", "w5-bezahlen", "w6-handeln"];
+  let on = false; try { on = /(^|\.)bitcoinvoyage\.de$/.test(location.hostname) && localStorage.getItem("bv-dev") !== "1"
+    && navigator.doNotTrack !== "1" && window.doNotTrack !== "1" && !navigator.globalPrivacyControl; } catch(e){}
+  const world = id => { const L = typeof Lern !== "undefined" ? Lern : null; if (!L) return -1;
+    const c = L.CHAPTERS.findIndex(c => c[3].includes(id)); return c >= 0 ? c : L.PRO.findIndex(c => c.includes(id)); };
+  const isPro = id => typeof Lern !== "undefined" && Lern.PRO.some(c => c.includes(id));
+  const send = (p, t, ev) => { if (!on) return; try {
+    const q = {p, t}; if (ev) q.e = "true"; else { let r = ""; try { const u = new URL(document.referrer); if (u.hostname !== location.hostname) r = u.hostname; } catch(e){} q.r = r; }
+    q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://bitcoinvoyage.goatcounter.com/count?" + new URLSearchParams(q); } catch(e){} };
+  const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
+  send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title);
+  return {
+    quiz(lid, right, total){ const k = world(lid); send("quiz/" + (k >= 0 ? W[k] + "/" : "") + (isPro(lid) ? "profi/" : "") + lid, `Quiz geschafft: ${lid} (${right}/${total})`, true); },
+    boss(k){ send("boss/" + (k === "f" ? "finale" : W[k] || k), k === "f" ? "Endboss besiegt" : `Boss besiegt: Welt ${+k + 1}`, true); }
+  };
+})();
