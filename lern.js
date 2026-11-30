@@ -1226,14 +1226,21 @@ const bvCount = (function(){
     q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://bitcoinvoyage.goatcounter.com/count?" + new URLSearchParams(q); } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
   send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title);
-  // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser einmal "nutzer/neu"
-  // und einmal pro Monat "nutzer/monat/JJJJ-MM". Keine ID, nur die Entscheidung und der letzte Monat liegen im localStorage.
+  // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser höchstens einmal
+  // pro Tag/Woche/Monat ein Signal mit festem Namen (nutzer/aktiv-tag …). GoatCounter zeigt so aktive Nutzer als Verlauf.
+  // Dazu einmalig nutzer/neu und pro Tag nutzer/wiederkehrend (wer schon an einem früheren Tag da war). Keine ID.
   const ZK = "bv-zaehlen", get = k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
   const EN = typeof Lern !== "undefined" && Lern.EN, T = (de, en) => EN ? en : de;
-  const users = () => { if (get(ZK) !== "ja") return; const m = new Date().toISOString().slice(0, 7);
-    if (!get(ZK + "-neu")){ put(ZK + "-neu", "1"); send("nutzer/neu", "Neuer Nutzer", true); }
-    if (get(ZK + "-monat") !== m){ put(ZK + "-monat", m); send("nutzer/monat/" + m, "Nutzer im Monat " + m, true); } };
-  const choose = v => { put(ZK, v); if (v === "nein"){ put(ZK + "-neu", null); put(ZK + "-monat", null); } users(); };
+  const week = d => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+    return t.getUTCFullYear() + "-W" + Math.ceil(((t - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7); };
+  const users = () => { if (get(ZK) !== "ja") return; const n = new Date(), pad = x => String(x).padStart(2, "0");
+    const day = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate()), mon = day.slice(0, 7), wk = week(n);
+    const neu = !get(ZK + "-neu");
+    if (neu){ put(ZK + "-neu", day); send("nutzer/neu", "Neue Nutzer", true); }
+    if (get(ZK + "-tag") !== day){ if (!neu && get(ZK + "-neu") !== day) send("nutzer/wiederkehrend", "Wiederkehrende Nutzer", true); put(ZK + "-tag", day); send("nutzer/aktiv-tag", "Aktive Nutzer pro Tag", true); }
+    if (get(ZK + "-woche") !== wk){ put(ZK + "-woche", wk); send("nutzer/aktiv-woche", "Aktive Nutzer pro Woche", true); }
+    if (get(ZK + "-monat") !== mon){ put(ZK + "-monat", mon); send("nutzer/aktiv-monat", "Aktive Nutzer pro Monat", true); } };
+  const choose = v => { put(ZK, v); if (v === "nein") ["-neu", "-tag", "-woche", "-monat"].forEach(k => put(ZK + k, null)); users(); };
   users();
   const ask = () => { if (!on || get(ZK) || /^\/(datenschutz|impressum)\//.test(location.pathname)) return;
     if ([...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].some(x => x.getClientRects().length)) return setTimeout(ask, 3000); // erst nach Film, Boss-Kampf o. Ä.
