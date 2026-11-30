@@ -1119,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
 
 // Partnerlinks: hier eintragen, sobald die Programme freigegeben sind. Dann wird automatisch als Werbung gekennzeichnet.
 // PBIS: Ablaufdatum eines Angebots; danach zeigt der Knopf automatisch wieder auf die normale Herstellerseite.
-const PARTNER = {bitbox: "", trezor: "", keep: ""}, PBIS = {trezor: "2028-01-02"};
+const PARTNER = {bitbox: "", trezor: "", keep: ""}, PBIS = {trezor: "2028-01-02", keep: "2028-01-02"};
 addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
