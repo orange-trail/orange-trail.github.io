@@ -1118,11 +1118,15 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
 })();
 
 // Partnerlinks: hier eintragen, sobald die Programme freigegeben sind. Dann wird automatisch als Werbung gekennzeichnet.
-const PARTNER = {bitbox: "", trezor: ""};
+// PBIS: Ablaufdatum eines Angebots; danach zeigt der Knopf automatisch wieder auf die normale Herstellerseite.
+const PARTNER = {bitbox: "", trezor: "", keep: ""}, PBIS = {trezor: "2028-01-02"};
 addEventListener("DOMContentLoaded", () => {
-  let any = false;
-  document.querySelectorAll("a[data-hw]").forEach(a => { const u = PARTNER[a.dataset.hw]; if (u){ a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">' + (EN ? "Partner link · Ad" : "Partnerlink · Werbung") + '</small>'); any = true; } });
-  const n = document.getElementById("hwAd"); if (n && any) n.textContent = " Bei den Partnerlinks erhält Bitcoin Voyage eine kleine Provision, für dich ändert sich am Preis nichts.";
+  let any = false; const now = new Date(), t = Lern.t;
+  document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
+    if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
+    a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">' + t("Partnerlink · Werbung", "Partner link · Ad") + '</small>'); any = true; });
+  const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]');
+  if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und unsere Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and our assessment doesn't depend on it."));
 });
 
 // Einheitliche Comic-Symbole: Emoji werden auf jedem Gerät durch dieselben Zeichnungen ersetzt (eigene Dateien in /e/, nichts Fremdes)

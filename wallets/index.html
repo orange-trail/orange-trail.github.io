@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=87">
+<link rel="stylesheet" href="../lern.css?v=88">
 <style>
 /* Lernwelt "Wallets": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .idea{padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
@@ -31,17 +31,7 @@
 .w.rec{border-color:var(--gold);background:rgba(247,147,26,.1)}
 .rec-box{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--gold);font-size:15px;line-height:1.5} .rec-box strong{display:block;font-size:18px;color:var(--gold)}
 @media (max-width:760px){ .wl{grid-template-columns:1fr 1fr} }
-.hwg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.hwc{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
-.hwc:hover{transform:translateY(-2px);border-color:rgba(255,201,77,.45)}
-.hwc h3{margin:0;font-size:17px} .hwc .fit{color:var(--gold);font-weight:700;font-size:14px}
-.hwc ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5} .hwc .pr{font:700 15px var(--f-num)}
-.hwc .btn{margin-top:auto;height:40px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
 
-
-.hwn{font-size:13px;color:var(--muted);margin:12px 0 0}
-@media (max-width:620px){ .hwg{grid-template-columns:1fr} }
-.con{color:#ffb3a6}
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=6"><\/script>')}catch(e){}</script>
 </head>
@@ -73,8 +63,11 @@
   <section class="card" aria-labelledby="hHw">
     <h2 data-i="k10" id="hHw">Hardware-Wallets im Vergleich</h2>
     <p data-i="k11" class="muted" style="margin:0">Ab größeren Beträgen lohnt sich ein eigenes Gerät. Zwei bewährte, quelloffene Modelle, beide auch als <b>Bitcoin&#8209;only</b>&#8209;Edition. Beide empfehlen wir gleichermaßen, die Reihenfolge ist alphabetisch:</p>
+    <p data-i="k46" class="qlbl">Was ist dir wichtiger?</p>
+    <div class="pick" id="hwq"></div>
+    <div class="rec-box" id="hwtip" hidden></div>
     <div class="hwg">
-      <div class="hwc">
+      <div class="hwc" id="hwBB">
         <h3 data-i="k13">BitBox02 Nova</h3>
         <span data-i="k14" class="fit">Passt, wenn du eine geführte App und Touch-Bedienung willst</span>
         <ul><li data-i="k15">App führt Schritt für Schritt, auch auf Deutsch</li><li data-i="k16">Backup auf mitgelieferter microSD-Karte</li><li data-i="k17">Sicherheitschip, Touch-Tasten, USB-C</li><li data-i="k18">Hergestellt in der Schweiz</li>
@@ -82,7 +75,7 @@
         <span data-i="k20" class="pr">ca. 175 €</span>
         <a data-i="k21" class="btn" data-hw="bitbox" href="https://bitbox.swiss/bitbox02/" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
-      <div class="hwc">
+      <div class="hwc" id="hwTZ">
         <h3 data-i="k22">Trezor Safe 3</h3>
         <span data-i="k23" class="fit">Passt, wenn du günstig starten willst</span>
         <ul><li data-i="k24">Bestätigen über zwei Tasten am Gerät</li><li data-i="k25">Backup mit 12, 20 oder 24 Wörtern</li><li data-i="k26">Sicherheitschip, USB-C</li><li data-i="k27">Hersteller aus Tschechien, seit 2014</li>
@@ -91,7 +84,7 @@
         <a data-i="k30" class="btn" data-hw="trezor" href="https://trezor.io/trezor-safe-3-bitcoin-only" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
     </div>
-    <p data-i="k31" class="hwn">🛡️ Kaufe nur <b>direkt beim Hersteller</b>, nie gebraucht. Ein echtes Gerät kommt <b>ohne</b> vorgedruckte Wörter. Preise gerundet, Stand Herbst 2026.<span id="hwAd"></span></p>
+    <p data-i="k31" class="hwn">🛡️ Kaufe nur <b>direkt beim Hersteller</b>, nie gebraucht. Ein echtes Gerät kommt <b>ohne</b> vorgedruckte Wörter. Preise gerundet, Stand Herbst 2026.<span class="hwAd"></span></p>
   </section>
 
   <section class="card" aria-labelledby="h3s">
@@ -111,8 +104,8 @@
   <p data-i="k44" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
 </div>
 
-<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Wallet<\/span> Check", "k4": "A wallet doesn't store bitcoin, but your <b>keys<\/b>. The crucial question is: <b>who has them, and what can happen to them?<\/b>", "k5": "What happens if …?", "k6": "Choose a threat. The four wallet types then show whether your money is <b style=\"color:var(--bull)\">safe<\/b> or <b style=\"color:var(--bear)\">in danger<\/b>.", "k7": "Which wallet suits you?", "k8": "How much do you want to keep?", "k9": "For what?", "k10": "Hardware wallets compared", "k11": "From larger amounts on, a dedicated device is worth it. Two proven, open-source models, both also available as a <b>Bitcoin‑only<\/b> edition. We recommend both equally; the order is alphabetical:", "k13": "BitBox02 Nova", "k14": "A good fit if you want a guided app and touch controls", "k15": "The app guides you step by step", "k16": "Backup on the included microSD card", "k17": "Secure chip, touch buttons, USB-C", "k18": "Made in Switzerland", "k19": "Drawback: more expensive than simple entry-level devices", "k20": "approx. €175", "k21": "To the manufacturer ↗", "k22": "Trezor Safe 3", "k23": "A good fit if you want to start cheaply", "k24": "Confirm with two buttons on the device", "k25": "Backup with 12, 20 or 24 words", "k26": "Secure chip, USB-C", "k27": "Manufacturer from the Czech Republic, since 2014", "k28": "Drawback: small display, operation only via two buttons", "k29": "approx. €80", "k30": "To the manufacturer ↗", "k31": "🛡️ Only buy <b>directly from the manufacturer<\/b>, never second-hand. A genuine device comes <b>without<\/b> pre-printed words. Prices rounded, as of autumn 2026.<span id=\"hwAd\"><\/span>", "k32": "Remember this", "k33": "Not your keys …", "k34": "… not your bitcoin. On an exchange <b>the exchange controls<\/b> the keys. You only have a claim against it, and that helps little if it goes bust.", "k35": "Hot vs. cold", "k36": "Phone wallets are <b>online<\/b> and convenient. Hardware wallets keep the key <b>offline<\/b>, so viruses can hardly get to it. Against phishing only one thing helps: check every payment on the device.", "k37": "The seed is the backup", "k38": "Device gone? With the <b>12 or 24 words<\/b> you get everything back. Without them, everything is lost.", "k39": "Like a purse and a safe", "k40": "Small change for paying on your phone, <b>savings on the hardware wallet<\/b>. Many people use both.", "k41": "Test yourself: 3 questions", "k42": "Sources", "k43": "Classification of the wallet types. The devices named are examples by our criteria (security, open code, beginner-friendliness), as of November 2026. Not investment advice. Partner links are marked as ads. Known exchange collapses: Mt. Gox (2014), FTX (2022). Amounts as rough guidance; everyone should weigh things up themselves.", "k44": "Entertainment and learning, not investment advice.", "k45@aria-label": "Next", "_title": "Wallet Check · Bitcoin Voyage", "_desc": "Lernwelt: Börse, Handy-Wallet, Hardware-Wallet und Multisig im Vergleich. Welche Wallet schützt wovor?"}</script>
-<script src="../lern.js?v=140"></script>
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Wallet<\/span> Check", "k4": "A wallet doesn't store bitcoin, but your <b>keys<\/b>. The crucial question is: <b>who has them, and what can happen to them?<\/b>", "k5": "What happens if …?", "k6": "Choose a threat. The four wallet types then show whether your money is <b style=\"color:var(--bull)\">safe<\/b> or <b style=\"color:var(--bear)\">in danger<\/b>.", "k7": "Which wallet suits you?", "k8": "How much do you want to keep?", "k9": "For what?", "k10": "Hardware wallets compared", "k46": "What matters more to you?", "k11": "From larger amounts on, a dedicated device is worth it. Two proven, open-source models, both also available as a <b>Bitcoin‑only<\/b> edition. We recommend both equally; the order is alphabetical:", "k13": "BitBox02 Nova", "k14": "A good fit if you want a guided app and touch controls", "k15": "The app guides you step by step", "k16": "Backup on the included microSD card", "k17": "Secure chip, touch buttons, USB-C", "k18": "Made in Switzerland", "k19": "Drawback: more expensive than simple entry-level devices", "k20": "approx. €175", "k21": "To the manufacturer ↗", "k22": "Trezor Safe 3", "k23": "A good fit if you want to start cheaply", "k24": "Confirm with two buttons on the device", "k25": "Backup with 12, 20 or 24 words", "k26": "Secure chip, USB-C", "k27": "Manufacturer from the Czech Republic, since 2014", "k28": "Drawback: small display, operation only via two buttons", "k29": "approx. €80", "k30": "To the manufacturer ↗", "k31": "🛡️ Only buy <b>directly from the manufacturer<\/b>, never second-hand. A genuine device comes <b>without<\/b> pre-printed words. Prices rounded, as of autumn 2026.<span class=\"hwAd\"><\/span>", "k32": "Remember this", "k33": "Not your keys …", "k34": "… not your bitcoin. On an exchange <b>the exchange controls<\/b> the keys. You only have a claim against it, and that helps little if it goes bust.", "k35": "Hot vs. cold", "k36": "Phone wallets are <b>online<\/b> and convenient. Hardware wallets keep the key <b>offline<\/b>, so viruses can hardly get to it. Against phishing only one thing helps: check every payment on the device.", "k37": "The seed is the backup", "k38": "Device gone? With the <b>12 or 24 words<\/b> you get everything back. Without them, everything is lost.", "k39": "Like a purse and a safe", "k40": "Small change for paying on your phone, <b>savings on the hardware wallet<\/b>. Many people use both.", "k41": "Test yourself: 3 questions", "k42": "Sources", "k43": "Classification of the wallet types. The devices named are examples by our criteria (security, open code, beginner-friendliness), as of November 2026. Not investment advice. Partner links are marked as ads. Known exchange collapses: Mt. Gox (2014), FTX (2022). Amounts as rough guidance; everyone should weigh things up themselves.", "k44": "Entertainment and learning, not investment advice.", "k45@aria-label": "Next", "_title": "Wallet Check · Bitcoin Voyage", "_desc": "Lernwelt: Börse, Handy-Wallet, Hardware-Wallet und Multisig im Vergleich. Welche Wallet schützt wovor?"}</script>
+<script src="../lern.js?v=141"></script>
 <script>
 /* =====================================================================
    WALLET-CHECK – Lernwelt von Bitcoin Voyage
@@ -140,6 +133,12 @@ function buttons(box, list, onPick, sel){
 // 1) Gefahren-Test
 function threat(t){ $("wl1").innerHTML = T[t][1].map(([ok, why], i) => card(i, ok ? "y" : "n", ok ? Lern.t("✓ Sicher", "✓ Safe") : Lern.t("✗ In Gefahr", "✗ In danger"), why)).join(""); }
 buttons("threats", T.map(t => t[0]), threat, 0); threat(0);
+
+// 1b) Hardware-Wallet: neutrale Entscheidungshilfe (keine Vorauswahl)
+const HWQ = [[Lern.t("💶 Günstig starten", "💶 Start cheaply"), "hwTZ", Lern.t("Dann passt das <b>Trezor Safe 3</b>. Weniger Komfort, aber genauso sicher.", "Then the <b>Trezor Safe 3</b> fits. Less comfort, but just as secure.")],
+  [Lern.t("📱 Einfache Bedienung", "📱 Easy to use"), "hwBB", Lern.t("Dann passt die <b>BitBox02 Nova</b>. Touch-Bedienung und eine App, die dich Schritt für Schritt führt.", "Then the <b>BitBox02 Nova</b> fits. Touch controls and an app that guides you step by step.")],
+  [Lern.t("🤷 Weiß nicht", "🤷 Not sure"), "", Lern.t("Kein Problem: <b>Beide schützen deine Bitcoin gleich gut.</b> Nimm das, was dir vom Preis und der Bedienung besser gefällt.", "No problem: <b>both protect your bitcoin equally well.</b> Pick whichever you prefer in price and handling.")]];
+buttons("hwq", HWQ.map(q => q[0]), i => { ["hwBB", "hwTZ"].forEach(id => $(id).classList.toggle("on", id === HWQ[i][1])); $("hwtip").hidden = false; $("hwtip").innerHTML = HWQ[i][2]; }, -1);
 
 // 2) Wallet-Finder: Empfehlung nach Betrag und Zweck
 const AMT = [Lern.t("bis 100 €", "up to €100"), Lern.t("bis 2.000 €", "up to €2,000"), Lern.t("bis 20.000 €", "up to €20,000"), Lern.t("mehr", "more")], USE = [Lern.t("🛒 Bezahlen", "🛒 Paying"), Lern.t("🐷 Langfristig sparen", "🐷 Long-term saving")];
