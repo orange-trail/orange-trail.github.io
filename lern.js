@@ -1226,6 +1226,29 @@ const bvCount = (function(){
     q.rnd = Math.random().toString(36).slice(2); new Image().src = "https://bitcoinvoyage.goatcounter.com/count?" + new URLSearchParams(q); } catch(e){} };
   const id = location.pathname.split("/").filter(Boolean)[0] || "", w = world(id);
   send(w >= 0 ? "/" + W[w] + (isPro(id) ? "/profi" : "") + location.pathname : location.pathname, document.title);
+  // Verschiedene Nutzer: nur mit Einwilligung (§ 25 Abs. 1 TDDDG). Einmalige Frage; bei "Ja" je Browser einmal "nutzer/neu"
+  // und einmal pro Monat "nutzer/monat/JJJJ-MM". Keine ID, nur die Entscheidung und der letzte Monat liegen im localStorage.
+  const ZK = "bv-zaehlen", get = k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
+  const EN = typeof Lern !== "undefined" && Lern.EN, T = (de, en) => EN ? en : de;
+  const users = () => { if (get(ZK) !== "ja") return; const m = new Date().toISOString().slice(0, 7);
+    if (!get(ZK + "-neu")){ put(ZK + "-neu", "1"); send("nutzer/neu", "Neuer Nutzer", true); }
+    if (get(ZK + "-monat") !== m){ put(ZK + "-monat", m); send("nutzer/monat/" + m, "Nutzer im Monat " + m, true); } };
+  const choose = v => { put(ZK, v); if (v === "nein"){ put(ZK + "-neu", null); put(ZK + "-monat", null); } users(); };
+  users();
+  const ask = () => { if (!on || get(ZK) || /^\/(datenschutz|impressum)\//.test(location.pathname)) return;
+    if ([...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].some(x => x.getClientRects().length)) return setTimeout(ask, 3000); // erst nach Film, Boss-Kampf o. Ä.
+    const root = location.pathname.split("/").filter(Boolean).length ? "../" : "";
+    const d = document.createElement("div"); d.className = "zq"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T("Anonym mitzählen?", "Count you anonymously?"));
+    d.innerHTML = `<p>📊 ${T("Darf ich dich <b>anonym als Nutzer mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously as a user</b>? Then I can see how many people learn here. No cookies, no ID, no ads.")} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
+    d.querySelectorAll("button").forEach(b => b.onclick = () => { choose(b.dataset.v); d.remove(); });
+    document.body.appendChild(d); };
+  setTimeout(ask, 5000);
+  // Auf der Datenschutz-Seite: Entscheidung jederzeit ändern
+  const opt = () => { const box = document.getElementById("zaehlOpt"); if (!box) return;
+    const draw = () => { const ja = get(ZK) === "ja"; box.innerHTML = `<b>${T("Deine Einstellung:", "Your setting:")}</b> ${ja ? T("Du wirst anonym mitgezählt.", "You are counted anonymously.") : T("Du wirst nicht als Nutzer mitgezählt.", "You are not counted as a user.")} <button type="button" class="zt">${ja ? T("Nicht mehr mitzählen", "Stop counting me") : T("Mitzählen erlauben", "Allow counting")}</button>`;
+      box.querySelector("button").onclick = () => { choose(ja ? "nein" : "ja"); draw(); }; };
+    draw(); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", opt) : opt();
   return {
     quiz(lid, right, total){ const k = world(lid); send("quiz/" + (k >= 0 ? W[k] + "/" : "") + (isPro(lid) ? "profi/" : "") + lid, `Quiz geschafft: ${lid} (${right}/${total})`, true); },
     boss(k){ send("boss/" + (k === "f" ? "finale" : W[k] || k), k === "f" ? "Endboss besiegt" : `Boss besiegt: Welt ${+k + 1}`, true); }
