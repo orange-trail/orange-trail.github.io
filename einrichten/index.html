@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wallet-Werkstatt · Bitcoin Voyage</title>
+<meta name="description" content="Lernwelt: Hardware-Wallet sicher einrichten. Trainer mit echten Fallen, Checkliste für dein Gerät, Adresse auf dem Display prüfen und Testbetrag.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wallet-Werkstatt · Bitcoin Voyage">
+<meta property="og:description" content="Lernwelt: Hardware-Wallet sicher einrichten. Trainer mit echten Fallen, Checkliste für dein Gerät, Adresse auf dem Display prüfen und Testbetrag.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og/einrichten.jpg">
+<meta property="og:url" content="https://bitcoinvoyage.de/einrichten/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=88">
+<style>
+/* Lernwelt "Wallet-Werkstatt": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px} .dots i{width:26px;height:8px;border-radius:4px;background:#323a7a} .dots i.y{background:var(--bull)} .dots i.n{background:#ffb04a} .dots i.on{background:var(--gold)}
+.tr{margin-top:10px;border-radius:16px;border:2px solid rgba(255,201,77,.5);background:rgba(255,201,77,.07);padding:14px;animation:fin .35s both}
+.tr small{display:block;font:800 12px var(--f-body);color:var(--gold);letter-spacing:.5px;text-transform:uppercase} .tr b.t{display:block;font:900 19px var(--f-display);margin:2px 0 6px}
+.tr p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.tro{display:grid;gap:8px} .tro button{text-align:left;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.4;cursor:pointer}
+.tro button:hover:not(:disabled){border-color:rgba(255,201,77,.6)} .tro button.y{border-color:var(--bull);background:rgba(52,217,130,.1)} .tro button.n{border-color:var(--bear);background:rgba(255,92,115,.08);opacity:.75} .tro button:disabled{cursor:default}
+.trx{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.5} .trx.y{border-left:4px solid var(--bull)} .trx.n{border-left:4px solid var(--bear)}
+.trn{margin-top:10px;display:flex;justify-content:flex-end}
+.hck{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hck label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:2px solid var(--line);font-size:14.5px;line-height:1.45;cursor:pointer}
+.hck input{width:20px;height:20px;margin:1px 0 0;accent-color:#34d982;flex:none} .hck input:checked + span{color:var(--muted);text-decoration:line-through} .hck label:has(input:checked){border-color:rgba(52,217,130,.55)}
+.msg{margin:10px 0 0;font-weight:700;min-height:1.5em} .msg.ok{color:var(--bull)}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=7"><\/script>')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1 data-i="k3"><span class="btc">Wallet</span>-Werkstatt</h1>
+    <p data-i="k4" class="lead">Du hast eine <b>Hardware-Wallet</b> bestellt? Hier übst du die Einrichtung Schritt für Schritt, inklusive der Fallen, in die viele tappen. Danach hakst du mit der <b>Checkliste</b> dein echtes Gerät ab.</p>
+  </div>
+
+  <!-- 1 · Trainer -->
+  <section class="card" aria-labelledby="h1s">
+    <h2 data-i="k5" id="h1s">🎮 Einrichtungs-Trainer</h2>
+    <p data-i="k6" class="muted" style="margin:0">Neun Situationen, die bei der Einrichtung wirklich vorkommen. Was tust du?</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="tr" id="tr" aria-live="polite"></div>
+  </section>
+
+  <!-- 2 · Checkliste -->
+  <section class="card" aria-labelledby="h2s">
+    <h2 data-i="k7" id="h2s">✅ Checkliste für dein echtes Gerät</h2>
+    <p data-i="k8" class="muted" style="margin:0">Hak ab, während du einrichtest. Die Haken bleiben nur in diesem Browser gespeichert. Die genauen Schritte und Namen unterscheiden sich je nach Gerät, halte dich an die Anleitung deines Herstellers.</p>
+    <ul class="hck" id="hck"></ul>
+    <p class="msg" id="hckMsg"></p>
+  </section>
+
+  <!-- 3 · Merken + Quiz -->
+  <section class="card" aria-labelledby="h3s">
+    <h2 data-i="k9" id="h3s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b data-i="k10">Nur vom Hersteller</b><span data-i="k11">Gebraucht, vom Kleinanzeigen-Händler oder mit <b>vorausgefüllten Wörtern</b>? Finger weg.</span></div>
+      <div><b data-i="k12">Seed entsteht im Gerät</b><span data-i="k13">Benutze nie Wörter, die du nicht <b>selbst auf dem Gerät</b> gesehen hast.</span></div>
+      <div><b data-i="k14">Das Display hat recht</b><span data-i="k15">Adressen und Beträge immer <b>auf dem Gerät</b> prüfen. Der Computer kann manipuliert sein.</span></div>
+      <div><b data-i="k16">Erst testen, dann füllen</b><span data-i="k17"><b>Backup-Prüfung</b> und ein <b>kleiner Testbetrag</b>, erst danach größere Summen.</span></div>
+    </div>
+    <details class="qz"><summary data-i="k18">Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section data-i="k19" class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b data-i="k20">Vertiefen:</b> <a data-i="k21" href="../wallets/">Wallet-Check</a> <span data-i="k22" class="muted">(BitBox und Trezor im Vergleich)</span> · <a data-i="k23" href="../seed/">Seed-Trainer</a> <span data-i="k24" class="muted">(Wörter sicher aufbewahren)</span> · <a data-i="k25" href="../betrug/">Betrug</a> <span data-i="k26" class="muted">(die üblichen Maschen)</span></p></section>
+  <section data-i="k27" class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary data-i="k28">Quellen</summary><p data-i="k29">Allgemeine Einrichtungsschritte nach den offiziellen Anleitungen von BitBox (bitbox.swiss) und Trezor (trezor.io), Stand November 2026. Einzelne Schritte und Bezeichnungen unterscheiden sich je nach Gerät und Firmware. Fälle mit manipulierten Geräten und beigelegten Wörter-Karten sowie gefälschte Suchanzeigen für Wallet-Apps wurden seit 2021 mehrfach berichtet.</p></details>
+  <p data-i="k30" class="foot">Lernen und Unterhaltung, keine Anlage- oder Sicherheitsberatung. Halte dich immer an die Anleitung deines Herstellers.</p>
+</div>
+
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Wallet<\/span> Workshop", "k4": "Ordered a <b>hardware wallet<\/b>? Here you practise the setup step by step, including the traps many people fall into. Then use the <b>checklist<\/b> to tick off your real device.", "k5": "🎮 Setup trainer", "k6": "Nine situations that really happen during setup. What do you do?", "k7": "✅ Checklist for your real device", "k8": "Tick things off while you set up. The ticks are only stored in this browser. The exact steps and names differ by device, so follow your manufacturer's guide.", "k9": "What you should remember", "k10": "Only from the manufacturer", "k11": "Used, from a classifieds seller or with <b>pre-filled words<\/b>? Hands off.", "k12": "The seed is created in the device", "k13": "Never use words you haven't seen <b>on the device yourself<\/b>.", "k14": "The display is right", "k15": "Always check addresses and amounts <b>on the device<\/b>. The computer may be compromised.", "k16": "Test first, then fill up", "k17": "<b>Backup check<\/b> and a <b>small test amount<\/b>, only then larger sums.", "k18": "Test yourself: 3 questions", "k20": "Go deeper:", "k21": "Wallet Check", "k22": "(BitBox and Trezor compared)", "k23": "Seed Trainer", "k24": "(storing your words safely)", "k25": "Scams", "k26": "(the usual tricks)", "k28": "Sources", "k29": "General setup steps based on the official guides from BitBox (bitbox.swiss) and Trezor (trezor.io), as of November 2026. Individual steps and names differ by device and firmware. Cases of tampered devices with enclosed word cards, as well as fake search ads for wallet apps, have been reported repeatedly since 2021.", "k30": "Learning and entertainment, not investment or security advice. Always follow your manufacturer's guide.", "_title": "Wallet Workshop · Bitcoin Voyage", "_desc": "Learning world: set up a hardware wallet safely. Trainer with real traps, checklist for your device, checking the address on the display and a test amount."}</script>
+<script src="../lern.js?v=143"></script>
+<script>
+/* =====================================================================
+   WALLET-WERKSTATT – Lernwelt von Bitcoin Voyage
+   1) Einrichtungs-Trainer: 9 Situationen mit echten Fallen.
+   2) Checkliste fürs echte Gerät (Haken nur im localStorage).
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id), t = Lern.t;
+// Situationen: [Symbol, Titel, Lage, [[Antwort, richtig?, Erklärung], …]]
+const S = [
+  ["📦", t("Bestellen", "Ordering"), t("Du willst eine Hardware-Wallet kaufen. Wo bestellst du?", "You want to buy a hardware wallet. Where do you order?"), [
+    [t("Direkt im Shop des Herstellers", "Directly in the manufacturer's shop"), 1, t("Richtig. So ist sicher, dass niemand das Gerät vorher in der Hand hatte.", "Right. That way you know nobody had the device in their hands before.")],
+    [t("Gebraucht bei Kleinanzeigen, 40 € günstiger", "Used on a classifieds site, €40 cheaper"), 0, t("Riskant: Ein gebrauchtes Gerät kann manipuliert sein. Gespart hast du dann gar nichts.", "Risky: a used device may have been tampered with. Then you haven't saved anything.")],
+    [t("Bei einem unbekannten Marktplatz-Händler", "From an unknown marketplace seller"), 0, t("Lieber nicht. Kauf direkt beim Hersteller oder bei einem offiziellen Händler, den der Hersteller nennt.", "Better not. Buy directly from the manufacturer or an official reseller listed by the manufacturer.")]]],
+  ["📬", t("Auspacken", "Unboxing"), t("Im Karton liegt eine Karte mit <b>24 fertig ausgefüllten Wörtern</b>: „Ihr Wiederherstellungssatz“.", "The box contains a card with <b>24 pre-filled words</b>: “Your recovery phrase”."), [
+    [t("Praktisch, dann nehme ich die", "Handy, I'll use those"), 0, t("Genau das ist die Falle: Wer die Wörter gedruckt hat, kann später alles abräumen. Echte Wörter erzeugt <b>nur dein Gerät</b>.", "That's exactly the trap: whoever printed the words can empty everything later. Real words are created <b>only by your device</b>.")],
+    [t("Gerät nicht benutzen und den Hersteller kontaktieren", "Don't use the device and contact the manufacturer"), 1, t("Richtig. Kein seriöser Hersteller legt Wörter bei. Das Gerät ist manipuliert.", "Right. No reputable manufacturer includes words. The device has been tampered with.")]]],
+  ["💻", t("App laden", "Getting the app"), t("Du brauchst die App des Herstellers für den Computer oder das Handy. Wie kommst du dahin?", "You need the manufacturer's app for your computer or phone. How do you get it?"), [
+    [t("Erster Treffer bei Google, oft eine Anzeige", "First Google result, often an ad"), 0, t("Gefährlich: Betrüger schalten Anzeigen mit gefälschten Wallet-Apps, die deine Wörter abgreifen.", "Dangerous: scammers run ads with fake wallet apps that steal your words.")],
+    [t("Adresse des Herstellers selbst eintippen", "Type the manufacturer's address yourself"), 1, t("Richtig. Am besten die Adresse aus der Anleitung im Karton, und dann als Lesezeichen speichern.", "Right. Ideally use the address from the guide in the box, then save it as a bookmark.")],
+    [t("Link aus einer E-Mail „Dringendes Update“", "Link from an email “Urgent update”"), 0, t("Klassisches Phishing. Updates kommen immer über die offizielle App, nie per E-Mail-Link.", "Classic phishing. Updates always come through the official app, never via an email link.")]]],
+  ["🛡️", t("Echtheit und Firmware", "Authenticity and firmware"), t("Die App will beim ersten Verbinden prüfen, ob das Gerät echt ist, und die Firmware installieren oder aktualisieren.", "On first connection the app wants to check that the device is genuine and install or update the firmware."), [
+    [t("Überspringen, geht schneller", "Skip it, that's faster"), 0, t("Gerade diese Prüfung zeigt, ob mit dem Gerät etwas nicht stimmt. Nicht überspringen.", "This very check shows whether something is wrong with the device. Don't skip it.")],
+    [t("Durchführen und am Gerät bestätigen", "Run it and confirm on the device"), 1, t("Richtig. Echtheitsprüfung und Firmware nur über die offizielle App, Bestätigung immer am Gerät.", "Right. Authenticity check and firmware only via the official app, always confirmed on the device.")]]],
+  ["🌱", t("Wallet anlegen", "Creating the wallet"), t("Die App fragt: <b>„Neue Wallet erstellen“</b> oder <b>„Wallet wiederherstellen“</b>?", "The app asks: <b>“Create new wallet”</b> or <b>“Restore wallet”</b>?"), [
+    [t("Neue Wallet erstellen", "Create new wallet"), 1, t("Richtig. Dann erzeugt das Gerät die Wörter selbst, mit eigenem Zufall. Niemand sonst kennt sie.", "Right. Then the device creates the words itself, using its own randomness. Nobody else knows them.")],
+    [t("Wiederherstellen, mit Wörtern, die mir jemand gegeben hat", "Restore, with words someone gave me"), 0, t("Niemals: Wer dir Wörter gibt, kennt sie. Wiederherstellen nur mit deinem <b>eigenen</b> Backup.", "Never: whoever gives you words knows them. Only restore with your <b>own</b> backup.")]]],
+  ["📝", t("Wörter notieren", "Writing down the words"), t("Das Gerät zeigt dir deine Wörter, eins nach dem anderen (bei manchen Geräten zusätzlich ein Backup auf microSD). Wie sicherst du sie?", "The device shows your words one by one (some devices also make a microSD backup). How do you secure them?"), [
+    [t("Kurz abfotografieren, geht am schnellsten", "Take a quick photo, that's fastest"), 0, t("Fotos landen oft automatisch in der Cloud. Alles Digitale kann gehackt werden.", "Photos often end up in the cloud automatically. Anything digital can be hacked.")],
+    [t("Mit Stift auf Papier, Nummer und Reihenfolge prüfen", "With a pen on paper, checking number and order"), 1, t("Richtig. Offline notieren, die Reihenfolge zählt. Später gern zusätzlich auf Metall.", "Right. Write it down offline, the order matters. Later ideally on metal as well.")],
+    [t("In die Notiz-App vom Handy", "In the phone's notes app"), 0, t("Notiz-Apps synchronisieren oft online. Deine Wörter gehören nie auf ein Gerät mit Internet.", "Notes apps often sync online. Your words never belong on a device with internet.")]]],
+  ["🔢", t("PIN setzen", "Setting a PIN"), t("Jetzt sollst du eine PIN bzw. ein Gerätepasswort festlegen.", "Now you set a PIN or device password."), [
+    [t("1234, die vergesse ich nicht", "1234, I won't forget that"), 0, t("Die errät jeder Dieb als Erstes. Nimm etwas Längeres, das nicht dein Geburtstag ist.", "Any thief tries that first. Choose something longer that isn't your birthday.")],
+    [t("Mindestens 6–8 Stellen, nichts Persönliches", "At least 6–8 digits, nothing personal"), 1, t("Richtig. Die PIN schützt das <b>Gerät</b> bei Diebstahl. Die Wörter musst du trotzdem gut verstecken, mit ihnen geht es auch ohne PIN.", "Right. The PIN protects the <b>device</b> if stolen. You still have to hide the words well, they work without the PIN.")]]],
+  ["🔁", t("Backup prüfen", "Checking the backup"), t("Bevor du echtes Geld schickst: Bist du sicher, dass deine Notiz stimmt?", "Before you send real money: are you sure your note is correct?"), [
+    [t("Backup-Prüfung in der App machen, Wörter am Gerät eingeben", "Run the backup check in the app, entering the words on the device"), 1, t("Richtig. So merkst du Schreibfehler, solange noch nichts verloren gehen kann.", "Right. That way you catch typos while nothing can be lost yet.")],
+    [t("Passt schon, ich hab ja aufgepasst", "It'll be fine, I paid attention"), 0, t("Ein einziger Schreibfehler kann später alles kosten. Die Prüfung dauert nur ein paar Minuten.", "A single typo can cost you everything later. The check only takes a few minutes.")]]],
+  ["📮", t("Erste Bitcoin empfangen", "Receiving your first bitcoin"), t("Die App zeigt dir eine Empfangsadresse. Wie geht es weiter?", "The app shows you a receiving address. What next?"), [
+    [t("Adresse kopieren und gleich alles schicken", "Copy the address and send everything right away"), 0, t("Schadsoftware auf dem Computer kann die angezeigte Adresse austauschen. Und ohne Test weißt du nicht, ob alles klappt.", "Malware on the computer can swap the displayed address. And without a test you don't know if everything works.")],
+    [t("Adresse auf dem Gerätedisplay vergleichen, erst einen kleinen Testbetrag", "Compare the address on the device display, first a small test amount"), 1, t("Perfekt. Das Display des Geräts kann Schadsoftware nicht fälschen. Kommt der Test an, folgt der Rest.", "Perfect. Malware can't fake the device's display. Once the test arrives, the rest follows.")]]]
+];
+let st = 0, tries = [], first = [];
+const dots = () => $("dots").innerHTML = S.map((_, i) => `<i class="${i === st && first[i] == null ? "on" : first[i] === 1 ? "y" : first[i] === 0 ? "n" : ""}"></i>`).join("");
+function show(){
+  dots(); if (st >= S.length) return done();
+  const [ic, ti, q, A] = S[st];
+  $("tr").innerHTML = `<small>${t("Situation", "Situation")} ${st + 1} ${t("von", "of")} ${S.length}</small><b class="t">${ic} ${ti}</b><p>${q}</p><div class="tro">${A.map((a, i) => `<button type="button" data-i="${i}">${a[0]}</button>`).join("")}</div><div id="trx"></div>`;
+  $("tr").querySelector(".tro").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; const a = A[+b.dataset.i];
+    if (first[st] == null) first[st] = a[1];
+    b.classList.add(a[1] ? "y" : "n"); b.disabled = true;
+    $("trx").className = "trx " + (a[1] ? "y" : "n"); $("trx").innerHTML = (a[1] ? "✅ " : "❌ ") + a[2] + (a[1] ? `<div class="trn"><button class="btn" type="button" id="trN">${st === S.length - 1 ? t("Auswertung →", "Results →") : t("Weiter →", "Next →")}</button></div>` : "");
+    if (a[1]){ $("tr").querySelectorAll(".tro button").forEach(x => x.disabled = true); $("trN").onclick = () => { st++; show(); }; }
+    dots(); };
+}
+function done(){
+  const n = first.filter(x => x === 1).length;
+  $("tr").innerHTML = `<small>${t("Auswertung", "Results")}</small><b class="t">${n === S.length ? "🏆 " : "🎯 "}${n} ${t("von", "of")} ${S.length} ${t("beim ersten Versuch", "on the first try")}</b><p>${n === S.length ? t("Stark! Du bist bereit für dein echtes Gerät. Nimm die Checkliste unten mit.", "Strong! You're ready for your real device. Take the checklist below with you.") : t("Gut, dass du hier geübt hast und nicht mit echtem Geld. Die Checkliste unten hilft dir beim echten Gerät.", "Good thing you practised here and not with real money. The checklist below helps with your real device.")}</p><div class="trn"><button class="btn ghost" type="button" id="trR">${t("↺ Nochmal", "↺ Again")}</button></div>`;
+  $("trR").onclick = () => { st = 0; first = []; show(); };
+}
+show();
+
+// 2) Checkliste
+const C = [t("Direkt beim Hersteller oder offiziellen Händler gekauft", "Bought directly from the manufacturer or an official reseller"), t("Verpackung unbeschädigt, <b>keine</b> vorausgefüllten Wörter dabei", "Packaging undamaged, <b>no</b> pre-filled words included"), t("App von der offiziellen Website geladen, Adresse selbst eingetippt", "App downloaded from the official website, address typed in yourself"), t("Echtheitsprüfung und Firmware in der App erledigt", "Authenticity check and firmware done in the app"), t("<b>Neue</b> Wallet auf dem Gerät erstellt", "<b>New</b> wallet created on the device"), t("Wörter offline notiert, Reihenfolge geprüft", "Words written down offline, order checked"), t("Backup-Prüfung bestanden", "Backup check passed"), t("Sichere PIN bzw. Gerätepasswort gesetzt", "Secure PIN or device password set"), t("Erste Empfangsadresse auf dem Gerätedisplay verglichen", "First receiving address compared on the device display"), t("Kleiner Testbetrag angekommen, erst dann mehr", "Small test amount arrived, only then more")];
+const K = "bv-werkstatt"; let ck = []; try { ck = JSON.parse(localStorage.getItem(K)) || []; } catch(e){}
+$("hck").innerHTML = C.map((c, i) => `<li><label><input type="checkbox" data-i="${i}"${ck.includes(i) ? " checked" : ""}><span>${c}</span></label></li>`).join("");
+const msg = () => { const n = ck.length; $("hckMsg").className = "msg" + (n === C.length ? " ok" : ""); $("hckMsg").textContent = n === C.length ? t("🎉 Fertig! Dein Gerät ist sauber eingerichtet.", "🎉 Done! Your device is set up properly.") : n ? `${n} ${t("von", "of")} ${C.length} ${t("erledigt", "done")}` : ""; };
+$("hck").onchange = e => { const i = +e.target.dataset.i; ck = e.target.checked ? [...new Set([...ck, i])] : ck.filter(x => x !== i); try { localStorage.setItem(K, JSON.stringify(ck)); } catch(e){} msg(); };
+msg();
+
+const QUIZ = [
+  [t("Deiner neuen Hardware-Wallet liegt eine Karte mit 24 fertigen Wörtern bei. Was bedeutet das?", "Your new hardware wallet comes with a card holding 24 ready-made words. What does that mean?"), [t("Ein Service des Herstellers, das spart Zeit", "A service from the manufacturer that saves time"), t("Betrug: Wer die Wörter kennt, kann alles stehlen", "A scam: whoever knows the words can steal everything"), t("Normal bei teureren Modellen", "Normal for more expensive models")], 1, t("Echte Wörter erzeugt nur dein Gerät bei der Einrichtung. Beigelegte Wörter bedeuten: Gerät nicht benutzen.", "Real words are only created by your device during setup. Enclosed words mean: don't use the device.")],
+  [t("Wo prüfst du eine Empfangsadresse zuverlässig?", "Where do you reliably check a receiving address?"), [t("In der Bestätigungs-E-Mail", "In the confirmation email"), t("Im Browserfenster am Computer", "In the browser window on the computer"), t("Auf dem Display der Hardware-Wallet", "On the hardware wallet's display")], 2, t("Schadsoftware kann Adressen am Computer austauschen. Das Gerätedisplay kann sie nicht fälschen.", "Malware can swap addresses on the computer. It can't fake the device display.")],
+  [t("Was schützt die PIN deiner Hardware-Wallet?", "What does your hardware wallet's PIN protect?"), [t("Das Gerät bei Diebstahl. Die Wörter musst du trotzdem sicher verwahren", "The device if stolen. You still have to keep the words safe"), t("Die Wörter, die müssen dann nicht mehr geheim bleiben", "The words, so they no longer need to stay secret"), t("Gar nichts, sie ist nur Komfort", "Nothing at all, it's just convenience")], 0, t("Mit den Wörtern kann jeder die Wallet auch ohne PIN wiederherstellen. Darum gilt: Wörter immer offline und versteckt.", "With the words anyone can restore the wallet even without the PIN. So: words always offline and hidden.")]
+];
+Lern.quiz($("quiz"), "einrichten", QUIZ, "../"); Lern.visit("einrichten"); Lern.renderNext("einrichten", "../");
+})();
+</script>
+</body>
+</html>
