@@ -1184,7 +1184,7 @@ addEventListener("DOMContentLoaded", () => {
     const kurz = el.dataset.spende === "kurz";
     el.classList.add("card", "spende");
     el.innerHTML = `<h2>${kurz ? T("⚡ Hat dir die Reise gefallen?", "⚡ Enjoyed the voyage?") : T("⚡ Unterstütze Bitcoin Voyage", "⚡ Support Bitcoin Voyage")}</h2>
-<p>${kurz ? T("Bitcoin Voyage ist kostenlos und ohne Werbebanner. Wenn du magst, schick Planki ein paar Sats.", "Bitcoin Voyage is free and has no ad banners. If you like, send Planki a few sats.") : T("Bitcoin Voyage ist kostenlos, ohne Werbebanner und ohne Tracking. Wenn dir die Lernwelt hilft, kannst du sie freiwillig mit ein paar Sats per Lightning unterstützen. Jeder Betrag hilft. Die Unterstützung ist freiwillig und ohne Gegenleistung, alle Inhalte bleiben kostenlos. Es ist keine steuerlich absetzbare Spende.", "Bitcoin Voyage is free, with no ad banners and no tracking. If the learning world helps you, you can support it voluntarily with a few sats via Lightning. Every amount helps. Support is voluntary and comes with nothing in return; all content stays free. It is not a tax-deductible donation.")}</p>
+<p>${kurz ? T("Bitcoin Voyage ist kostenlos und ohne Werbebanner. Wenn du magst, schick Planki ein paar Sats.", "Bitcoin Voyage is free and has no ad banners. If you like, send Planki a few sats.") : T("Bitcoin Voyage ist kostenlos, ohne Werbebanner und ohne Cookies. Wenn dir die Lernwelt hilft, kannst du sie freiwillig mit ein paar Sats per Lightning unterstützen. Jeder Betrag hilft. Die Unterstützung ist freiwillig und ohne Gegenleistung, alle Inhalte bleiben kostenlos. Es ist keine steuerlich absetzbare Spende.", "Bitcoin Voyage is free, with no ad banners and no cookies. If the learning world helps you, you can support it voluntarily with a few sats via Lightning. Every amount helps. Support is voluntary and comes with nothing in return; all content stays free. It is not a tax-deductible donation.")}</p>
 <div class="spbox"><a class="spqr" href="lightning:${LNURL}" aria-label="${T("In Lightning-Wallet öffnen", "Open in Lightning wallet")}">${svg}</a>
 <div class="spinfo">${ADDR ? `<code>${ADDR}</code>` : ""}<div class="row sprow"><button class="btn" type="button">${ADDR ? T("Adresse kopieren", "Copy address") : T("Code kopieren", "Copy code")}</button><a class="btn ghost" href="lightning:${LNURL}">${T("Wallet öffnen", "Open wallet")}</a></div>
 <p class="spfx" aria-live="polite"></p><p class="muted">${T("Code mit einer Lightning-Wallet scannen. Lightning wartet nicht auf den Bus: Die Sats kommen in Sekunden an.", "Scan the code with a Lightning wallet. Lightning doesn't wait for the bus: the sats arrive in seconds.")}</p></div></div>`;
@@ -1209,3 +1209,13 @@ addEventListener("DOMContentLoaded", () => {
   });
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
 })();
+
+// 12) Besucherzählung (GoatCounter): kein fremdes Skript, keine Cookies, nichts im Browser gespeichert.
+//     Gesendet werden nur Seitenpfad, Seitentitel und die Herkunftsseite (nur Domain). Nicht gezählt: lokal, DEV-Gerät, "Do Not Track"/GPC.
+(function(){ try {
+  if (!/(^|\.)bitcoinvoyage\.de$/.test(location.hostname)) return;
+  if (localStorage.getItem("bv-dev") === "1" || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  let r = ""; try { const u = new URL(document.referrer); if (u.hostname !== location.hostname) r = u.hostname; } catch(e){}
+  const q = new URLSearchParams({p: location.pathname, t: document.title, r, rnd: Math.random().toString(36).slice(2)});
+  new Image().src = "https://bitcoinvoyage.goatcounter.com/count?" + q;
+} catch(e){} })();
