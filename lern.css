@@ -475,3 +475,7 @@ img.em{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;margi
 @media (max-width:380px){.top{gap:4px}.top .tright{gap:4px}.top .back{padding-left:7px;padding-right:7px}}
 /* Sehr schmale Handys: Leiste etwas enger, damit der Sprach-Schalter Platz hat */
 @media (max-width:340px){.top,.top .tright{gap:2px}.top .back{padding-left:6px;padding-right:6px}.top .lng b,.top .lng .k{width:20px}.top .lng.en .k{transform:translateX(20px)}}
+
+.search{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#0b0f2a;color:var(--ink);font:16px var(--f-body)}.search:focus{outline:none;border-color:var(--gold)}
+.sres{display:grid;gap:6px;margin-top:8px}.sres a{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:#0b0f2a;border:1px solid var(--line);color:var(--ink);text-decoration:none}.sres a:hover,.sres a:focus{border-color:var(--gold)}.sres a>span:first-child{font-size:20px;line-height:1.2}.sres a small{display:block;font-size:12.5px;line-height:1.35;margin-top:2px}.sres .gtag{font-style:normal;font-size:12.5px}
+.ws{margin:0 0 10px}.wsh{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.wsb{height:7px;border-radius:9px;background:#0b0f2a;border:1px solid var(--line);overflow:hidden;margin:5px 0 3px}.wsb i{display:block;height:100%;background:linear-gradient(90deg,#f7931a,#ffcf4d)}.ws small{font-size:12.5px}

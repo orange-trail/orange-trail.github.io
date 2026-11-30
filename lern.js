@@ -976,7 +976,54 @@ const Lern = (() => {
   }
 
   init();
-  return {LANG, EN, t, cur, setLang, DATA, DSTAND, height, heightF, PRICE: {USD: 64800, EUR: 58800}, api, sfx, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
+  // ---------- Suche über alle Kapitel + Lexikon (Index: suche.js, erzeugt mit qa/mksuche.py) ----------
+  function suche(box){
+    if (!box) return;
+    const base = (document.querySelector('script[src*="lern.js"]')?.getAttribute("src") || "lern.js").replace(/lern\.js.*$/, "");
+    box.innerHTML = `<h2 style="margin:0 0 8px">🔎 ${t("Suchen", "Search")}</h2><input class="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="${t("Thema oder Begriff, z. B. Seed, Halving, Lightning", "Topic or term, e.g. seed, halving, Lightning")}" aria-label="${t("Alle Kapitel durchsuchen", "Search all chapters")}"><div class="sres" aria-live="polite"></div>`;
+    const inp = box.querySelector("input"), res = box.querySelector(".sres");
+    const norm = x => (x || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
+    let idx = null, wait = null;
+    const load = () => wait || (wait = new Promise(ok => { if (window.BV_SUCHE) return ok(); const sc = document.createElement("script"); sc.src = base + "suche.js?v=1"; sc.onload = ok; sc.onerror = ok; document.head.append(sc); }).then(() => {
+      idx = (window.BV_SUCHE || []).map(([p, ic, de, en]) => { const L = EN ? en : de; return {p, ic, gl: ic === "📖", t: L[0], d: L[1], n: [norm(L[0]), norm(L[2]), norm(L[1])]}; });
+    }));
+    const esc = x => x.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    const run = () => {
+      const q = norm(inp.value).trim(), w = q.split(/\s+/).filter(x => x.length > 1);
+      if (!w.length){ res.innerHTML = ""; return; }
+      if (!idx){ load().then(run); return; }
+      const hit = idx.map(e => {
+        let sc = 0;
+        for (const x of w){ const a = e.n[0].includes(x) ? (e.n[0].startsWith(x) ? 14 : 10) : 0, b = e.n[1].includes(x) ? 4 : 0, c = e.n[2].includes(x) ? 2 : 0; if (!(a || b || c)) return null; sc += a + b + c; }
+        if (e.gl) sc += 3; return [sc, e];
+      }).filter(Boolean).sort((a, b) => b[0] - a[0]).filter(([, e], i, A) => A.findIndex(([, f]) => f.p === e.p && norm(f.t) === norm(e.t)) === i).slice(0, 8);
+      res.innerHTML = hit.length ? hit.map(([, e]) => `<a href="${base}${e.p}"><span aria-hidden="true">${e.ic}</span><span><b>${esc(e.t)}</b>${e.gl ? ` <i class="gtag muted">· ${t("Lexikon", "Glossary")}</i>` : ""}<small class="muted">${esc(e.d.length > 110 ? e.d.slice(0, 107) + " …" : e.d)}</small></span></a>`).join("")
+        : `<p class="muted sm">${t("Nichts gefunden. Probier ein anderes Wort oder schau ins", "Nothing found. Try another word or have a look at the")} <a href="${base}lexikon/">${t("Lexikon", "glossary")}</a>.</p>`;
+    };
+    inp.addEventListener("focus", load, {once: true});
+    let tm; inp.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(run, 120); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter"){ const a = res.querySelector("a[href]"); if (a) location.href = a.href; } });
+  }
+
+  // ---------- Wissensstand: pro Welt Fortschritt, Quiz-Trefferquote, schwache Fragen ----------
+  function wissen(box){
+    if (!box) return;
+    const s = load(), R = repGet(), base = (document.querySelector('script[src*="lern.js"]')?.getAttribute("src") || "lern.js").replace(/lern\.js.*$/, "");
+    let weakest = null;
+    const rows = CHAPTERS.map(([ic, name, , ids], i) => {
+      const fertig = ids.filter(id => done(s, id)).length;
+      let ok = 0, tot = 0; ids.forEach(id => { if (s[id] && s[id].total){ ok += s[id].quiz || 0; tot += s[id].total; } });
+      const schwach = Object.values(R).filter(r => ids.includes(r.id) && r.b === 0).length;
+      const quote = tot ? Math.round(100 * ok / tot) : null, score = tot ? quote - 10 * schwach : 999;
+      if (tot && (!weakest || score < weakest.score)) weakest = {score, id: (Object.values(R).find(r => ids.includes(r.id) && r.b === 0) || {}).id || ids.find(id => done(s, id)), name};
+      const pct = Math.round(100 * fertig / ids.length);
+      return `<div class="ws"><div class="wsh"><span>${ic} <b>${name}</b></span><span class="muted sm">${fertig}/${ids.length}</span></div><div class="wsb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small class="muted">${quote === null ? t("Noch kein Quiz gemacht", "No quiz done yet") : `${t("Quiz richtig", "Quiz correct")}: <b>${quote} %</b>`}${schwach ? ` · ${t("Wackelige Fragen", "Shaky questions")}: <b>${schwach}</b>` : ""}</small></div>`;
+    });
+    const tip = weakest && weakest.id && TITLES[weakest.id] ? `<p class="sm" style="margin:10px 0 0">💡 ${t("Am meisten bringt dir gerade", "What helps you most right now")}: <a href="${base}${TITLES[weakest.id][1]}">${TITLES[weakest.id][0]}</a> (${weakest.name})</p>` : `<p class="muted sm" style="margin:10px 0 0">${t("Mach ein paar Quizze, dann zeige ich dir hier, wo du am meisten dazulernst.", "Do a few quizzes, then I'll show you where you can learn the most.")}</p>`;
+    box.innerHTML = rows.join("") + tip;
+  }
+
+  return {LANG, EN, t, suche, wissen, cur, setLang, DATA, DSTAND, height, heightF, PRICE: {USD: 64800, EUR: 58800}, api, sfx, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
 })();
 // Offline-Betrieb und „Zum Startbildschirm hinzufügen“: Service Worker der ganzen Seite anmelden
 try { const me = document.currentScript && document.currentScript.src; if (me && "serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href))
