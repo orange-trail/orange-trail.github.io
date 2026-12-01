@@ -26,8 +26,9 @@ const Lern = (() => {
   document.documentElement.lang = LANG;
   if (EN){
     const j = document.getElementById("i18n"), d = j ? JSON.parse(j.textContent) : {};
-    document.querySelectorAll("[data-i]").forEach(el => { const k = el.dataset.i; if (d[k] != null) el.innerHTML = d[k];
+    const ap = () => document.querySelectorAll("[data-i]").forEach(el => { if (el.__i) return; el.__i = 1; const k = el.dataset.i; if (d[k] != null) el.innerHTML = d[k];
       ["aria-label", "title", "placeholder", "alt", "value"].forEach(a => { if (d[k + "@" + a] != null) el.setAttribute(a, d[k + "@" + a]); }); if (d[k + "@value"] != null) el.value = d[k + "@value"]; });
+    ap(); document.addEventListener("DOMContentLoaded", ap); // auch Elemente, die nach lern.js im HTML stehen
     if (d._title) document.title = d._title;
     // Seite noch nicht übersetzt: kurzer Hinweis oben
     if (!j) document.addEventListener("DOMContentLoaded", () => { const tp = document.querySelector(".top"); if (!tp || document.querySelector(".enonly")) return;
@@ -60,7 +61,7 @@ const Lern = (() => {
   if (!DATA){ const f0 = window.fetch.bind(window); window.fetch = (u, o) => typeof u === "string" && u.startsWith("satsland-offline:") ? Promise.reject(new TypeError("Festwert-Modus")) : f0(u, o); }
   // Festwerte ehrlich kennzeichnen: „Live“ wird zu „Stand …“
   document.addEventListener("DOMContentLoaded", () => new MutationObserver(ms => ms.forEach(m => { const e = m.target.nodeType === 1 ? m.target : m.target.parentElement;
-    if (e && e.classList && e.classList.contains("mode") && e.textContent === "Live" && !usedLive){ e.textContent = "Stand " + DSTAND; e.classList.remove("live"); e.classList.add("stand"); } }))
+    if (e && e.classList && e.classList.contains("mode") && e.textContent === "Live" && !usedLive){ e.textContent = t("Stand ", "as of ") + (EN ? DSTAND.replace(/^(\d+)\.(\d+)\.(\d+)$/, (_, d, m, y) => `${+d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]} ${y}`) : DSTAND); e.classList.remove("live"); e.classList.add("stand"); } }))
     .observe(document.body, {subtree: true, childList: true, characterData: true}));
   // Empfohlene Reihenfolge für Einsteiger: [id, Titel, Pfad]
   // Kapitel für Einsteiger: [Symbol, Titel, Kurzbeschreibung, Welten in Reihenfolge]

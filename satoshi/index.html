@@ -106,7 +106,7 @@ const C = [[Lern.t("🇬🇧 Britisches Englisch", "🇬🇧 British English"), 
   [Lern.t("⌨️ Zwei Leerzeichen", "⌨️ Two spaces"), Lern.t("Nach einem Punkt tippte Satoshi oft zwei Leerzeichen. Das lernte man früher an der Schreibmaschine, typisch für ältere Menschen.", "After a full stop Satoshi often typed two spaces. People used to learn that on the typewriter, typical of older people.")],
   [Lern.t("👋 Der Abschied", "👋 The farewell"), Lern.t("Letzter Forumsbeitrag im Dezember 2010. Im April 2011 schreibt Satoshi einem Entwickler: „Ich habe mich anderen Dingen zugewandt.“ Danach: Stille.", "Last forum post in December 2010. In April 2011 Satoshi writes to a developer: “I've moved on to other things.” After that: silence.")],
   [Lern.t("🧠 Profi-Wissen", "🧠 Expert knowledge"), Lern.t("Satoshi kannte Kryptografie, Wirtschaft und Programmierung, und zitierte im Whitepaper die Arbeit anderer Cypherpunks.", "Satoshi knew cryptography, economics and programming, and cited the work of other cypherpunks in the whitepaper.")]];
-$("clues").innerHTML = C.map(([t, d], i) => `<button type="button" class="clue" aria-expanded="false" style="--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg"><b>${t}</b><span class="h">antippen</span><span class="d">${d}</span></button>`).join("");
+$("clues").innerHTML = C.map(([t, d], i) => `<button type="button" class="clue" aria-expanded="false" style="--r:${[-2, 1.5, -1, 2, -1.5, 1][i]}deg"><b>${t}</b><span class="h">${Lern.t("antippen", "tap")}</span><span class="d">${d}</span></button>`).join("");
 $("clues").addEventListener("click", e => { const b = e.target.closest(".clue"); if (b) b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"); });
 
 // Verdächtige: [Emoji, Name, Kurz, Dafür, Dagegen, Auflösung, widerlegt?]
