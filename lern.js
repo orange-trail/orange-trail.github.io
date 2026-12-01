@@ -90,7 +90,7 @@ const Lern = (() => {
   const proOpen = k => !!bossWon()[k] || window.__devAll;
   function proGate(id){ const k = proOf(id); if (k < 0 || proOpen(k) || done(load(), id)) return;
     const g = document.createElement("div"); g.className = "progate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true");
-    g.innerHTML = `<div class="pgc"><div class="pga">${art("pk_plankton")}</div><h2>🔒 Profi-Pfad</h2><p>Diese Vertiefung gehört zu <b>Welt ${k + 1}</b> und wird frei, sobald du ${seen(k) ? "<b>" + BOSSES[k][1] + "</b>" : "den Boss dieser Welt"} besiegt hast.</p><a class="btn" href="../">Zum Lernpfad →</a></div>`;
+    g.innerHTML = `<div class="pgc"><div class="pga">${art("pk_plankton")}</div><h2>🔒 ${t("Profi-Pfad", "Pro path")}</h2><p>${t(`Diese Vertiefung gehört zu <b>Welt ${k + 1}</b> und wird frei, sobald du ${seen(k) ? "<b>" + BOSSES[k][1] + "</b>" : "den Boss dieser Welt"} besiegt hast.`, `This deep dive belongs to <b>World ${k + 1}</b> and unlocks once you have defeated ${seen(k) ? "<b>" + BOSSES[k][1] + "</b>" : "this world's boss"}.`)}</p><a class="btn" href="../">${t("Zum Lernpfad →", "To the learning path →")}</a></div>`;
     document.body.appendChild(g); document.documentElement.style.overflow = "hidden"; }
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll(".xref a[href]").forEach(a => { const id = (a.getAttribute("href").match(/([a-z0-9]+)\/?$/) || [])[1], k = id ? proOf(id) : -1;
     if (k < 0 || proOpen(k) || done(load(), id)) return; const sp = document.createElement("span"); sp.className = "xlock"; sp.textContent = a.textContent + " 🔒"; sp.title = `Frei nach dem Boss von Welt ${k + 1}`; a.replaceWith(sp);
@@ -121,7 +121,7 @@ const Lern = (() => {
         const i = +b.dataset.i;
         d.querySelectorAll("button").forEach(x => { x.classList.remove("ok", "no"); if (+x.dataset.i === ok) x.classList.add("ok"); });
         if (i !== ok) b.classList.add("no");
-        const w = d.querySelector(".why"); w.hidden = false; w.textContent = (i === ok ? "Richtig! " : "Nicht ganz. ") + why;
+        const w = d.querySelector(".why"); w.hidden = false; w.textContent = (i === ok ? t("Richtig! ", "Right! ") : t("Nicht ganz. ", "Not quite. ")) + why;
         sfx(i === ok ? "ok" : "no");
         if (!(qi in answered)){ answered[qi] = i === ok; say(i === ok ? pickOne(PRAISE) : pickOne(OOPS), 3500); repAdd(id, qi, QUIZ[qi], i === ok); }
         if (Object.keys(answered).length === QUIZ.length && !finished){ finished = true; finish(); }
@@ -133,7 +133,7 @@ const Lern = (() => {
       const right = Object.values(answered).filter(Boolean).length, s = load(), before = level(count(s)), first = !done(s, id);
       s[id] = Object.assign({}, s[id], {quiz: Math.max(right, (s[id] && s[id].quiz) || 0), total: QUIZ.length}); save(s);
       const after = level(count(s));
-      res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${right} von ${QUIZ.length} richtig. ${done(load(), id) ? "✓ Dieses Level ist in deinem Lernpfad abgehakt." : "Ab 1 richtigen Antwort ist das Level abgehakt."}`;
+      res.hidden = false; res.textContent = `${"⭐".repeat(right)}${"☆".repeat(QUIZ.length - right)}  ${t(`${right} von ${QUIZ.length} richtig.`, `${right} of ${QUIZ.length} correct.`)} ${done(load(), id) ? t("✓ Dieses Level ist in deinem Lernpfad abgehakt.", "✓ This level is ticked off in your learning path.") : t("Ab 1 richtigen Antwort ist das Level abgehakt.", "With 1 correct answer the level is ticked off.")}`;
       if (new Date().getHours() < 4){ const tt = tget(); tt.owl = 1; tset(tt); }
       badge(); renderNext(id, root); titles(); if (first && done(load(), id) && typeof bvCount !== "undefined") bvCount.quiz(id, right, QUIZ.length);
       setTimeout(() => lvDone(right, QUIZ.length, first, after.name !== before.name ? after : null, after), 700);
@@ -894,14 +894,15 @@ const Lern = (() => {
   // ---------- Level geschafft: Sterne und großer Weiter-Knopf ----------
   function lvDone(right, total, first, rankUp, L){
     const st = Math.round(right/total*3), nx = document.querySelector("#next a"), nb = document.querySelector("#next b");
-    const fail = !right, msg = fail ? "Lies die Erklärungen unter den Fragen und versuch es gleich nochmal. Ab 1 richtigen Antwort ist das Level abgehakt." : st === 3 ? "Perfekt, alles richtig!" : st === 2 ? "Stark! Lies die eine Erklärung nochmal, dann sitzt alles." : "Geschafft! Wiederhole das Quiz für mehr Sterne.";
-    const o = document.createElement("div"); o.className = "lvdone"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Level geschafft");
-    o.innerHTML = `<div class="ldb"><small>${fail ? "Noch nicht geschafft" : first ? "Level geschafft!" : "Quiz wiederholt"}</small><div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "on" : ""}" style="animation-delay:${.25 + i*.28}s">★</span>`).join("")}</div>
-      <b class="sc">${right} von ${total} richtig</b><p>${msg}</p>${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
-        const t = rankUp ? (rankUp.art === "whale" ? "<b>Planki ist ein Buckelwal!</b> Danke, dass du ihn bis hierher gebracht hast." : `<b>Planki ist gewachsen!</b> Jetzt: ${rankUp.ico} ${rankUp.name}.`)
-          : fail ? "Planki glaubt an dich. Gleich nochmal!" : nx2 ? `Noch ${nx2[0] - L.n} Level, dann wird Planki ${/^(Garnele|Krabbe)$/.test(nx2[2]) ? "zur" : "zum"} ${nx2[1]} ${nx2[2]}.` : "Planki ist schon ein Buckelwal. Stark!";
-        return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art("pk_" + L.art)}</span><p>${t}<small>${L.n} von ${PATH.length} Level geschafft</small></p></div>`; })()}
-      <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 Quiz nochmal</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">Weiter: ${nb ? nb.textContent : "nächstes Level"} →</a>` : ""}<button class="btn ghost" type="button" data-stay>Hier bleiben</button></div></div>`;
+    const fail = !right, msg = fail ? t("Lies die Erklärungen unter den Fragen und versuch es gleich nochmal. Ab 1 richtigen Antwort ist das Level abgehakt.", "Read the explanations under the questions and try again right away. With 1 correct answer the level is ticked off.") : st === 3 ? t("Perfekt, alles richtig!", "Perfect, all correct!") : st === 2 ? t("Stark! Lies die eine Erklärung nochmal, dann sitzt alles.", "Strong! Read that one explanation again and you've got it all.") : t("Geschafft! Wiederhole das Quiz für mehr Sterne.", "Done! Repeat the quiz for more stars.");
+    const o = document.createElement("div"); o.className = "lvdone"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", t("Level geschafft", "Level done"));
+    o.innerHTML = `<div class="ldb"><small>${fail ? t("Noch nicht geschafft", "Not done yet") : first ? t("Level geschafft!", "Level done!") : t("Quiz wiederholt", "Quiz repeated")}</small><div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "on" : ""}" style="animation-delay:${.25 + i*.28}s">★</span>`).join("")}</div>
+      <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
+        const RN = {Plankton: "plankton", Garnele: "shrimp", Krabbe: "crab", Fisch: "fish", Delfin: "dolphin", Hai: "shark", Wal: "whale", Buckelwal: "humpback whale"}, rn = n => EN ? RN[n] || n : n;
+        const tx = rankUp ? (rankUp.art === "whale" ? t("<b>Planki ist ein Buckelwal!</b> Danke, dass du ihn bis hierher gebracht hast.", "<b>Planki is a humpback whale!</b> Thank you for bringing him this far.") : t(`<b>Planki ist gewachsen!</b> Jetzt: ${rankUp.ico} ${rankUp.name}.`, `<b>Planki has grown!</b> Now: ${rankUp.ico} ${rn(rankUp.name)}.`))
+          : fail ? t("Planki glaubt an dich. Gleich nochmal!", "Planki believes in you. Try again!") : nx2 ? t(`Noch ${nx2[0] - L.n} Level, dann wird Planki ${/^(Garnele|Krabbe)$/.test(nx2[2]) ? "zur" : "zum"} ${nx2[1]} ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""}, then Planki becomes a ${nx2[1]} ${rn(nx2[2])}.`) : t("Planki ist schon ein Buckelwal. Stark!", "Planki is already a humpback whale. Strong!");
+        return `<div class="pk${rankUp ? " up" : ""}"><span class="pka">${art("pk_" + L.art)}</span><p>${tx}<small>${t(`${L.n} von ${PATH.length} Level geschafft`, `${L.n} of ${PATH.length} levels done`)}</small></p></div>`; })()}
+      <div class="acts">${st < 3 ? `<button class="btn${fail ? "" : " ghost"}" type="button" data-again>🔄 ${t("Quiz nochmal", "Quiz again")}</button>` : ""}${nx && !fail ? `<a class="btn" href="${nx.getAttribute("href")}">${t("Weiter", "Next")}: ${nb ? nb.textContent : t("nächstes Level", "next level")} →</a>` : ""}<button class="btn ghost" type="button" data-stay>${t("Hier bleiben", "Stay here")}</button></div></div>`;
     document.body.appendChild(o);
     const close = () => o.remove(), again = o.querySelector("[data-again]");
     o.querySelector("[data-stay]").onclick = close; if (again) again.onclick = () => { location.hash = "quiz"; location.reload(); }; o.onclick = e => { if (e.target === o) close(); }; const esc = e => { if (e.key === "Escape"){ close(); removeEventListener("keydown", esc); } }; addEventListener("keydown", esc);
@@ -913,7 +914,7 @@ const Lern = (() => {
   // Level-Anzeige im Kopf jeder Seite
   function badge(){
     const L = level(count(load())), el = document.querySelector(".lvl") || document.createElement("a");
-    el.className = "lvl"; el.href = here ? "../" : "#pth"; el.title = "Dein Rang: mehr Level schaffen, um aufzusteigen";
+    el.className = "lvl"; el.href = here ? "../" : "#pth"; el.title = t("Dein Rang: mehr Level schaffen, um aufzusteigen", "Your rank: complete more levels to rise");
     el.innerHTML = `<span class="li">${art("pk_" + L.art)}</span><span><b>${L.name}</b><small>${L.n} von ${PATH.length} Level</small></span><i><u style="width:${L.n/PATH.length*100}%"></u></i>`;
     if (!el.parentNode){ const top = document.querySelector(".top"), back = document.querySelector(".wrap > .back");
       if (top) top.insertBefore(el, top.children[1] || null); else if (back) back.after(el); }

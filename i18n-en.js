@@ -695,6 +695,7 @@ window.BV_EN = {
 "Bis 1971": "Until 1971",
 "Das Duell beginnt!": "The duel begins!",
 "Deutschland 1923": "Germany 1923",
+"Deutschland 1923, Simbabwe, Venezuela: Wenn Geld in Monaten verdampft.": "Germany 1923, Zimbabwe, Venezuela: when money evaporates within months.",
 "Drei Experimente": "Three experiments",
 "Echter Zufall": "True randomness",
 "Ehrlich, ohne Panik": "Honest, no panic",
