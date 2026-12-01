@@ -47,6 +47,7 @@
 .digit{display:none;margin-top:10px;font:800 14px var(--f-body);color:var(--bull)} .lock.done .digit{display:block}
 .digit b{display:inline-grid;place-items:center;width:28px;height:32px;margin-left:6px;border-radius:7px;background:#0d1230;color:#ffc94d;font:900 18px var(--f-num)}
 .cert{display:none;margin-top:16px;text-align:center} .cert.on{display:block;animation:p-pop .6s}
+.cname{display:block;max-width:420px;margin:0 auto 12px;text-align:left;font-size:14px;color:var(--muted)} .cname small{opacity:.8} .cname input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:inherit;font-weight:700;font-size:16px}
 .cert canvas{width:min(100%,420px);height:auto;border-radius:12px;box-shadow:0 18px 40px -16px #000}
 .tin{width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:700 16px var(--f-body);box-sizing:border-box} .tin:focus{outline:none;border-color:var(--gold)} .lock.done .tin{display:none}
 .hres b.ok{color:var(--bull)} .hres b.no{color:#ff7a7a}
@@ -65,7 +66,7 @@
 @media (max-width:520px){ .chain{grid-template-columns:1fr 1fr} .lock h3{font-size:16px} .lock h3>span:first-child{flex-basis:100%} }
 @media (prefers-reduced-motion:reduce){ .vault .door,.dial{transition:none} }
 </style>
-<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=9"><\/script>')}}catch(e){}</script>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=10"><\/script>')}}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -93,7 +94,7 @@
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button data-i="k10" class="btn ghost" id="dL" type="button" aria-label="Nach links drehen">⟲ Links</button><button data-i="k11" class="btn ghost" id="dR" type="button" aria-label="Nach rechts drehen">⟳ Rechts</button><button data-i="k12" class="btn" id="dOk" type="button">🔐 Einrasten</button></div>
       <p data-i="k13" class="muted" style="font-size:13px;text-align:center;margin:10px 0 0">Wie bei echten Tresoren: abwechselnd drehen. Erste Ziffer <b>rechts</b>, zweite <b>links</b>, dritte <b>rechts</b>, vierte <b>links</b>. Ein Fehler, und alles springt zurück.</p>
     </div>
-    <div class="cert" id="cert"><canvas data-i="k38" id="cv" width="1080" height="1080" aria-label="Deine Urkunde"></canvas>
+    <div class="cert" id="cert"><label class="cname"><span data-i="k41">✍️ Dein Name auf der Urkunde <small>(optional, wird nirgends gespeichert)</small></span><input data-i="k42" id="cn" maxlength="28" autocomplete="off" spellcheck="false" placeholder="z. B. Alex"></label><canvas data-i="k38" id="cv" width="1080" height="1080" aria-label="Deine Urkunde"></canvas>
       <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-i="k14" class="btn" id="dl" type="button">⬇ Urkunde speichern</button><button data-i="k15" class="btn ghost" id="sh" type="button" hidden>Teilen</button></div>
       <section data-spende="kurz" style="margin-top:14px;text-align:left"></section></div>
   </section>
@@ -124,8 +125,8 @@
   <p data-i="k37" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
 </div>
 
-<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Vault<\/span>", "k4": "The finale: <b>Satoshi's vault<\/b>. Four locks test what you've learned on your voyage. Every lock you crack reveals a digit. At the end you set the code yourself on the dial, like on a real safe.", "k5": "Still locked", "k6": "The vault only opens once you've defeated the <b>final boss<\/b> on Treasure Island.", "k7": "To the map", "k8": "The code", "k9": "🔒 4 locks to go", "k10": "⟲ Left", "k10@aria-label": "Turn left", "k11": "⟳ Right", "k11@aria-label": "Turn right", "k12": "🔐 Lock in", "k13": "Like with real safes: turn alternately. First digit <b>right<\/b>, second <b>left<\/b>, third <b>right<\/b>, fourth <b>left<\/b>. One mistake and everything jumps back.", "k14": "⬇ Save certificate", "k15": "Share", "k16": "The four locks", "k17": "🔑 1 · The fingerprint", "k18": "open", "k19": "Satoshi secured the first lock with a SHA-256 fingerprint. We're looking for the <b>food<\/b> that was bought for 10,000 bitcoin in 2010. Type the word; your device really calculates along with every letter.", "k20": "Digit found:<b>7<\/b>", "k21": "⛓️ 2 · The forger", "k22": "open", "k23": "Every block stores the fingerprint of its predecessor. A forger changed an amount. Compare each block's <b>own<\/b> fingerprint with the one the <b>next<\/b> block stored. Which block is forged?", "k24": "<b>Exposed!<\/b> Now the forger wants to make his block valid. Show how much work that is: re-mine the block until its fingerprint starts with <b>000<\/b>.", "k25": "⛏ Re-mine", "k26": "Digit found:<b>6<\/b>", "k27": "✂️ 3 · The halvings", "k28": "open", "k29": "The third lock is a timeline. Tap the reward per block in the <b>right order<\/b>, from 2009 until today. One wrong tap and the lock jumps back.", "k30": "Digit found:<b>1<\/b>", "k31": "📰 4 · The secret message", "k32": "open", "k33": "The very first block contains a newspaper headline: “Chancellor on brink of second ______ for banks.” The missing word is stored in the block as <b>hex code<\/b>. Decode it with the table.", "k34": "Digit found:<b>4<\/b>", "k35": "Sources", "k36": "All fingerprints are calculated with real SHA-256 directly in your browser. Halving: Bitcoin rules (reward 3.125 BTC since April 2024). Genesis block: coinbase message of block 0. The certificate is created only on your device.", "k37": "Entertainment and learning, not investment advice.", "k38@aria-label": "Your certificate", "k39@aria-label": "Word for lock 1", "k39@placeholder": "Type the word …", "k40@aria-label": "Word for lock 4", "k40@placeholder": "Decoded word …", "_title": "The Vault · Bitcoin Voyage", "_desc": "Das Finale von Bitcoin Voyage: Vier Schlösser aus allem, was du gelernt hast. Knack den Tresor und hol dir deine Urkunde."}</script>
-<script src="../lern.js?v=154"></script>
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "The <span class=\"btc\">Vault<\/span>", "k4": "The finale: <b>Satoshi's vault<\/b>. Four locks test what you've learned on your voyage. Every lock you crack reveals a digit. At the end you set the code yourself on the dial, like on a real safe.", "k5": "Still locked", "k6": "The vault only opens once you've defeated the <b>final boss<\/b> on Treasure Island.", "k7": "To the map", "k8": "The code", "k9": "🔒 4 locks to go", "k10": "⟲ Left", "k10@aria-label": "Turn left", "k11": "⟳ Right", "k11@aria-label": "Turn right", "k12": "🔐 Lock in", "k13": "Like with real safes: turn alternately. First digit <b>right<\/b>, second <b>left<\/b>, third <b>right<\/b>, fourth <b>left<\/b>. One mistake and everything jumps back.", "k14": "⬇ Save certificate", "k15": "Share", "k16": "The four locks", "k17": "🔑 1 · The fingerprint", "k18": "open", "k19": "Satoshi secured the first lock with a SHA-256 fingerprint. We're looking for the <b>food<\/b> that was bought for 10,000 bitcoin in 2010. Type the word; your device really calculates along with every letter.", "k20": "Digit found:<b>7<\/b>", "k21": "⛓️ 2 · The forger", "k22": "open", "k23": "Every block stores the fingerprint of its predecessor. A forger changed an amount. Compare each block's <b>own<\/b> fingerprint with the one the <b>next<\/b> block stored. Which block is forged?", "k24": "<b>Exposed!<\/b> Now the forger wants to make his block valid. Show how much work that is: re-mine the block until its fingerprint starts with <b>000<\/b>.", "k25": "⛏ Re-mine", "k26": "Digit found:<b>6<\/b>", "k27": "✂️ 3 · The halvings", "k28": "open", "k29": "The third lock is a timeline. Tap the reward per block in the <b>right order<\/b>, from 2009 until today. One wrong tap and the lock jumps back.", "k30": "Digit found:<b>1<\/b>", "k31": "📰 4 · The secret message", "k32": "open", "k33": "The very first block contains a newspaper headline: “Chancellor on brink of second ______ for banks.” The missing word is stored in the block as <b>hex code<\/b>. Decode it with the table.", "k34": "Digit found:<b>4<\/b>", "k35": "Sources", "k36": "All fingerprints are calculated with real SHA-256 directly in your browser. Halving: Bitcoin rules (reward 3.125 BTC since April 2024). Genesis block: coinbase message of block 0. The certificate is created only on your device.", "k37": "Entertainment and learning, not investment advice.", "k38@aria-label": "Your certificate", "k39@aria-label": "Word for lock 1", "k39@placeholder": "Type the word …", "k41": "✍️ Your name on the certificate <small>(optional, never stored anywhere)<\/small>", "k42@placeholder": "e.g. Alex", "k40@aria-label": "Word for lock 4", "k40@placeholder": "Decoded word …", "_title": "The Vault · Bitcoin Voyage", "_desc": "Das Finale von Bitcoin Voyage: Vier Schlösser aus allem, was du gelernt hast. Knack den Tresor und hol dir deine Urkunde."}</script>
+<script src="../lern.js?v=155"></script>
 <script>
 /* =====================================================================
    DER TRESOR – Abschluss-Rätsel von Bitcoin Voyage
@@ -211,12 +212,15 @@ function cert(){
   g.strokeStyle = "#ffc94d"; g.lineWidth = 14; g.strokeRect(40, 40, S - 80, S - 80); g.lineWidth = 3; g.strokeRect(66, 66, S - 132, S - 132);
   const t = (x, y, size, col, w = 900) => { g.font = `${w} ${size}px "Arial Black", Arial, sans-serif`; g.fillStyle = col; g.textAlign = "center"; g.fillText(x, S/2, y); };
   t("BITCOIN VOYAGE", 170, 44, "#f7931a"); t(Lern.t("URKUNDE", "CERTIFICATE"), 270, 92, "#ffd36b");
-  t(Lern.t("Tresor geknackt", "Vault cracked"), 380, 54, "#ffffff");
-  t(Lern.t("Alle Level, alle Bosse, der Endboss", "All levels, all bosses, the final boss"), 470, 36, "#dfe3ff", 700); t(Lern.t("und das letzte Rätsel.", "and the last puzzle."), 520, 36, "#dfe3ff", 700);
-  t(Lern.t("Rang: ", "Rank: ") + (lv && lv.name ? lv.name : Lern.t("Buckelwal", "Humpback whale")), 640, 50, "#ffc94d");
-  t("Code 7 · 6 · 1 · 4", 740, 34, "#9aa2d6", 700);
-  t(new Date().toLocaleDateString(Lern.EN ? "en-GB" : "de-DE", {day: "numeric", month: "long", year: "numeric"}), 880, 32, "#9aa2d6", 700);
-  t("₿", 990, 60, "#f7931a");
+  const who = ($("cn") ? $("cn").value : "").replace(/\s+/g, " ").trim();
+  const fit = (x, y, size, col) => { let z = size; g.font = `900 ${z}px "Arial Black", Arial, sans-serif`; while (z > 30 && g.measureText(x).width > S - 200){ z -= 2; g.font = `900 ${z}px "Arial Black", Arial, sans-serif`; } t(x, y, z, col); };
+  if (who){ fit(who, 390, 72, "#ffffff"); t(Lern.t("hat den Tresor geknackt", "has cracked the vault"), 460, 40, "#ffffff", 700); }
+  else t(Lern.t("Tresor geknackt", "Vault cracked"), 430, 60, "#ffffff");
+  t(Lern.t("Alle Level, alle Bosse, der Endboss", "All levels, all bosses, the final boss"), 545, 36, "#dfe3ff", 700); t(Lern.t("und das letzte Rätsel.", "and the last puzzle."), 595, 36, "#dfe3ff", 700);
+  t(Lern.t("Rang: ", "Rank: ") + (lv && lv.name ? lv.name : Lern.t("Buckelwal", "Humpback whale")), 705, 50, "#ffc94d");
+  t(new Date().toLocaleDateString(Lern.EN ? "en-GB" : "de-DE", {day: "numeric", month: "long", year: "numeric"}), 800, 34, "#dfe3ff", 700);
+  t("bitcoinvoyage.de", 905, 38, "#f7931a");
+  t(Lern.t("Lernspiel · kein anerkannter Abschluss", "Learning game · not an accredited qualification"), 975, 24, "#9aa2d6", 700);
 }
 function opened(anim){
   st.open = 1; save(); $("dstat").textContent = Lern.t("✓ Geöffnet", "✓ Opened"); $("dctl").hidden = true;
@@ -230,6 +234,7 @@ $("dR").onclick = () => turn(1); $("dL").onclick = () => turn(-1);
 $("dOk").onclick = () => { if (+CODE[dstep] === pos && dir === NEED[dstep]){ dstep++; Lern.sfx("ok"); if (dstep === 4) return opened(true); dir = 0; dial(); }
   else { Lern.sfx("no"); const v = $("vault"); v.classList.remove("alarm"); void v.offsetWidth; v.classList.add("alarm"); $("dhint").textContent = Lern.t("⚠️ Falsch! Das Schloss springt zurück.", "⚠️ Wrong! The lock jumps back."); dstep = 0; dir = 0; setTimeout(() => dial(), 1300); } };
 if (st.open) opened(false);
+$("cn").addEventListener("input", () => cert());
 $("dl").onclick = () => { const a = document.createElement("a"); a.download = "bitcoin-voyage-urkunde.png"; a.href = $("cv").toDataURL("image/png"); a.click(); };
 if (navigator.canShare){ $("sh").hidden = false; $("sh").onclick = () => $("cv").toBlob(async b => { const f = new File([b], "bitcoin-voyage-urkunde.png", {type: "image/png"}); try { if (navigator.canShare({files: [f]})) await navigator.share({files: [f], text: Lern.t("Ich habe den Tresor von Bitcoin Voyage geknackt! 🏆", "I cracked the Bitcoin Voyage vault! 🏆")}); } catch(e){} }); }
 })();

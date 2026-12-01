@@ -642,11 +642,10 @@ const Lern = (() => {
         A.insertAdjacentHTML("beforeend", `<div class="mirr"><b>„Du hast dein altes Ich besiegt.“</b><span>${lv.ico} ${lv.name} · ${count(s)} Level · 6 Bosse</span></div>`); }
       if (win){ if (!fin){ im.classList.remove("idle"); im.classList.add("down", "ko-" + img); A.classList.add("won"); say2(KO[img] || "Neiiin … besiegt!"); if (img === "squid") A.insertAdjacentHTML("beforeend", '<i class="ink"></i>'); if (img === "siren") im.style.setProperty("--hk", 1); } const w = bossWon(); if (!w[k] && typeof bvCount !== "undefined") bvCount.boss(k); w[k] = perf ? "perfect" : (w[k] === "perfect" ? "perfect" : true); try { localStorage.setItem(BK, JSON.stringify(w)); } catch(e){} setTimeout(confetti, 500); if (fin) toast("🪞 Dein Spiegelbild ist besiegt! Die goldene Karte gehört dir."); titles(); }
       else { re(im, "laugh"); say2(pickOne(MISS)); }
-      box.innerHTML = `<div class="end"><b>${win ? (fin ? "🪞 Das bist jetzt du." : "🏆 Boss besiegt!") : fin ? "😴 Dein Spiegelbild bleibt noch" : "💀 Der Boss gewinnt diesmal"}</b><p class="muted">${win ? fin ? (perf ? "Ohne einen Fehler! ✨ Die goldene Karte gehört dir, dazu deine Urkunde." : "Die goldene Karte liegt jetzt in deinem Album. Hol dir jetzt deine Urkunde.") : (perf ? "Ohne einen Fehler! ✨ Du bekommst die Glanz-Bosskarte." : `Die Boss-Karte liegt in deinem Album. Du hattest ${LIVES - lives} Fehler (auch „Zeit um“ zählt). Schaffst du den Kampf ganz ohne Fehler, wird sie zur ✨ Glanzkarte.`) : "Lies die Erklärungen in den Leveln nochmal und versuch es erneut."}</p>
-        ${win && fin ? '<label class="muted sm" style="display:block;margin-top:8px">Name für die Urkunde (bleibt auf deinem Gerät)<input id="shN" maxlength="28" autocomplete="off" style="display:block;width:100%;margin-top:4px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:inherit;font:inherit"></label>' : ""}
-        <div class="acts" style="justify-content:center;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${win ? `<button class="btn" type="button" data-a="share">📤 ${fin ? "Urkunde" : "Teilen"}</button>` : '<button class="btn" type="button" data-a="again">↺ Nochmal</button>'}<button class="btn ghost" type="button" data-a="close">Schließen</button></div></div>`;
+      box.innerHTML = `<div class="end"><b>${win ? (fin ? "🪞 Das bist jetzt du." : "🏆 Boss besiegt!") : fin ? "😴 Dein Spiegelbild bleibt noch" : "💀 Der Boss gewinnt diesmal"}</b><p class="muted">${win ? fin ? (perf ? "Ohne einen Fehler! ✨ Die goldene Karte gehört dir. Jetzt wartet nur noch der Tresor, dort gibt es deine Urkunde." : "Die goldene Karte liegt jetzt in deinem Album. Jetzt wartet nur noch der Tresor, dort gibt es deine Urkunde.") : (perf ? "Ohne einen Fehler! ✨ Du bekommst die Glanz-Bosskarte." : `Die Boss-Karte liegt in deinem Album. Du hattest ${LIVES - lives} Fehler (auch „Zeit um“ zählt). Schaffst du den Kampf ganz ohne Fehler, wird sie zur ✨ Glanzkarte.`) : "Lies die Erklärungen in den Leveln nochmal und versuch es erneut."}</p>
+        <div class="acts" style="justify-content:center;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${win ? `<button class="btn" type="button" data-a="share">📤 Teilen</button>${fin ? `<a class="btn ghost" href="${BASE}tresor/">🗝️ ${t("Zum Tresor", "To the vault")}</a>` : ""}` : '<button class="btn" type="button" data-a="again">↺ Nochmal</button>'}<button class="btn ghost" type="button" data-a="close">Schließen</button></div></div>`;
       box.querySelector(".end").onclick = e => { const a = e.target.closest("button"); if (!a) return;
-        if (a.dataset.a === "share"){ const n = box.querySelector("#shN"); shareCard(k, perf, n ? n.value.trim() : ""); return; }
+        if (a.dataset.a === "share"){ shareCard(k, perf); return; }
         close(); if (a.dataset.a === "again") boss(k); else if (win) location.reload(); };
     }
     hud();
@@ -656,22 +655,22 @@ const Lern = (() => {
       setTimeout(ask, first ? 2300 : 1200); }
   }
   // Teilen-Karte nach Bosssieg bzw. Urkunde nach dem Endboss (Bild, nur auf dem Gerät erzeugt)
-  function shareCard(k, perfect, who){
+  function shareCard(k, perfect){
     const fin = k === "f", [img0, name] = fin ? FINAL : BOSSES[k], img = fin ? "mirror" : img0, s = load(), lv = level(count(s)), S = 1080;
     const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d");
     const bg = g.createLinearGradient(0, 0, 0, S); bg.addColorStop(0, fin ? "#3a2a08" : "#1d2463"); bg.addColorStop(1, "#0b0f2a"); g.fillStyle = bg; g.fillRect(0, 0, S, S);
     g.strokeStyle = fin ? "#ffc94d" : "#f7931a"; g.lineWidth = 14; g.strokeRect(40, 40, S - 80, S - 80); g.lineWidth = 3; g.strokeRect(66, 66, S - 132, S - 132);
     const txt = (t, y, size, col, w = 900) => { g.font = `${w} ${size}px "Arial Black", Arial, sans-serif`; g.fillStyle = col; g.textAlign = "center"; g.fillText(t, S/2, y); };
     const im = new Image(); im.onload = () => {
-      if (fin){ txt("URKUNDE", 190, 92, "#ffc94d"); txt("Bitcoin Voyage durchgespielt", 260, 46, "#ffffff", 700); if (who) txt(who, 400, 70, "#ffffff");
-        g.drawImage(im, S/2 - 170, who ? 450 : 330, 340, 340); txt("Alle 6 Welten · alle Bosse · Spiegelbild besiegt", who ? 860 : 760, 34, "#dfe3ff", 700); }
-      else { txt(perfect ? "✨ BOSS BESIEGT – OHNE FEHLER" : "🏆 BOSS BESIEGT", 180, 52, "#ffc94d"); g.drawImage(im, S/2 - 210, 230, 420, 420);
-        txt(name, 740, 64, "#ffffff"); txt(`Welt ${k + 1} · ${CHAPTERS[k][0]} ${CHAPTERS[k][1]}`, 810, 38, "#dfe3ff", 700); }
-      txt(`${lv.ico} Rang: ${lv.name} · ${count(s)} von ${PATH.length} Level`, 930, 34, "#9aa2d6", 700);
+      if (fin){ txt(t("👑 ENDBOSS BESIEGT", "👑 FINAL BOSS DEFEATED"), 190, 64, "#ffc94d"); txt(t("Mein Spiegelbild ist geschlagen", "My mirror image is beaten"), 260, 44, "#ffffff", 700);
+        g.drawImage(im, S/2 - 190, 320, 380, 380); txt(t("Alle 6 Welten · alle Bosse", "All 6 worlds · all bosses"), 790, 36, "#dfe3ff", 700); }
+      else { txt(perfect ? t("✨ BOSS BESIEGT – OHNE FEHLER", "✨ BOSS DEFEATED – FLAWLESS") : t("🏆 BOSS BESIEGT", "🏆 BOSS DEFEATED"), 180, 52, "#ffc94d"); g.drawImage(im, S/2 - 210, 230, 420, 420);
+        txt(name, 740, 64, "#ffffff"); txt(`${t("Welt", "World")} ${k + 1} · ${CHAPTERS[k][0]} ${CHAPTERS[k][1]}`, 810, 38, "#dfe3ff", 700); }
+      txt(`${lv.ico} ${t("Rang", "Rank")}: ${lv.name} · ${count(s)} ${t("von", "of")} ${PATH.length} ${t("Level", "levels")}`, 930, 34, "#9aa2d6", 700);
       txt("bitcoinvoyage.de", 990, 34, fin ? "#ffc94d" : "#f7931a");
       c.toBlob(async b => { if (!b) return; const f = new File([b], fin ? "bitcoin-voyage-urkunde.png" : `satsland-boss-${k + 1}.png`, {type: "image/png"});
-        try { if (navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], text: fin ? "Ich habe Bitcoin Voyage durchgespielt! 👑" : `Boss besiegt: ${name} 🏆`}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
-        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast("📥 Bild gespeichert"); }, "image/png"); };
+        try { if (navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], text: fin ? t("Endboss besiegt in Bitcoin Voyage! 👑", "Final boss defeated in Bitcoin Voyage! 👑") : `${t("Boss besiegt", "Boss defeated")}: ${name} 🏆`}); return; } } catch(e){ if (e && e.name === "AbortError") return; }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast(t("📥 Bild gespeichert", "📥 Image saved")); }, "image/png"); };
     im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">${ART[img]}</svg>`);
   }
   function finalCard(){ const won = bossWon().f;
