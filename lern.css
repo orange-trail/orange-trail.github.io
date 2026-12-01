@@ -126,10 +126,10 @@ h1 span.btc{background:linear-gradient(90deg,#ffb347,#f7931a 40%,#ffd36b 60%,#f7
 .guide{position:fixed;right:12px;bottom:12px;z-index:40;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 .guide .gs{pointer-events:auto;width:64px;height:64px;padding:4px;border-radius:50%;border:3px solid #0d1230;background:radial-gradient(circle at 35% 30%,#ffd36b,#f7931a);box-shadow:3px 3px 0 #0d1230;cursor:pointer;animation:gIn .6s cubic-bezier(.3,1.5,.5,1) both;transition:transform .15s}
 .guide .gs:hover{transform:translateY(-3px) rotate(-4deg)} .guide .gs svg{display:block}
-.guide .gb{pointer-events:auto;position:relative;max-width:min(260px,calc(100vw - 110px));padding:10px 26px 10px 12px;border-radius:14px;background:#fff;color:#0d1230;border:3px solid #0d1230;box-shadow:3px 3px 0 #0d1230;font:700 14px/1.35 var(--f-body);margin-bottom:34px;opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:opacity .25s,transform .25s;visibility:hidden}
+.guide .gb{pointer-events:auto;position:relative;max-width:min(260px,calc(100vw - 110px));padding:10px 34px 10px 12px;border-radius:14px;background:#fff;color:#0d1230;border:3px solid #0d1230;box-shadow:3px 3px 0 #0d1230;font:700 14px/1.35 var(--f-body);margin-bottom:34px;opacity:0;transform:translateY(8px) scale(.9);transform-origin:bottom right;transition:opacity .25s,transform .25s;visibility:hidden}
 .guide .gb::after{content:"";position:absolute;right:-12px;bottom:10px;border:8px solid transparent;border-left:12px solid #0d1230}
 .guide.talk .gb{opacity:1;transform:none;visibility:visible}
-.guide .gx{position:absolute;top:2px;right:4px;border:0;background:none;font:900 16px var(--f-body);color:#0d1230;cursor:pointer;line-height:1}
+.guide .gx{position:absolute;top:0;right:0;width:36px;height:36px;display:grid;place-items:center;border:0;background:none;font:900 18px var(--f-body);color:#0d1230;cursor:pointer;line-height:1}
 @keyframes gIn{from{transform:translateY(90px) rotate(20deg)}}
 @media (max-width:520px){ .guide .gs{width:52px;height:52px} .guide .gb{font-size:13px} .tcard .tart{width:52px;height:52px} .tcard{padding:8px 4px 6px} }
 /* Sammelkarten im Comic-Stil */

@@ -309,7 +309,7 @@ const Lern = (() => {
     ["Wie lange dauert eine Difficulty-Periode ungefähr?", ["2 Wochen", "2 Minuten", "2 Jahre"], 0, "2.016 Blöcke à 10 Minuten."]
   ];
   if (X.daily) X.daily.forEach((d, i) => { DAILY[i][0] = d[0]; DAILY[i][1] = d[1]; DAILY[i][3] = d[2]; });
-  const DK = "satsland-daily", ymd = d => d.toLocaleDateString("sv-SE"), today = () => ymd(new Date());
+  const DK = "satsland-daily", ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), today = () => ymd(new Date());
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return ymd(d); };
   function streak(){ let d = {}; try { d = JSON.parse(localStorage.getItem(DK)) || {}; } catch(e){}
     if (d.last !== today() && d.last !== yesterday()) d.streak = 0; return d; }
@@ -404,7 +404,7 @@ const Lern = (() => {
     let off = false; try { off = localStorage.getItem(GK) === "1"; } catch(e){}
     if (off || !(here in TIPS) && here) return;
     const g = document.createElement("div"); g.className = "guide";
-    g.innerHTML = `<div class="gb"><span></span><button type="button" class="gx" aria-label="Sprechblase schließen">×</button></div><button type="button" class="gs" aria-label="Planki fragen">${art("pk_" + level(count(load())).art)}</button>`;
+    g.innerHTML = `<div class="gb"><span></span><button type="button" class="gx" aria-label="${t("Sprechblase schließen", "Close speech bubble")}">×</button></div><button type="button" class="gs" aria-label="${t("Planki fragen", "Ask Planki")}">${art("pk_" + level(count(load())).art)}</button>`;
     document.body.appendChild(g);
     const tip = () => !here && !count(load()) ? "Willkommen! Ich bin Planki, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los." : TIPS[here] || TIPS[""];
     g.querySelector(".gs").onclick = () => say(tip());
@@ -591,7 +591,7 @@ const Lern = (() => {
     let i = 0, hp = HP, lives = LIVES, t = 0, timer = 0, lock = false, combo = 0, miss = 0, gone = false;
     const mixQ = a => [...a].sort(() => Math.random() - .5), order = fin ? [...mixQ(MYTHS.flatMap(w => mixQ(w).slice(0, 2))), FINALM] : mixQ(Q).slice(0, 5);
     bg.innerHTML = `<div class="boss" role="dialog" aria-label="Boss-Kampf gegen ${name}" style="--c1:${c1};--c2:${c2}">
-      <div class="bt"><span class="bnum">${fin ? "ENDBOSS" : "BOSS " + (k + 1)}</span><b class="bname">${first ? "???" : name}</b><button class="bx" type="button" aria-label="Schließen">×</button></div>
+      <div class="bt"><span class="bnum">${fin ? "ENDBOSS" : "BOSS " + (k + 1)}</span><b class="bname">${first ? "???" : name}</b><button class="bx" type="button" aria-label="${t("Schließen", "Close")}">×</button></div>
       <div class="arena"><div class="rays"></div>
         <div class="bhp">${fin ? '<b class="zw">ZWEIFEL</b>' : ""}<div class="hp"><i class="gh"></i><i class="cur"></i></div><small>${"<s></s>".repeat(HP)}</small></div>
         <div class="bubble${first ? " hid" : ""}">${taunt}</div><div class="bimg idle${first ? " bshd" : ""}">${art(img)}</div><div class="floor"></div>
@@ -953,7 +953,8 @@ const Lern = (() => {
     if (calm || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); countUp(e.target); } }), {rootMargin: "0px 0px -6% 0px"});
     const vh = innerHeight;   // was beim Start schon sichtbar ist, steht sofort da; nur Weiter-unten-Inhalte gleiten beim Scrollen herein
-    document.querySelectorAll(".wrap > .card, .learn > div, a.w").forEach((el, i) => { if (el.getBoundingClientRect().top < vh * .92) return; el.classList.add("rv"); el.style.setProperty("--d", (i % 4)*70 + "ms"); io.observe(el); });
+    const els = [...document.querySelectorAll(".wrap > .card, .learn > div, a.w")], tops = els.map(el => el.getBoundingClientRect().top);   // erst alles messen, dann schreiben (kein Layout-Flackern)
+    els.forEach((el, i) => { if (tops[i] < vh * .92) return; el.classList.add("rv"); el.style.setProperty("--d", (i % 4)*70 + "ms"); io.observe(el); });
     setTimeout(() => document.querySelectorAll(".rv").forEach(el => el.classList.add("in")), 5000);   // Sicherheitsnetz
   }
   const seg = location.pathname.split("/").filter(Boolean), last = seg[seg.length - 1], here = PATH.some(([id]) => id === last) || proOf(last) >= 0 ? last : "";
@@ -1063,13 +1064,13 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
       rs.forEach((r, j) => { const sec = r.closest("section, .card") || document.body, mates = rs.filter((o, i) => i !== j && sec.contains(o));
         if (ctx && !mates.length) return;   // Regler in anderen Abschnitten beeinflussen sich nicht
         rs.forEach((o, i) => i !== j && set(o, ctx && mates.includes(o) ? o[ctx] : v0[i]));
-        const st = +r.step || 1, n = Math.max(1, Math.min(ctx ? 24 : 60, Math.round((r.max - r.min)/st)));
+        const st = +r.step || 1, n = Math.max(1, Math.min(ctx ? 10 : 24, Math.round((r.max - r.min)/st)));
         for (let k = 0; k <= n; k++){ set(r, +r.min + (r.max - r.min)*k/n); see(); } set(r, v0[j]); }); }
       rs.forEach((r, i) => set(r, v0[i])); } catch(e){}
     window.__sweep = 0;
     hs.forEach((h, i) => h.style.minHeight = mh[i] + "px"); vs.forEach((v, i) => { v.style.minWidth = Math.ceil(mw[i]) + "px"; v.dataset.tick = 1; });
   }
-  addEventListener("load", () => setTimeout(hold, 60));
+  addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || (f => f()))(hold, {timeout: 1500}), 60));
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(hold, 250); });
 })();
 
