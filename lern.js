@@ -1138,7 +1138,7 @@ addEventListener("DOMContentLoaded", () => {
     if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
     a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">' + t("Partnerlink · Werbung", "Partner link · Ad") + '</small>'); any = true; });
   const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]');
-  if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und unsere Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and our assessment doesn't depend on it."));
+  if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and my assessment doesn't depend on it."));
 });
 
 // Einheitliche Comic-Symbole: Emoji werden auf jedem Gerät durch dieselben Zeichnungen ersetzt (eigene Dateien in /e/, nichts Fremdes)
