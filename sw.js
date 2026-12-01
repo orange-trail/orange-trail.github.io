@@ -1,8 +1,8 @@
 // Satsea: Offline-Betrieb und Installierbarkeit.
 // Seiten: zuerst das Netz (frisch), bei langsamem oder fehlendem Netz die zuletzt gespeicherte Version.
-const CACHE = "satsland-v278";
+const CACHE = "satsland-v279";
 const PAGES = ["./ableitung/", "./adressen/", "./bahnhof/", "./besitzer/", "./betrug/", "./blockbau/", "./blockchain/", "./cantillon/", "./datenschutz/", "./doppelt/", "./eigenschaften/", "./einrichten/", "./entropie/", "./fomo/", "./geld/", "./geldgeschichte/", "./geldschoepfung/", "./geschichte/", "./goldstandard/", "./halving/", "./hashing/", "./hebel/", "./hyperinflation/", "./impressum/", "./inflation/", "./kaufen/", "./knappheit/", "./konsens/", "./krimis/", "./kritik/", "./krypto/", "./kurven/", "./lexikon/", "./lightning/", "./lnnetz/", "./merkle/", "./mining/", "./mythen/", "./nodes/", "./offline/", "./privatsphaere/", "./psycho/", "./quanten/", "./reise/", "./risiken/", "./satoshi/", "./schluessel/", "./script/", "./seed/", "./senden/", "./sha256/", "./signaturen/", "./sparplan/", "./start/", "./tresor/", "./ueber/", "./utxo/", "./vorlaeufer/", "./wallets/", "./wert/", "./whitepaper/", "./zyklen/"];   // alle Level-Seiten: nach dem ersten Besuch im Hintergrund gespeichert
-const CORE = ["./", "./index.html", "./404.html", "./lern.js?v=144", "./lern.css?v=89", "./i18n-en.js?v=7", "./suche.js?v=1", "./bitlib.js?v=24", "./icon-192.png", "./icon-512.png", "./icon.svg", "./manifest.webmanifest"];
+const CORE = ["./", "./index.html", "./404.html", "./lern.js?v=145", "./lern.css?v=89", "./i18n-en.js?v=8", "./suche.js?v=1", "./bitlib.js?v=24", "./icon-192.png", "./icon-512.png", "./icon.svg", "./manifest.webmanifest"];
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))));
