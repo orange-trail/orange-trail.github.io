@@ -1300,3 +1300,13 @@ const bvCount = (function(){
     boss(k){ send("boss/" + (k === "f" ? "finale" : W[k] || k), k === "f" ? "Endboss besiegt" : `Boss besiegt: Welt ${+k + 1}`, true); }
   };
 })();
+
+// 13. Rechtliches: Impressum und Datenschutz auf jeder Seite mit einem Klick erreichbar
+(() => {
+  const me = document.currentScript, base = me && me.src ? me.src.replace(/lern\.js.*$/, "") : "/";
+  const add = () => { if (document.querySelector('a[href*="impressum/"]')) return;
+    const EN = typeof Lern !== "undefined" && Lern.EN, p = document.createElement("p"); p.className = "legal";
+    p.innerHTML = `<a href="${base}impressum/">${EN ? "Legal notice" : "Impressum"}</a> · <a href="${base}datenschutz/">${EN ? "Privacy" : "Datenschutz"}</a> · <a href="${base}ueber/">${EN ? "About" : "Über"}</a>`;
+    (document.querySelector("main, .wrap") || document.body).appendChild(p); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", add) : add();
+})();
