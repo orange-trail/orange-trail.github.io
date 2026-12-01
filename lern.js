@@ -725,6 +725,7 @@ const Lern = (() => {
         tn = after;   // im Rest weitersuchen
       }
     });
+    document.addEventListener("keydown", e => { const pop = document.querySelector(".glpop"); if (e.key === "Escape" && pop){ const ow = pop.__btn; pop.remove(); if (ow) ow.focus(); } });   // Esc schließt die Begriffs-Erklärung
     document.addEventListener("click", e => {
       const b = e.target.closest(".gl"), pop = document.querySelector(".glpop");
       if (pop && !e.target.closest(".glpop")) pop.remove();
@@ -732,7 +733,7 @@ const Lern = (() => {
       tcount("words"); titles();
       const [t, , d, w] = GLOSSAR[+b.dataset.g], p = document.createElement("div"), r = b.getBoundingClientRect();
       p.className = "glpop"; p.innerHTML = `<b>📖 ${t}</b><span>${d}</span>${w && w !== here && (() => { const ids = PATH.map(x => x[0]), hi = ids.indexOf(here), wi = ids.indexOf(w); return hi < 0 || wi < 0 || wi < hi; })() ? `<a href="${BASE}${w}/">${EN ? "More →" : "Mehr dazu →"}</a>` : ""}<a href="${BASE}lexikon/" class="all">${EN ? "All terms" : "Alle Begriffe"}</a>`;
-      document.body.appendChild(p);
+      p.__btn = b; document.body.appendChild(p);
       const x = Math.min(Math.max(8, r.left + scrollX - 20), document.documentElement.clientWidth - p.offsetWidth - 8);
       p.style.left = x + "px"; p.style.top = (r.bottom + scrollY + 8) + "px";
     });

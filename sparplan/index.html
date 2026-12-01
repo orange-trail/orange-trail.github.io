@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0b0f2a">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../lern.css?v=91">
+<link rel="stylesheet" href="../lern.css?v=93">
 <style>
 /* Lernwelt "Sparplan": nur seitenspezifische Teile, der Rest kommt aus lern.css */
 .ctl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -81,7 +81,7 @@ svg.ch{width:100%;height:220px;display:block}
 </div>
 
 <script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Savings<\/span> plan", "k4": "The same amount every month, whether the price is high or low. What would have come of it, and how bumpy was the road?", "k5": "Your savings plan in the past", "k6": "💵 Amounts in US dollars, because that's what bitcoin is traded in worldwide.", "k7": "Amount per month", "k8": "Start in January", "k9": "Paid in", "k10": "Worth today (approx.)", "k11": "Collected", "k12": "Lowest point", "k13": "<i style=\"background:#f7931a\"><\/i>Value of the savings plan", "k14": "<i style=\"background:#9aa2d6\"><\/i>Paid in", "k15": "Remember this", "k16": "No timing needed", "k17": "With a savings plan you buy <b>sometimes expensively, sometimes cheaply<\/b>. You don't have to catch the perfect moment.", "k18": "Dry spells", "k19": "A savings plan can also be <b>in the red for a long time<\/b>. Whoever stops or sells then locks in losses.", "k20": "Past ≠ future", "k21": "The numbers show what <b>would have happened<\/b>. Nobody knows whether it will continue.", "k22": "Only what you can spare", "k23": "Only save money you <b>won't need for a long time<\/b>, and watch out for low fees when buying.", "k24": "Test yourself: 3 questions", "k25": "Sources", "k26": "Approximate bitcoin prices in US dollars from rounded monthly values (smoothed between data points), current price as of 15 Nov 2026, rounded. Without fees, spread and taxes. Results are approximations. <b>Past returns are not a forecast.<\/b>", "k27": "Entertainment and learning, not investment advice. Past performance is no indication of the future.", "k28@aria-label": "Next", "_title": "Savings Plan · Bitcoin Voyage", "_desc": "Lernwelt: Was wäre aus einem monatlichen Bitcoin-Sparplan geworden? Mit ungefährer Kurshistorie, inklusive der Durststrecken."}</script>
-<script src="../lern.js?v=151"></script>
+<script src="../lern.js?v=152"></script>
 <script>
 /* =====================================================================
    SPARPLAN – Lernwelt von Bitcoin Voyage
@@ -143,7 +143,7 @@ update();
 
 
 const QUIZ = [
-  [Lern.t("Was ist der größte Vorteil eines Sparplans?", "What's the biggest advantage of a savings plan?"), [Lern.t("Er garantiert am Ende einen Gewinn", "It guarantees a profit in the end"), Lern.t("Man muss nicht den perfekten Kaufzeitpunkt treffen", "You don't have to hit the perfect time to buy"), Lern.t("Gewinne daraus sind immer steuerfrei", "Profits from it are always tax-free")], 1, Lern.t("Man kauft regelmäßig, mal teuer, mal günstig. Das nimmt den Druck, den richtigen Moment zu erwischen. Gewinn ist damit nicht garantiert.", "You buy regularly, sometimes expensively, sometimes cheaply. That takes away the pressure of catching the right moment. A profit isn't guaranteed, though.")],
+  [Lern.t("Was ist der größte Vorteil eines Sparplans?", "What's the biggest advantage of a savings plan?"), [Lern.t("Er garantiert am Ende einen Gewinn", "It guarantees a profit in the end"), Lern.t("Man muss nicht den perfekten Kaufzeitpunkt treffen", "You don't have to hit the perfect time to buy"), Lern.t("Man kauft dabei immer zum Tiefstkurs", "You always buy at the lowest price")], 1, Lern.t("Man kauft regelmäßig, mal teuer, mal günstig. Das nimmt den Druck, den richtigen Moment zu erwischen. Gewinn ist damit nicht garantiert.", "You buy regularly, sometimes expensively, sometimes cheaply. That takes away the pressure of catching the right moment. A profit isn't guaranteed, though.")],
   [Lern.t("Dein Sparplan liegt seit einem Jahr 40 % im Minus. Was zeigt die Vergangenheit?", "Your savings plan has been 40 % in the red for a year. What does the past show?"), [Lern.t("Solche Phasen gab es oft", "There have often been phases like this"), Lern.t("Das passiert nie", "That never happens"), Lern.t("Dann ist alles verloren", "Then everything is lost")], 0, Lern.t("Bitcoin hatte mehrere lange Minus-Phasen, etwa 2018 und 2022. Wer durchhielt, kam in der Vergangenheit wieder heraus. Eine Garantie für die Zukunft ist das nicht.", "Bitcoin has had several long phases in the red, for example 2018 and 2022. Those who held on came out of them in the past. That's no guarantee for the future.")],
   [Lern.t("Welches Geld gehört in einen Bitcoin-Sparplan?", "What money belongs in a bitcoin savings plan?"), [Lern.t("Der Notgroschen für Reparaturen", "The emergency fund for repairs"), Lern.t("Geld, das du lange nicht brauchst", "Money you won't need for a long time"), Lern.t("Ein Kredit mit niedrigen Zinsen", "A loan with low interest")], 1, Lern.t("Nur Geld, auf das du jahrelang verzichten kannst. Sonst musst du womöglich genau im Minus verkaufen.", "Only money you can do without for years. Otherwise you may have to sell exactly when you're in the red.")],
 ];

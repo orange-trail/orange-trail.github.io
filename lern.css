@@ -225,7 +225,7 @@ svg.line path{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:900
 .sync .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .sync .msg2{margin:8px 0 0;font-size:14px}
 /* Lexikon: antippbare Begriffe und Erklär-Blase */
 .glw{white-space:nowrap} .gl{all:unset;cursor:help;color:inherit;font-weight:inherit;border-bottom:2px dotted rgba(255,201,77,.75);transition:background .15s}
-.gl:hover,.gl:focus-visible{background:rgba(255,201,77,.15);border-radius:3px}
+.gl:hover,.gl:focus-visible{background:rgba(255,201,77,.15);border-radius:3px} .gl:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .glpop{position:absolute;z-index:70;width:min(300px,calc(100vw - 16px));padding:12px 14px;border-radius:14px;background:#fff;color:#0d1230;border:3px solid #0d1230;box-shadow:4px 4px 0 #0d1230;font:15px/1.45 var(--f-body);animation:rin .2s}
 .glpop b{display:block;font:900 16px var(--f-display);margin-bottom:4px} .glpop span{display:block}
 .glpop a{display:inline-block;margin:8px 12px 0 0;font-weight:800;color:#b86e00} .glpop a.all{color:#5a5f80;font-weight:600}
@@ -506,3 +506,5 @@ img.em{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;margi
 .sphint{min-height:1.4em;margin:8px 0 0;font-size:14px}
 .sphook{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22);font-size:14px}
 .splegal{font-size:12.5px;margin:10px 0 0} .splater{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0;margin-left:6px}
+/* Sehr schmale Bildschirme bzw. große Schrift/Zoom: Kopfzeile darf umbrechen, Knopftexte auch */
+@media (max-width:340px){.top{flex-wrap:wrap;row-gap:8px}.tright{flex-wrap:wrap;justify-content:flex-end;row-gap:6px;margin-left:auto}.btn{white-space:normal;height:auto;min-height:44px;text-align:center}}
