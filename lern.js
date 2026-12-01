@@ -141,8 +141,14 @@ const Lern = (() => {
     }
   }
   // "Weiter mit …"-Karte am Seitenende
+  // Kurzweg „Sicher starten“: 5 Level für Einsteiger, die bald kaufen wollen (Weiter-Knopf folgt dem Kurzweg)
+  const KURZ = ["betrug", "wallets", "seed", "einrichten", "kaufen"], KZ = "bv-kurzweg";
+  const kurzOn = () => { try { localStorage.setItem(KZ, "1"); } catch(e){} }, kurzActive = () => { try { return localStorage.getItem(KZ) === "1"; } catch(e){ return false; } };
   function renderNext(id, root = ""){
     const el = document.getElementById("next"); if (!el) return;
+    if (kurzActive() && KURZ.includes(id)){ const s = load(), i = KURZ.indexOf(id), nx = KURZ.slice(i + 1).concat(KURZ.slice(0, i)).find(w => !done(s, w));
+      if (nx){ el.innerHTML = `<span class="muted">${t(`🛡️ Kurzweg · Schritt ${KURZ.indexOf(nx) + 1} von ${KURZ.length}`, `🛡️ Shortcut · step ${KURZ.indexOf(nx) + 1} of ${KURZ.length}`)}</span><b>${TITLES[nx][0]}</b><a href="${root}${TITLES[nx][1]}">${t("Los geht's →", "Let's go →")}</a>`; return; }
+      if (done(s, id)){ el.innerHTML = `<span class="muted">${t("🛡️ Kurzweg geschafft!", "🛡️ Shortcut done!")}</span><b>${t("Die 5 goldenen Regeln zum Mitnehmen", "The 5 golden rules to take with you")}</b><a href="${root}kurzweg/#rules">${t("Zum Kurzweg →", "To the shortcut →")}</a>`; return; } }
     const pk = proOf(id);
     if (pk >= 0){ const s = load(), L = PRO[pk], nx = L.slice(L.indexOf(id) + 1).concat(L.slice(0, L.indexOf(id))).find(w => !done(s, w));
       el.innerHTML = nx ? `<span class="muted">🔬 Profi-Pfad, weiter mit</span><b>${TITLES[nx][0]}</b><a href="${root}${TITLES[nx][1]}">Los geht's →</a>`
@@ -1026,7 +1032,7 @@ const Lern = (() => {
     box.innerHTML = rows.join("") + tip;
   }
 
-  return {LANG, EN, t, suche, wissen, cur, setLang, DATA, DSTAND, height, heightF, PRICE: {USD: 64800, EUR: 58800}, api, sfx, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
+  return {LANG, EN, t, suche, wissen, KURZ, kurzOn, kurzActive, cur, setLang, DATA, DSTAND, height, heightF, PRICE: {USD: 64800, EUR: 58800}, api, sfx, review, repDue, shareCard, calm, calmToggle, PRO, proOf, TITLES, syncExport, syncImport, TITLES_LIST, titles, finalCard, GLOSSAR, nextStep, PATH, CHAPTERS, ART, art, BOSSES, boss, bossWon, bossCard, seen, bossName, bossArt, CARD, daily, streak, say, GK, chapterOf, LEVELS, level, count, load, done, visit, quiz, renderNext, nextAfter, sha256, confetti, toast};
 })();
 // Offline-Betrieb und „Zum Startbildschirm hinzufügen“: Service Worker der ganzen Seite anmelden
 try { const me = document.currentScript && document.currentScript.src; if (me && "serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href))

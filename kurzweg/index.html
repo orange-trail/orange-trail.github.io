@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sicher starten · Bitcoin Voyage</title>
+<meta name="description" content="Der Kurzweg für Einsteiger: in 5 Leveln Bitcoin sicher kaufen und selbst aufbewahren. Mit den 5 goldenen Regeln zum Ausdrucken.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sicher starten · Bitcoin Voyage">
+<meta property="og:description" content="Der Kurzweg für Einsteiger: in 5 Leveln Bitcoin sicher kaufen und selbst aufbewahren. Mit den 5 goldenen Regeln zum Ausdrucken.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og.png?v=2">
+<meta property="og:url" content="https://bitcoinvoyage.de/kurzweg/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=89">
+<style>
+/* Kurzweg "Sicher starten": Schritte + goldene Regeln (druckbar) */
+.kw{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.kw a{display:grid;grid-template-columns:auto 52px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none}
+.kw a:hover{border-color:rgba(255,201,77,.6)} .kw a.done{border-color:rgba(52,217,130,.5)} .kw a.nx{border-color:var(--gold);background:rgba(247,147,26,.12)}
+.kw .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 15px var(--f-num);background:#323a7a} .kw a.done .n{background:#178a4c} .kw a.nx .n{background:#f7931a;color:#2a1400}
+.kw .ic{width:52px;height:52px} .kw b{display:block;font-size:16px} .kw small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:2px}
+.kwp{margin:6px 0 0;font-weight:800;color:var(--gold)} .kwbar{height:8px;border-radius:4px;background:#0a0d26;margin-top:8px;overflow:hidden} .kwbar i{display:block;height:100%;background:linear-gradient(90deg,#f7931a,#ffc94d);border-radius:4px}
+.gr{list-style:none;counter-reset:gr;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.gr li{counter-increment:gr;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:rgba(255,201,77,.07);border:1px solid rgba(255,201,77,.35)}
+.gr li::before{content:counter(gr);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:900 18px var(--f-num);background:#ffc94d;color:#2a1400}
+.gr b{display:block;font-size:16px;margin-bottom:2px} .gr span{color:var(--muted);font-size:14.5px;line-height:1.5}
+@media print{body *{visibility:hidden} #rules,#rules *{visibility:visible} #rules{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff;border:0;box-shadow:none} #rules .gr li{background:#fff;border:1px solid #999} #rules .gr span{color:#222} #rules .noprint{display:none}}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>document.documentElement.classList.add("boot");try{if(localStorage.getItem("bv-lang")==="en")document.write('<script src="/i18n-en.js?v=9"><\/script>')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1 data-i="k3"><span class="btc">Sicher</span> starten</h1>
+    <p data-i="k4" class="lead">Du willst Bitcoin kaufen und sicher selbst aufbewahren? Diese <b>5 Level</b> sind dein Kurzweg, zusammen etwa eine halbe Stunde. Den ganzen Lernpfad kannst du danach jederzeit spielen.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 data-i="k5" id="h1s">🛡️ Dein Kurzweg</h2>
+    <p class="kwp" id="kwP"></p><div class="kwbar"><i id="kwB" style="width:0"></i></div>
+    <ol class="kw" id="kw"></ol>
+  </section>
+
+  <section class="card" id="rules" aria-labelledby="h2s">
+    <h2 data-i="k6" id="h2s">⭐ Die 5 goldenen Regeln</h2>
+    <p data-i="k7" class="muted" style="margin:0">Zum Merken, Ausdrucken oder als Screenshot. Wer sie befolgt, umgeht die meisten Verluste.</p>
+    <ol class="gr">
+      <li><div><b data-i="k8">Deine Wörter gehören nur dir</b><span data-i="k9">Niemand Seriöses fragt danach: kein Support, keine Bank, keine Behörde. Nie abtippen, nie fotografieren.</span></div></li>
+      <li><div><b data-i="k10">Erst testen, dann mehr</b><span data-i="k11">Bei jeder neuen Adresse oder Wallet zuerst einen kleinen Betrag schicken.</span></div></li>
+      <li><div><b data-i="k12">Das Gerät hat recht</b><span data-i="k13">Adresse und Betrag immer auf dem Display der Hardware-Wallet prüfen, nicht nur am Bildschirm.</span></div></li>
+      <li><div><b data-i="k14">Nur beim Original kaufen</b><span data-i="k15">Hardware-Wallets direkt beim Hersteller, Apps nur über die offizielle Website. Keine Links aus E-Mails oder Anzeigen.</span></div></li>
+      <li><div><b data-i="k16">Nur Geld, das du entbehren kannst</b><span data-i="k17">Der Kurs schwankt stark. Kein Kredit, kein Hebel, kein Geld, das du bald brauchst.</span></div></li>
+    </ol>
+    <div class="row noprint" style="margin-top:12px"><button data-i="k18" class="btn ghost" type="button" id="prt">🖨️ Drucken</button></div>
+  </section>
+
+  <section data-i="k19" class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🗺️ <b data-i="k20">Lieber alles von Anfang an?</b> <a data-i="k21" href="../">Zum ganzen Lernpfad</a> · <a data-i="k22" href="../start/">Bitcoin in 5 Minuten</a></p></section>
+  <p data-i="k23" class="foot">Lernen und Unterhaltung, keine Anlage- oder Steuerberatung.</p>
+</div>
+<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Safe<\/span> start", "k4": "Want to buy bitcoin and keep it safely yourself? These <b>5 levels<\/b> are your shortcut, about half an hour in total. You can play the full learning path any time afterwards.", "k5": "🛡️ Your shortcut", "k6": "⭐ The 5 golden rules", "k7": "To remember, print or screenshot. Follow them and you avoid most losses.", "k8": "Your words belong only to you", "k9": "Nobody legitimate asks for them: no support, no bank, no authority. Never type them in, never photograph them.", "k10": "Test first, then more", "k11": "With every new address or wallet, send a small amount first.", "k12": "The device is right", "k13": "Always check address and amount on the hardware wallet's display, not just on the screen.", "k14": "Only buy the original", "k15": "Hardware wallets directly from the manufacturer, apps only via the official website. No links from emails or ads.", "k16": "Only money you can spare", "k17": "The price swings a lot. No loans, no leverage, no money you'll need soon.", "k18": "🖨️ Print", "k19@aria-label": "Related", "k20": "Rather start from the beginning?", "k21": "To the full learning path", "k22": "Bitcoin in 5 minutes", "k23": "Learning and entertainment, not investment or tax advice.", "_title": "Safe start · Bitcoin Voyage", "_desc": "The shortcut for beginners: buy bitcoin safely and keep it yourself in 5 levels. With the 5 golden rules to print."}</script>
+<script src="../lern.js?v=148"></script>
+<script>
+/* Kurzweg: 5 Level in sinnvoller Reihenfolge, Fortschritt aus dem Lernpfad */
+(() => {
+  const $ = id => document.getElementById(id), t = Lern.t, s = Lern.load(), K = Lern.KURZ;
+  const WHY = {betrug: t("Erst die Maschen kennen, dann kaufen. Hier passieren die meisten Verluste.", "Know the scams first, then buy. This is where most losses happen."),
+    wallets: t("Welche Wallet passt zu dir? Hardware-Wallets im fairen Vergleich.", "Which wallet suits you? Hardware wallets compared fairly."),
+    seed: t("Deine Wörter sind alles. Üb, sie sicher aufzuschreiben.", "Your words are everything. Practise writing them down safely."),
+    einrichten: t("Das Gerät einrichten, ohne in Fallen zu tappen, mit Checkliste.", "Set up the device without falling into traps, with a checklist."),
+    kaufen: t("Wo kaufen, Gebühren erkennen und sofort in die eigene Wallet.", "Where to buy, spot fees and move straight to your own wallet.")};
+  const dn = K.filter(id => Lern.done(s, id)).length, nx = K.find(id => !Lern.done(s, id));
+  $("kwP").textContent = dn === K.length ? t("🎉 Kurzweg geschafft! Du kennst das Wichtigste.", "🎉 Shortcut done! You know the essentials.") : t(`${dn} von ${K.length} geschafft`, `${dn} of ${K.length} done`);
+  $("kwB").style.width = (dn / K.length * 100) + "%";
+  $("kw").innerHTML = K.map((id, i) => { const ok = Lern.done(s, id); return `<li><a class="${ok ? "done" : id === nx ? "nx" : ""}" href="../${Lern.TITLES[id][1]}"><span class="n">${ok ? "✓" : i + 1}</span><span class="ic" aria-hidden="true">${Lern.art(Lern.CARD[id])}</span><span><b>${Lern.TITLES[id][0]}</b><small>${WHY[id]}</small></span></a></li>`; }).join("");
+  $("kw").addEventListener("click", () => Lern.kurzOn());
+  $("prt").onclick = () => print();
+})();
+</script>
+</body>
+</html>
