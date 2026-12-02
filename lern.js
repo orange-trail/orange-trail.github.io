@@ -1039,6 +1039,7 @@ const Lern = (() => {
 // Offline-Betrieb und „Zum Startbildschirm hinzufügen“: Service Worker der ganzen Seite anmelden
 try { const me = document.currentScript && document.currentScript.src; if (me && "serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href))
   addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", me).href).catch(() => {})); } catch(e){}
+try { if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch(e){}
 // Seitenstart: sobald alle Skripte gelaufen sind, Inhalt in einem Zug einblenden
 document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => document.documentElement.classList.remove("boot")));
 // Sofortige Seitenwechsel: Seiten im Hintergrund vorladen, sobald man einen Link berührt (Chrome, Edge), das nächste Level gleich vorab
