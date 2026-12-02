@@ -167,7 +167,7 @@
   const t = Lern.t, $ = id => document.getElementById(id);
   const Q = {
     dev: [t("Womit nutzt du Bitcoin meistens?", "What do you mostly use bitcoin with?"), [["ios", "📱", "iPhone", ""], ["and", "📲", t("Android-Handy", "Android phone"), ""], ["pc", "💻", "Computer", ""]]],
-    pri: [t("Was ist dir wichtiger?", "What matters more to you?"), [["cheap", "💶", t("Günstig starten", "A cheap start"), t("solide und einfach", "solid and simple")], ["comfy", "✨", t("Bequem bedienen", "Easy to use"), t("Touch-Display und geführte App", "touchscreen and guided app")]]],
+    pri: [t("Wie viel willst du für das Gerät ausgeben?", "How much do you want to spend on the device?"), [["cheap", "💶", t("Um die 80 €", "Around €80"), t("günstig starten, solide und einfach", "cheap start, solid and simple")], ["comfy", "✨", t("Um die 175 €", "Around €175"), t("mehr Komfort: Touch-Display und geführte App", "more comfort: touchscreen and guided app")]]],
     bak: [t("Wo sollen deine Wörter liegen?", "Where should your words be kept?"), [["paper", "📝", t("Auf Papier", "On paper"), t("kostenlos, für den Anfang", "free, for a start")], ["steel", "🔥", t("Feuerfest auf Stahl", "Fireproof on steel"), t("übersteht Feuer und Wasser", "survives fire and water")]]],
     stl: [t("Wie willst du die Wörter festhalten?", "How do you want to record the words?"), [["four", "✂️", t("Erste 4 Buchstaben", "First 4 letters"), t("schlicht und günstig", "plain and cheap")], ["full", "✍️", t("Ganze Wörter", "Full words"), t("leichter lesbar, Kapsel wiederverwendbar", "easier to read, reusable capsule")]]],
     bag: [t("Willst du merken, wenn jemand heimlich an dein Backup geht?", "Do you want to notice if someone secretly touches your backup?"), [["yes", "🔒", t("Ja, sicher ist sicher", "Yes, better safe than sorry"), ""], ["no", "👍", t("Nein, nicht nötig", "No, not needed"), ""]]]
@@ -201,9 +201,9 @@
     it.push(w === "bitbox"
       ? {k: "bitbox", e: "🔐", c: t("Hardware-Wallet", "Hardware wallet"), n: "BitBox02 Nova · Bitcoin-only", pr: t("ca. 175 €", "approx. €175"),
          y: A.dev === "ios" ? t("Weil du ein <b>iPhone</b> nutzt: Die BitBox funktioniert direkt damit.", "Because you use an <b>iPhone</b>: the BitBox works with it directly.")
-                            : t("Weil dir <b>bequeme Bedienung</b> wichtig ist: Touch-Display und eine App, die dich führt.", "Because <b>easy use</b> matters to you: touchscreen and an app that guides you.")}
+                            : t("Für dein <b>Budget um 175 €</b> bekommst du mehr Komfort: Touch-Display und eine App, die dich führt.", "Your <b>budget of around €175</b> gets you more comfort: touchscreen and an app that guides you.")}
       : {k: "trezor", e: "🔐", c: t("Hardware-Wallet", "Hardware wallet"), n: "Trezor Safe 3 · Bitcoin-only", pr: t("ca. 80 €", "approx. €80"),
-         y: t("Weil du <b>günstig starten</b> willst: solides Gerät mit offener Firmware zum kleinen Preis.", "Because you want a <b>cheap start</b>: a solid device with open firmware at a small price.")});
+         y: t("Passt zu deinem <b>Budget um 80 €</b>: solides Gerät mit offener Firmware zum kleinen Preis.", "Fits your <b>budget of around €80</b>: a solid device with open firmware at a small price.")});
     if (A.bak === "paper") it.push({e: "📝", c: "Backup", n: t("Papier-Backup", "Paper backup"),
       y: t("<b>Kostet nichts.</b> Schreib die Wörter sorgfältig ab und prüf sie mit der Backup-Prüfung deines Geräts. Stahl kannst du später nachrüsten.", "<b>Costs nothing.</b> Copy the words carefully and check them with your device's backup check. You can upgrade to steel later."),
       l: ["../seed/", t("Im Seed-Trainer üben →", "Practise in the Seed Trainer →")]});
