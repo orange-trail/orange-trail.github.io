@@ -1133,13 +1133,13 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
 
 // Partnerlinks: hier eintragen, sobald die Programme freigegeben sind. Dann wird automatisch als Werbung gekennzeichnet.
 // PBIS: Ablaufdatum eines Angebots; danach zeigt der Knopf automatisch wieder auf die normale Herstellerseite.
-const PARTNER = {bitbox: "", trezor: "", keep: "", bbsteel: "", bbbags: ""}, PBIS = {trezor: "2028-01-02", keep: "2028-01-02"};
+const PARTNER = {bitbox: "", trezor: "", seedor: "", bbsteel: "", bbbags: ""}, PBIS = {trezor: "2028-01-02"};
 addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
     if (!u || (PBIS[k] && now > new Date(PBIS[k] + "T23:59:59"))) return;
     a.href = u; a.insertAdjacentHTML("afterend", '<small class="muted" style="display:block;text-align:center;font-size:12px">' + t("Partnerlink · Werbung", "Partner link · Ad") + '</small>'); any = true; });
-  const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]');
+  const both = document.querySelector('a[data-hw="bitbox"]') && document.querySelector('a[data-hw="trezor"]') && !document.querySelector('a[data-hw="seedor"]');
   if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and my assessment doesn't depend on it."));
 });
 
@@ -1213,8 +1213,8 @@ addEventListener("DOMContentLoaded", () => {
       home: T("❤️ Gefällt dir Bitcoin Voyage?", "❤️ Enjoying Bitcoin Voyage?"), lightning: T("⚡ Jetzt selbst ausprobieren", "⚡ Try it yourself now")}[v] || "";
     const P = {
       voll: T("Hier gibt es keine Werbebanner, keine Cookies, kein Konto und keine Bezahlschranke. Dahinter steckt kein Konzern, sondern ein einzelner Bitcoiner, der das in seiner Freizeit baut. ", "There are no ad banners, no cookies, no account and no paywall here. Behind it is not a corporation but a single bitcoiner building this in his spare time. ") + prog + T("Wenn dir das etwas wert war, gib etwas zurück.", "If that was worth something to you, give something back."),
-      kurz: prog + T("Bitcoin Voyage bleibt kostenlos und werbefrei. Mit ein paar Sats hilfst du, dass das so bleibt.", "Bitcoin Voyage stays free and ad-free. With a few sats you help keep it that way."),
-      home: prog + T("Bitcoin Voyage bleibt kostenlos, ohne Werbung und ohne Konto. Mit ein paar Sats hilfst du, dass das so bleibt.", "Bitcoin Voyage stays free, without ads and without an account. With a few sats you help keep it that way."),
+      kurz: prog + T("Bitcoin Voyage bleibt kostenlos und ohne Werbebanner. Mit ein paar Sats hilfst du, dass das so bleibt.", "Bitcoin Voyage stays free and without ad banners. With a few sats you help keep it that way."),
+      home: prog + T("Bitcoin Voyage bleibt kostenlos, ohne Werbebanner und ohne Konto. Mit ein paar Sats hilfst du, dass das so bleibt.", "Bitcoin Voyage stays free, without ad banners and without an account. With a few sats you help keep it that way."),
       lightning: T("Du weißt jetzt, wie Lightning funktioniert. Die beste Übung ist eine <b>echte Zahlung</b>: Schick Bitcoin Voyage ein paar Sats, schon 100 reichen, und schau, wie schnell sie ankommen.", "Now you know how Lightning works. The best practice is a <b>real payment</b>: send Bitcoin Voyage a few sats, even 100 is enough, and see how fast they arrive.")}[v] || "";
     const USE = v === "voll" ? `<ul class="spuse"><li>💻 ${T("Domain und Technik", "Domain and hosting")}</li><li>📮 ${T("Geschäftsadresse, damit keine Privatadresse im Netz steht", "A business address, so no private address is online")}</li><li>🧪 ${T("Neue Kapitel und regelmäßige Fakten-Checks", "New chapters and regular fact checks")}</li></ul>` : "";
     const HOOK = v !== "lightning" ? `<p class="sphook">⚡ ${T("Noch nie mit Lightning bezahlt? Das ist die perfekte erste Übung: Die Sats kommen in Sekunden an.", "Never paid with Lightning? This is the perfect first exercise: the sats arrive in seconds.")}</p>` : "";
