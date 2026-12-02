@@ -886,7 +886,7 @@ const Lern = (() => {
   function stand(){ document.querySelectorAll("details.foot:not(.priv) > p:not(.chk)").forEach(p => p.insertAdjacentHTML("beforeend", `<br><span class="muted" style="font-size:12px">${t("Vereinfachungen für Einsteiger sind bewusst gewählt, Details in den Quellen.", "Simplifications for beginners are deliberate; details are in the sources.")}</span>`)); }
   function sndBtn(){
     const top = document.querySelector(".top"); if (!top || top.querySelector(".snd")) return;
-    const lx = top.querySelector('a[href*="lexikon"]'); if (lx && !lx.querySelector(".tx")) lx.innerHTML = lx.innerHTML.replace(/^(\S+)\s+(.+)$/, '$1<span class="tx"> $2</span>');
+    top.querySelectorAll('a[href*="lexikon"],a[href*="ausruestung"]').forEach(lx => { if (lx.querySelector(".tx")) return; const m = lx.textContent.trim().match(/^(\S+)\s+(.+)$/); if (m) lx.setAttribute("aria-label", m[2]); lx.innerHTML = lx.innerHTML.replace(/^(\S+)\s+(.+)$/, '$1<span class="tx"> $2</span>'); });
     const b = document.createElement("button"); b.type = "button"; b.className = "snd";
     const upd = () => { b.textContent = sndOn() ? "🔊" : "🔇"; b.title = sndOn() ? t("Ton & Vibration aus", "Sound & vibration off") : t("Ton & Vibration an", "Sound & vibration on"); b.setAttribute("aria-label", b.title); };
     b.onclick = () => { try { localStorage.setItem(SND, sndOn() ? "0" : "1"); } catch(e){} upd(); sfx("click"); }; upd();
@@ -1133,7 +1133,7 @@ document.addEventListener("DOMContentLoaded", () => { try { if (HTMLScriptElemen
 
 // Partnerlinks: hier eintragen, sobald die Programme freigegeben sind. Dann wird automatisch als Werbung gekennzeichnet.
 // PBIS: Ablaufdatum eines Angebots; danach zeigt der Knopf automatisch wieder auf die normale Herstellerseite.
-const PARTNER = {bitbox: "", trezor: "", keep: ""}, PBIS = {trezor: "2028-01-02", keep: "2028-01-02"};
+const PARTNER = {bitbox: "", trezor: "", keep: "", bbsteel: "", bbbags: ""}, PBIS = {trezor: "2028-01-02", keep: "2028-01-02"};
 addEventListener("DOMContentLoaded", () => {
   let any = false; const now = new Date(), t = Lern.t;
   document.querySelectorAll("a[data-hw]").forEach(a => { const k = a.dataset.hw, u = PARTNER[k];
