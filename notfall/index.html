@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notfall-Plan · Bitcoin Voyage</title>
+<meta name="description" content="Lernwelt: Was passiert mit deinen Bitcoin, wenn dir etwas zustößt? Notfall-Brief zum Ausdrucken, sichere Aufbewahrung, Trainer mit echten Fehlern.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notfall-Plan · Bitcoin Voyage">
+<meta property="og:description" content="Lernwelt: Was passiert mit deinen Bitcoin, wenn dir etwas zustößt? Notfall-Brief zum Ausdrucken, sichere Aufbewahrung, Trainer mit echten Fehlern.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og/notfall.jpg">
+<meta property="og:url" content="https://bitcoinvoyage.de/notfall/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=94">
+<style>
+/* Lernwelt "Notfall-Plan": nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.story{display:grid;gap:8px;margin:12px 0 0} .story p{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:15px;line-height:1.5}
+.story p.end{border-left:4px solid var(--bear);background:rgba(255,92,115,.07)}
+.dil{margin-top:12px} .dil input[type=range]{width:100%;accent-color:#ffc94d;height:28px}
+.dil .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+.dil .pos{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03)} .dil .pos.ok{border-color:rgba(52,217,130,.6);background:rgba(52,217,130,.07)}
+.dil .pos b.t{display:block;font:900 17px var(--f-display);margin-bottom:4px} .dil .pos p{margin:6px 0 0;font-size:14.5px;line-height:1.5}
+.mtr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:700}
+.mtr .bar{height:10px;border-radius:5px;background:#323a7a;overflow:hidden} .mtr .bar i{display:block;height:100%;border-radius:5px;transition:width .35s}
+.hck{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hck label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:2px solid var(--line);font-size:14.5px;line-height:1.45;cursor:pointer}
+.hck input{width:20px;height:20px;margin:1px 0 0;accent-color:#34d982;flex:none} .hck label:has(input:checked){border-color:rgba(52,217,130,.55)}
+.hck label.bad:has(input:checked){border-color:var(--bear);background:rgba(255,92,115,.08)} .hck .warn{display:block;margin-top:4px;color:#ff8a9a;font-weight:700;font-size:13.5px}
+.brief{margin-top:14px;padding:16px 18px;border-radius:14px;background:#fffdf5;color:#1d1d2b;font-size:14.5px;line-height:1.6}
+.brief h3{margin:0 0 8px;font:900 18px var(--f-display);color:#1d1d2b} .brief p{margin:0 0 8px} .brief .ln{display:inline-block;min-width:160px;border-bottom:1px solid #8a8aa0;margin-left:4px}
+.brief ul{margin:0 0 8px;padding-left:20px} .brief small{display:block;margin-top:10px;color:#55556a}
+.prt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.opt>div{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:6px}
+.opt b{font-size:15px} .opt span{font-size:13.5px;color:var(--muted);line-height:1.45} .opt .p{color:#7de8ae} .opt .c{color:#ff9aa8}
+.opt>div.no{border-color:rgba(255,92,115,.5)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px} .dots i{width:26px;height:8px;border-radius:4px;background:#323a7a} .dots i.y{background:var(--bull)} .dots i.n{background:#ffb04a} .dots i.on{background:var(--gold)}
+.tr{margin-top:10px;border-radius:16px;border:2px solid rgba(255,201,77,.5);background:rgba(255,201,77,.07);padding:14px;animation:fin .35s both}
+.tr small{display:block;font:800 12px var(--f-body);color:var(--gold);letter-spacing:.5px;text-transform:uppercase} .tr b.t{display:block;font:900 19px var(--f-display);margin:2px 0 6px}
+.tr p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.tro{display:grid;gap:8px} .tro button{text-align:left;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.4;cursor:pointer}
+.tro button:hover:not(:disabled){border-color:rgba(255,201,77,.6)} .tro button.y{border-color:var(--bull);background:rgba(52,217,130,.1)} .tro button.n{border-color:var(--bear);background:rgba(255,92,115,.08);opacity:.75} .tro button:disabled{cursor:default}
+.trx{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.5} .trx.y{border-left:4px solid var(--bull)} .trx.n{border-left:4px solid var(--bear)}
+.trn{margin-top:10px;display:flex;justify-content:flex-end}
+.yr{margin:10px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6;color:var(--muted)} .yr b{color:var(--ink)}
+@media (max-width:620px){.opt{grid-template-columns:1fr}}
+@media print{body>*:not(.wrap),.wrap>*:not(#bsec),#bsec>*:not(#brief){display:none!important} html,body,.wrap,#bsec{background:#fff!important;color:#000;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important} #brief{margin:0;font-size:13pt;background:#fff}}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=11"><\/script>')}}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1 data-i="k3"><span class="btc">Notfall</span>-Plan</h1>
+    <p data-i="k4" class="lead">Was passiert mit deinen Bitcoin, wenn dir etwas zustößt? Hier baust du einen Plan, mit dem deine Familie im Ernstfall an alles kommt, <b>ohne dass Diebe es vorher können</b>.</p>
+  </div>
+
+  <!-- 1 · Geschichte -->
+  <section class="card" aria-labelledby="h1s">
+    <h2 data-i="k5" id="h1s">🐋 Die Geschichte vom alten Wal</h2>
+    <div class="story">
+      <p data-i="k6">Der alte Wal hat über Jahre Bitcoin gespart. Sehr vorsichtig: Seine Wörter kannte <b>nur er</b>.</p>
+      <p data-i="k7">Eines Tages taucht er nicht mehr auf. Seine Familie weiß, dass es Bitcoin gibt, aber nicht, <b>wo</b> und <b>wie</b>.</p>
+      <p data-i="k8" class="end">Es gibt keine Bank, die man anrufen kann, und kein „Passwort vergessen“. Ohne Plan sind die Bitcoin <b>für immer verloren</b>.</p>
+    </div>
+  </section>
+
+  <!-- 2 · Dilemma -->
+  <section class="card" aria-labelledby="h2s">
+    <h2 data-i="k9" id="h2s">⚖️ Geheim oder auffindbar?</h2>
+    <p data-i="k10" class="muted" style="margin:0">Je geheimer, desto sicherer vor Dieben, aber desto schwerer für deine Erben. Schieb den Regler und finde die beste Mitte.</p>
+    <div class="dil">
+      <input type="range" id="dl" min="0" max="4" step="1" value="0" aria-labelledby="h2s">
+      <div class="ends"><span data-i="k11">🔒 ganz geheim</span><span data-i="k12">🔓 ganz offen</span></div>
+      <div class="mtr"><span data-i="k13">🦹 Diebstahl-Gefahr</span><span class="bar"><i id="bT"></i></span><span id="vT"></span><span data-i="k14">📉 Verlust-Gefahr</span><span class="bar"><i id="bL"></i></span><span id="vL"></span></div>
+      <div class="pos" id="dPos" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 3 · Notfall-Brief -->
+  <section class="card" id="bsec" aria-labelledby="h3s">
+    <h2 data-i="k15" id="h3s">✉️ Dein Notfall-Brief</h2>
+    <p data-i="k16" class="muted" style="margin:0">Der Brief sagt deiner Vertrauensperson, <b>wo</b> alles ist und <b>was</b> zu tun ist, aber nie die Wörter selbst. Wähle aus, was hinein soll. Die Vorlage entsteht nur in deinem Browser, nichts wird gespeichert oder verschickt.</p>
+    <ul class="hck" id="bk"></ul>
+    <div class="brief" id="brief"></div>
+    <div class="prt"><button class="btn" type="button" id="bPr" data-i="k17">🖨️ Vorlage drucken</button></div>
+  </section>
+
+  <!-- 4 · Aufbewahrung -->
+  <section class="card" aria-labelledby="h4s">
+    <h2 data-i="k18" id="h4s">🗄️ Wo bewahre ich was auf?</h2>
+    <p data-i="k19" class="muted" style="margin:0">Die wichtigste Regel: <b>Brief und Wörter an verschiedenen Orten.</b> Wer nur eines davon findet, kommt nicht an deine Bitcoin.</p>
+    <div class="opt">
+      <div><b data-i="k20">🏦 Bankschließfach</b><span data-i="k21" class="p">+ sicher vor Feuer und Einbruch</span><span data-i="k22" class="c">− Erben brauchen eine Vollmacht oder einen Erbnachweis, das dauert</span></div>
+      <div><b data-i="k23">🤝 Vertrauensperson</b><span data-i="k24" class="p">+ hilft schnell und kennt dich</span><span data-i="k25" class="c">− muss wirklich vertrauenswürdig sein. Gib ihr den Brief, nicht die Wörter.</span></div>
+      <div><b data-i="k26">🏠 Zwei getrennte Orte</b><span data-i="k27" class="p">+ Brief hier, Wörter dort: Ein Dieb braucht beides</span><span data-i="k28" class="c">− beide Orte müssen im Brief beschrieben sein</span></div>
+      <div class="no"><b data-i="k29">📜 Wörter ins Testament</b><span data-i="k30" class="c">− Bei der Testamentseröffnung erfahren die Beteiligten den Inhalt, also auch die Wörter.</span><span data-i="k31" class="p">+ Ins Testament gehört nur, <b>wer</b> erben soll und dass es einen Notfall-Brief gibt.</span></div>
+    </div>
+    <p data-i="k32" class="note" style="margin:12px 0 0">🔬 Für Fortgeschrittene: Mit einem <b>geteilten Backup</b> (Shamir) oder <b>Multisig</b> brauchst du zum Beispiel 2 von 3 Teilen. Dann reicht kein einzelner Fund, und der Verlust eines Teils ist kein Weltuntergang. Mehr im <a href="../wallets/">Wallet-Check</a>.</p>
+  </section>
+
+  <!-- 5 · Trainer -->
+  <section class="card" aria-labelledby="h5s">
+    <h2 data-i="k33" id="h5s">🎮 Notfall-Trainer</h2>
+    <p data-i="k34" class="muted" style="margin:0">Acht Situationen, wie sie wirklich vorkommen. Was passiert, und was wäre besser?</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="tr" id="tr" aria-live="polite"></div>
+  </section>
+
+  <!-- 6 · Merken + Quiz -->
+  <section class="card" aria-labelledby="h6s">
+    <h2 data-i="k35" id="h6s">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b data-i="k36">Wo, nicht was</b><span data-i="k37">Der Brief verrät, <b>wo</b> etwas liegt, nie die Wörter selbst.</span></div>
+      <div><b data-i="k38">Getrennt aufbewahren</b><span data-i="k39">Brief und Wörter an <b>verschiedenen Orten</b>. Ein Fund allein reicht nicht.</span></div>
+      <div><b data-i="k40">Jemand muss Bescheid wissen</b><span data-i="k41">Eine <b>Vertrauensperson</b> weiß, dass es Bitcoin gibt und wo der Brief liegt.</span></div>
+      <div><b data-i="k42">Einmal im Jahr prüfen</b><span data-i="k43">Neues Gerät, neuer Ort, neue Passphrase? Dann den <b>Brief anpassen</b>.</span></div>
+    </div>
+    <p data-i="k44" style="margin:14px 0 0"><b>🗓️ Dein Jahres-Check:</b></p>
+    <ul class="yr"><li data-i="k45">Liegen Brief und Backup noch dort, wo der Brief es sagt?</li><li data-i="k46">Stimmen Gerät, App und Vertrauensperson noch?</li><li data-i="k47">Ist das Backup lesbar und vollständig? Am besten mit der <b>Backup-Prüfung</b> deines Geräts testen.</li></ul>
+    <details class="qz"><summary data-i="k48">Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section data-i="k49" class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔬 <b>Vertiefen:</b> <a href="../seed/">Seed-Trainer</a> <span class="muted">(Wörter sicher aufbewahren)</span> · <a href="../einrichten/">Wallet-Werkstatt</a> <span class="muted">(Gerät richtig einrichten)</span> · <a href="../betrug/">Betrug</a> <span class="muted">(die üblichen Maschen)</span></p></section>
+  <section data-i="k50" class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary data-i="k51">Quellen</summary><p data-i="k52">Testamentseröffnung: § 348 FamFG (Das Gericht gibt den Beteiligten den sie betreffenden Inhalt schriftlich bekannt), <a href="https://www.gesetze-im-internet.de/famfg/__348.html" target="_blank" rel="noopener">gesetze-im-internet.de</a>. Digitale Vorsorge und Vertrauensperson: <a href="https://www.verbraucherzentrale.de/digitaler-nachlass" target="_blank" rel="noopener">Verbraucherzentrale, „Digitale Vorsorge, digitaler Nachlass“</a>, Stand November 2025. Geteiltes Backup und Passphrase nach den Anleitungen von BitBox und Trezor, Stand Dezember 2026.</p></details>
+  <p data-i="k53" class="foot">Lernen und Unterhaltung, keine Rechts-, Steuer- oder Anlageberatung. Für Testament und Vollmacht wende dich an einen Notar oder Anwalt.</p>
+</div>
+
+<script type="application/json" id="i18n">{"_title": "Emergency Plan · Bitcoin Voyage", "_desc": "Learning world: what happens to your bitcoin if something happens to you? Printable emergency letter, safe storage, trainer with real mistakes.", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Emergency<\/span> Plan", "k4": "What happens to your bitcoin if something happens to you? Here you build a plan that lets your family reach everything in an emergency, <b>without thieves being able to do so first<\/b>.", "k5": "🐋 The story of the old whale", "k6": "The old whale saved bitcoin for years. Very carefully: <b>only he<\/b> knew his words.", "k7": "One day he no longer shows up. His family knows there is bitcoin, but not <b>where<\/b> or <b>how<\/b>.", "k8": "There is no bank to call and no “forgot password”. Without a plan, the bitcoin is <b>lost forever<\/b>.", "k9": "⚖️ Secret or findable?", "k10": "The more secret, the safer from thieves, but the harder for your heirs. Move the slider and find the best middle ground.", "k11": "🔒 fully secret", "k12": "🔓 fully open", "k13": "🦹 Theft risk", "k14": "📉 Loss risk", "k15": "✉️ Your emergency letter", "k16": "The letter tells your trusted person <b>where<\/b> everything is and <b>what<\/b> to do, but never the words themselves. Choose what goes in. The template is created only in your browser; nothing is stored or sent.", "k17": "🖨️ Print template", "k18": "🗄️ Where do I keep what?", "k19": "The most important rule: <b>letter and words in different places.<\/b> Whoever finds only one of them can't get to your bitcoin.", "k20": "🏦 Bank safe deposit box", "k21": "+ safe from fire and burglary", "k22": "− heirs need a power of attorney or proof of inheritance, which takes time", "k23": "🤝 Trusted person", "k24": "+ helps quickly and knows you", "k25": "− must really be trustworthy. Give them the letter, not the words.", "k26": "🏠 Two separate places", "k27": "+ letter here, words there: a thief needs both", "k28": "− both places must be described in the letter", "k29": "📜 Words in the will", "k30": "− When the will is opened, the people involved learn its content, including the words.", "k31": "+ The will should only say <b>who<\/b> inherits and that an emergency letter exists.", "k32": "🔬 For advanced users: with a <b>split backup<\/b> (Shamir) or <b>multisig<\/b> you need, for example, 2 of 3 parts. Then no single find is enough, and losing one part is no disaster. More in the <a href=\"../wallets/\">Wallet Check<\/a>.", "k33": "🎮 Emergency trainer", "k34": "Eight situations as they really happen. What happens, and what would be better?", "k35": "What you should remember", "k36": "Where, not what", "k37": "The letter reveals <b>where<\/b> something is, never the words themselves.", "k38": "Keep them apart", "k39": "Letter and words in <b>different places<\/b>. One find alone isn't enough.", "k40": "Someone has to know", "k41": "A <b>trusted person<\/b> knows that there is bitcoin and where the letter is.", "k42": "Check once a year", "k43": "New device, new place, new passphrase? Then <b>update the letter<\/b>.", "k44": "<b>🗓️ Your yearly check:<\/b>", "k45": "Are letter and backup still where the letter says?", "k46": "Are device, app and trusted person still correct?", "k47": "Is the backup readable and complete? Ideally test it with your device's <b>backup check<\/b>.", "k48": "Test yourself: 3 questions", "k50@aria-label": "Next",
+"k49": "<p class=\"note\" style=\"margin:0\">🔬 <b>Go deeper:<\/b> <a href=\"../seed/\">Seed Trainer<\/a> <span class=\"muted\">(keeping words safe)<\/span> · <a href=\"../einrichten/\">Wallet Workshop<\/a> <span class=\"muted\">(setting up the device properly)<\/span> · <a href=\"../betrug/\">Scams<\/a> <span class=\"muted\">(the usual tricks)<\/span><\/p>", "k51": "Sources", "k52": "Opening of wills in Germany: § 348 FamFG (the court informs the people involved in writing of the content that concerns them), <a href=\"https://www.gesetze-im-internet.de/famfg/__348.html\" target=\"_blank\" rel=\"noopener\">gesetze-im-internet.de<\/a>. Digital provision and trusted person: <a href=\"https://www.verbraucherzentrale.de/digitaler-nachlass\" target=\"_blank\" rel=\"noopener\">Verbraucherzentrale, “Digital provision, digital estate”<\/a>, as of November 2025. Split backup and passphrase according to the BitBox and Trezor guides, as of December 2026. Rules on wills differ by country.", "k53": "Learning and entertainment, not legal, tax or investment advice. For a will or power of attorney, contact a notary or lawyer."}</script>
+<script src="../lern.js?v=160"></script>
+<script>
+/* =====================================================================
+   NOTFALL-PLAN – Lernwelt von Bitcoin Voyage
+   1) Regler „geheim ↔ auffindbar“ mit Diebstahl- und Verlust-Gefahr.
+   2) Notfall-Brief-Baukasten (nur im Browser, nichts gespeichert), druckbar.
+   3) Notfall-Trainer: 8 Situationen.
+   ===================================================================== */
+(() => {
+const $ = id => document.getElementById(id), t = Lern.t;
+
+// 1) Regler: [Titel, Erklärung, Diebstahl %, Verlust %, beste Wahl?]
+const D = [
+  [t("🔒 Nur in meinem Kopf", "🔒 Only in my head"), t("Kein Dieb findet etwas. Aber wenn dir etwas passiert, ist <b>alles weg</b>, auch für deine Familie.", "No thief finds anything. But if something happens to you, <b>everything is gone</b>, for your family too."), 5, 100],
+  [t("🗝️ Gut versteckt, niemand weiß davon", "🗝️ Well hidden, nobody knows"), t("Sicher vor Dieben, aber deine Familie weiß nicht einmal, <b>dass</b> es Bitcoin gibt. Das Versteck wird nie gefunden.", "Safe from thieves, but your family doesn't even know <b>that</b> there is bitcoin. The hiding place is never found."), 10, 80],
+  [t("✅ Versteckt + Notfall-Brief bei einer Vertrauensperson", "✅ Hidden + emergency letter with a trusted person"), t("Die beste Mitte: Die Wörter liegen gut versteckt, der Brief verrät <b>wo</b>. Ein Dieb bräuchte beides, deine Familie kommt im Ernstfall an alles.", "The best middle ground: the words are well hidden and the letter says <b>where</b>. A thief would need both; your family can reach everything in an emergency."), 20, 15, 1],
+  [t("🤝 Die Wörter selbst liegen bei einem Freund", "🤝 The words themselves are with a friend"), t("Deine Familie kommt leichter ran, aber jetzt hängt alles an <b>einer Person</b>. Wird sie bestohlen, ist sie unehrlich oder verliert sie den Zettel, sind die Bitcoin weg.", "Easier for your family, but now everything depends on <b>one person</b>. If they are robbed, dishonest or lose the note, the bitcoin is gone."), 60, 20],
+  [t("🔓 Wörter im Testament oder am Kühlschrank", "🔓 Words in the will or on the fridge"), t("Jeder, der es sieht, kann sofort alles nehmen. Bei der <b>Testamentseröffnung</b> lesen andere mit.", "Anyone who sees it can take everything immediately. When the <b>will is opened</b>, others read along."), 100, 5]
+];
+const dil = () => { const [ti, tx, th, lo, ok] = D[+$("dl").value];
+  const col = v => v >= 60 ? "#ff5c73" : v >= 30 ? "#ffb04a" : "#34d982";
+  $("bT").style.cssText = `width:${th}%;background:${col(th)}`; $("bL").style.cssText = `width:${lo}%;background:${col(lo)}`;
+  $("vT").textContent = th >= 60 ? t("hoch", "high") : th >= 30 ? t("mittel", "medium") : t("gering", "low");
+  $("vL").textContent = lo >= 60 ? t("hoch", "high") : lo >= 30 ? t("mittel", "medium") : t("gering", "low");
+  $("dPos").className = "pos" + (ok ? " ok" : ""); $("dPos").innerHTML = `<b class="t">${ti}</b><p>${tx}</p>`; };
+$("dl").addEventListener("input", dil); dil();
+
+// 2) Brief-Baukasten: [Text in der Auswahl, Zeile im Brief, gut?, Warnung]
+const L = () => `<span class="ln"></span>`;
+const B = [
+  [t("Dass es Bitcoin gibt und dass niemand in Eile handeln muss", "That there is bitcoin and nobody needs to act in a hurry"), t("Ich besitze Bitcoin. Bitte geh in Ruhe vor, es gibt keinen Grund zur Eile.", "I own bitcoin. Please take your time, there is no reason to hurry."), 1],
+  [t("Welches Gerät und wo es liegt", "Which device and where it is"), t(`Gerät (Hersteller/Modell): ${L()}<br>Es liegt hier: ${L()}`, `Device (maker/model): ${L()}<br>It is kept here: ${L()}`), 1],
+  [t("Welche App oder Software dazugehört", "Which app or software belongs to it"), t(`App/Software: ${L()} (nur von der offiziellen Website laden)`, `App/software: ${L()} (download only from the official website)`), 1],
+  [t("<b>Wo</b> das Backup liegt (Ort beschreiben)", "<b>Where</b> the backup is (describe the place)"), t(`Das Backup (Wörter bzw. Backup-Karte) liegt hier: ${L()}`, `The backup (words or backup card) is kept here: ${L()}`), 1],
+  [t("Ob es eine Passphrase gibt und wo der Hinweis liegt", "Whether there is a passphrase and where the hint is"), t(`Passphrase: ☐ nein ☐ ja, Hinweis liegt hier: ${L()}`, `Passphrase: ☐ no ☐ yes, hint is kept here: ${L()}`), 1],
+  [t("Wer sich auskennt und helfen kann", "Who knows about this and can help"), t(`Diese Person kennt sich aus und hilft: ${L()}`, `This person knows about it and can help: ${L()}`), 1],
+  [t("Warnung vor Betrügern", "Warning about scammers"), t("Achtung: Niemand Seriöses fragt nach den Wörtern. Gib sie nie auf einer Website, am Telefon oder in einer E-Mail ein, nur in das Gerät oder die offizielle App.", "Warning: nobody legitimate asks for the words. Never enter them on a website, on the phone or in an email, only in the device or the official app."), 1],
+  [t("Die Wörter (Seed) selbst", "The words (seed) themselves"), "", 0, t("Gehört nie in den Brief! Wer den Brief findet, hätte sofort alles. Die Wörter liegen getrennt.", "Never belongs in the letter! Whoever finds the letter would have everything at once. The words are kept separately.")],
+  [t("PIN und Passphrase im Klartext", "PIN and passphrase in plain text"), "", 0, t("Nicht in denselben Brief. Beschreibe nur, <b>wo</b> der Hinweis liegt.", "Not in the same letter. Only describe <b>where</b> the hint is.")]
+];
+let sel = B.map(b => !!b[2]);
+$("bk").innerHTML = B.map((b, i) => `<li><label${b[2] ? "" : ' class="bad"'}><input type="checkbox" data-i="${i}"${sel[i] ? " checked" : ""}><span>${b[0]}<span class="warn" hidden>❌ ${b[3] || ""}</span></span></label></li>`).join("");
+const brief = () => {
+  $("bk").querySelectorAll("input").forEach((x, i) => { const w = x.closest("label").querySelector(".warn"); if (w) w.hidden = !(x.checked && !B[i][2]); });
+  const rows = B.filter((b, i) => sel[i] && b[2]).map(b => `<li>${b[1]}</li>`).join("");
+  $("brief").innerHTML = `<h3>✉️ ${t("Notfall-Brief: Meine Bitcoin", "Emergency letter: my bitcoin")}</h3><p>${t("Für", "For")}: ${L()}</p>${rows ? `<ul>${rows}</ul>` : `<p>${t("Wähle oben aus, was in den Brief soll.", "Choose above what goes into the letter.")}</p>`}<p>${t("Wer erben soll, regelt mein Testament.", "Who inherits is set out in my will.")}</p><p>${t("Stand", "Date")}: ${L()} &nbsp; ${t("Unterschrift", "Signature")}: ${L()}</p><small>${t("Diesen Brief getrennt von den Wörtern aufbewahren und einmal im Jahr prüfen.", "Keep this letter separate from the words and check it once a year.")}</small>`; };
+$("bk").onchange = e => { const i = +e.target.dataset.i; sel[i] = e.target.checked; brief(); };
+$("bPr").onclick = () => print();
+brief();
+
+// 3) Trainer: [Symbol, Titel, Lage, [[Antwort, richtig?, Erklärung], …]]
+const S = [
+  ["📜", t("Das Testament", "The will"), t("Tom schreibt seine 24 Wörter ins Testament. „Da sind sie sicher, das liest ja keiner vorher.“", "Tom writes his 24 words into his will. “They're safe there, nobody reads it beforehand.”"), [
+    [t("Gute Idee, das Testament ist ja geheim", "Good idea, the will is secret after all"), 0, t("Nur zu Lebzeiten. Bei der <b>Eröffnung</b> erfahren die Beteiligten den Inhalt, also auch die Wörter.", "Only while he's alive. When it's <b>opened</b>, the people involved learn the content, including the words.")],
+    [t("Ins Testament gehört nur, wer erbt und dass es einen Notfall-Brief gibt", "The will should only say who inherits and that an emergency letter exists"), 1, t("Richtig. Das Testament regelt das <b>Wer</b>, der Brief das <b>Wo</b>. Die Wörter liegen getrennt.", "Right. The will covers the <b>who</b>, the letter the <b>where</b>. The words are kept separately.")]]],
+  ["🤫", t("Niemand weiß davon", "Nobody knows"), t("Lisa hat alles perfekt versteckt. Ihrer Familie hat sie nie erzählt, dass sie Bitcoin besitzt.", "Lisa has hidden everything perfectly. She never told her family that she owns bitcoin."), [
+    [t("Perfekt, so ist es am sichersten", "Perfect, that's the safest way"), 0, t("Sicher vor Dieben, ja. Aber im Ernstfall sucht niemand danach, und die Bitcoin sind für immer verloren.", "Safe from thieves, yes. But in an emergency nobody looks for it, and the bitcoin is lost forever.")],
+    [t("Eine Vertrauensperson sollte wissen, dass es Bitcoin und einen Brief gibt", "A trusted person should know that there is bitcoin and a letter"), 1, t("Richtig. Jemand muss wenigstens wissen, <b>dass</b> es etwas gibt und wo der Brief liegt.", "Right. Someone has to know at least <b>that</b> something exists and where the letter is.")]]],
+  ["🔢", t("Nur die PIN", "Only the PIN"), t("Mias Partner kennt die PIN der Hardware-Wallet, aber nicht den Ort der Wörter. Dann geht das Gerät kaputt.", "Mia's partner knows the hardware wallet's PIN, but not where the words are. Then the device breaks."), [
+    [t("Kein Problem, er kennt ja die PIN", "No problem, he knows the PIN"), 0, t("Die PIN öffnet nur <b>dieses</b> Gerät. Ist es kaputt, helfen nur die Wörter, und die findet er nicht.", "The PIN only unlocks <b>this</b> device. If it breaks, only the words help, and he can't find them.")],
+    [t("Ohne die Wörter kommt er nicht mehr an die Bitcoin", "Without the words he can no longer reach the bitcoin"), 1, t("Genau. Darum muss der Brief sagen, <b>wo</b> das Backup liegt, nicht nur die PIN.", "Exactly. That's why the letter must say <b>where</b> the backup is, not just the PIN.")]]],
+  ["🤝", t("Beim besten Freund", "With the best friend"), t("Jan gibt seinem besten Freund einen Umschlag mit den Wörtern: „Für den Notfall.“", "Jan gives his best friend an envelope with the words: “For emergencies.”"), [
+    [t("Besser: Der Freund bekommt den Brief, die Wörter liegen woanders", "Better: the friend gets the letter, the words are somewhere else"), 1, t("Richtig. Dann reicht ein verlorener oder geöffneter Umschlag allein nicht, um alles zu nehmen.", "Right. Then a lost or opened envelope alone isn't enough to take everything.")],
+    [t("Passt, ein bester Freund ist vertrauenswürdig", "Fine, a best friend is trustworthy"), 0, t("Vielleicht. Aber der Umschlag kann gestohlen werden oder verloren gehen, und Menschen ändern sich. Alles an einer Stelle ist riskant.", "Maybe. But the envelope can be stolen or lost, and people change. Everything in one place is risky.")]]],
+  ["📨", t("Der „Erben-Service“", "The “inheritance service”"), t("Eine E-Mail: „Hinterlegen Sie Ihre Wörter sicher bei uns, wir übergeben sie im Todesfall an Ihre Erben.“", "An email: “Store your words safely with us, we'll hand them to your heirs if you die.”"), [
+    [t("Klingt praktisch, ich lade sie hoch", "Sounds handy, I'll upload them"), 0, t("Wer deine Wörter hat, hat deine Bitcoin, und zwar sofort. Das ist eine typische Betrugsmasche.", "Whoever has your words has your bitcoin, immediately. That's a typical scam.")],
+    [t("Ignorieren: Wörter gibt man nie online ab", "Ignore it: you never hand over words online"), 1, t("Richtig. Wörter gehören nie ins Internet, egal wie seriös es klingt.", "Right. Words never belong on the internet, no matter how legitimate it sounds.")]]],
+  ["🔎", t("Die Erben finden das Backup", "The heirs find the backup"), t("Die Erben haben Brief und Wörter gefunden. Ein Bekannter sagt: „Gebt die Wörter auf dieser Website ein, dann seht ihr den Kontostand.“", "The heirs found the letter and the words. An acquaintance says: “Enter the words on this website to see the balance.”"), [
+    [t("Machen, dann wissen sie, wie viel es ist", "Do it, then they know how much it is"), 0, t("Jede Website, die nach den Wörtern fragt, kann alles abräumen. Genau davor sollte der Brief warnen.", "Any website asking for the words can empty everything. That's exactly what the letter should warn about.")],
+    [t("Nur ins Gerät oder die offizielle App, am besten mit der Vertrauensperson", "Only into the device or the official app, ideally with the trusted person"), 1, t("Richtig. Ruhig vorgehen, offizielle Software, Hilfe von jemandem, der sich auskennt.", "Right. Take it slowly, use official software and get help from someone who knows.")]]],
+  ["🕰️", t("Der alte Plan", "The old plan"), t("Ein Notfall-Brief von vor fünf Jahren. Inzwischen gibt es ein neues Gerät, und das Backup liegt an einem anderen Ort.", "An emergency letter from five years ago. Meanwhile there's a new device and the backup is somewhere else."), [
+    [t("Passt schon, Hauptsache es gibt einen Brief", "It's fine, the main thing is that there's a letter"), 0, t("Ein veralteter Brief schickt die Familie an den falschen Ort. Im schlimmsten Fall ist das Backup dann nicht auffindbar.", "An outdated letter sends the family to the wrong place. In the worst case the backup can't be found.")],
+    [t("Einmal im Jahr prüfen und bei Änderungen anpassen", "Check it once a year and update it when things change"), 1, t("Richtig. Ein kurzer Jahres-Check, und der Plan bleibt verlässlich.", "Right. A quick yearly check keeps the plan reliable.")]]],
+  ["🧩", t("Die vergessene Passphrase", "The forgotten passphrase"), t("Ben nutzt zusätzlich zu den Wörtern eine Passphrase. Notiert hat er sie nirgends, „die weiß ich ja“.", "Ben uses a passphrase in addition to the words. He hasn't written it down anywhere: “I know it by heart.”"), [
+    [t("Mit den Wörtern allein kommen die Erben trotzdem ran", "With the words alone the heirs can still get in"), 0, t("Nein. Mit Passphrase öffnen die Wörter allein eine <b>andere, leere</b> Wallet. Ohne Passphrase ist alles weg.", "No. With a passphrase, the words alone open a <b>different, empty</b> wallet. Without the passphrase everything is gone.")],
+    [t("Im Brief steht, dass es eine Passphrase gibt und wo der Hinweis liegt", "The letter says there is a passphrase and where the hint is"), 1, t("Richtig. Die Passphrase getrennt von den Wörtern aufbewahren, aber im Brief erwähnen.", "Right. Keep the passphrase separate from the words, but mention it in the letter.")]]]
+];
+let st = 0, first = [];
+const dots = () => $("dots").innerHTML = S.map((_, i) => `<i class="${i === st && first[i] == null ? "on" : first[i] === 1 ? "y" : first[i] === 0 ? "n" : ""}"></i>`).join("");
+function show(){
+  dots(); if (st >= S.length) return done();
+  const [ic, ti, q, A] = S[st];
+  $("tr").innerHTML = `<small>${t("Situation", "Situation")} ${st + 1} ${t("von", "of")} ${S.length}</small><b class="t">${ic} ${ti}</b><p>${q}</p><div class="tro">${A.map((a, i) => `<button type="button" data-i="${i}">${a[0]}</button>`).join("")}</div><div id="trx"></div>`;
+  $("tr").querySelector(".tro").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; const a = A[+b.dataset.i];
+    if (first[st] == null) first[st] = a[1];
+    b.classList.add(a[1] ? "y" : "n"); b.disabled = true;
+    $("trx").className = "trx " + (a[1] ? "y" : "n"); $("trx").innerHTML = (a[1] ? "✅ " : "❌ ") + a[2] + (a[1] ? `<div class="trn"><button class="btn" type="button" id="trN">${st === S.length - 1 ? t("Auswertung →", "Results →") : t("Weiter →", "Next →")}</button></div>` : "");
+    if (a[1]){ $("tr").querySelectorAll(".tro button").forEach(x => x.disabled = true); $("trN").onclick = () => { st++; show(); }; }
+    dots(); };
+}
+function done(){
+  const n = first.filter(x => x === 1).length;
+  $("tr").innerHTML = `<small>${t("Auswertung", "Results")}</small><b class="t">${n === S.length ? "🏆 " : "🎯 "}${n} ${t("von", "of")} ${S.length} ${t("beim ersten Versuch", "on the first try")}</b><p>${n === S.length ? t("Stark! Jetzt fehlt nur noch dein eigener Brief. Die Vorlage findest du oben.", "Strong! Now all that's missing is your own letter. You'll find the template above.") : t("Gut, dass du das hier lernst und nicht im Ernstfall. Mit dem Brief oben bist du vorbereitet.", "Good thing you're learning this here and not in an emergency. With the letter above you're prepared.")}</p><button class="btn" type="button" id="trR">${t("🔄 Nochmal", "🔄 Again")}</button>`;
+  $("trR").onclick = () => { st = 0; first = []; show(); };
+}
+show();
+
+const QUIZ = [
+  [t("Was gehört in den Notfall-Brief?", "What belongs in the emergency letter?"), [t("Die 24 Wörter, damit es schnell geht", "The 24 words, so it's quick"), t("Wo Gerät und Backup liegen und wer helfen kann", "Where the device and backup are and who can help"), t("Der aktuelle Kontostand", "The current balance")], 1, t("Der Brief verrät nur das <b>Wo</b>. Die Wörter selbst liegen an einem anderen Ort, sonst hätte jeder Finder sofort alles.", "The letter only reveals the <b>where</b>. The words themselves are kept elsewhere, otherwise anyone who finds it would have everything at once.")],
+  [t("Warum gehören die Wörter nicht ins Testament?", "Why don't the words belong in the will?"), [t("Weil Testamente keine Zahlen enthalten dürfen", "Because wills may not contain numbers"), t("Weil bei der Eröffnung die Beteiligten den Inhalt erfahren", "Because the people involved learn the content when it's opened"), t("Weil der Notar Bitcoin verbieten kann", "Because the notary can ban bitcoin")], 1, t("Bei der Testamentseröffnung gibt das Gericht den Beteiligten den Inhalt bekannt. Ins Testament gehört nur, wer erbt.", "When a will is opened, the court tells the people involved what it says. The will should only state who inherits.")],
+  [t("Die Erben haben nur die Hardware-Wallet mit PIN, das Gerät ist kaputt, ein Backup ist nicht auffindbar. Was dann?", "The heirs only have the hardware wallet and its PIN, the device is broken and no backup can be found. What then?"), [t("Der Hersteller stellt die Bitcoin wieder her", "The manufacturer restores the bitcoin"), t("Die Bank des Verstorbenen hilft", "The deceased's bank helps"), t("Ohne Backup sind die Bitcoin nicht mehr erreichbar", "Without a backup the bitcoin can no longer be reached")], 2, t("Niemand kann die Schlüssel wiederherstellen, auch nicht der Hersteller. Deshalb muss der Brief sagen, wo das Backup liegt.", "Nobody can restore the keys, not even the manufacturer. That's why the letter must say where the backup is.")]
+];
+Lern.quiz($("quiz"), "notfall", QUIZ, "../"); Lern.visit("notfall"); Lern.renderNext("notfall", "../");
+})();
+</script>
+</body>
+</html>

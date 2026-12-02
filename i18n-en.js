@@ -12,11 +12,12 @@ window.BV_EN = {
     ["Paying & sending", "How a payment really works, fast and cheap."],
     ["Act wisely", "Buy the right way, a savings plan instead of gut feeling, no leverage, and see through the myths."]
   ],
-  titles: {einrichten: "Wallet Workshop", geld: "Barter Island", geldgeschichte: "Money Time Travel", geldschoepfung: "Money Machine", cantillon: "Money Flow", knappheit: "Scarcity Meter", doppelt: "Copy Problem", wert: "Value Scale", risiken: "Risk Radar", reise: "Journey of a Payment", eigenschaften: "Money Duel", inflation: "Money & Inflation", halving: "Scarcity & Halving", geschichte: "Time Travel", wallets: "Wallet Check", seed: "Seed Trainer", senden: "Send & Receive", betrug: "Spot the Scam", krypto: "Coin Check", sparplan: "Savings Plan", fomo: "Emotion Coaster", hebel: "Leverage Trap", utxo: "Change Register", bahnhof: "Mempool Station", lightning: "Lightning", hashing: "Fingerprint Machine", schluessel: "Key Lab", blockchain: "Blockchain", mining: "Mining Workshop", nodes: "Node Watch", entropie: "Dice Seed", ableitung: "Seed Factory", sha256: "SHA-256 Inside", kurven: "Curve Lab", signaturen: "Signature Duel", adressen: "Address Zoo", merkle: "Merkle Tree", blockbau: "Build Your Block", hyperinflation: "Hyperinflation Files", goldstandard: "From Gold to Paper", vorlaeufer: "The Forerunners", krimis: "Bitcoin Crime Files", satoshi: "Who Is Satoshi?", offline: "Bitcoin Without Internet", psycho: "Psychology Lab", lnnetz: "Lightning Under the Hood", quanten: "Quantum Check", kaufen: "First Purchase", mythen: "Myth Check", kritik: "Criticism Check", privatsphaere: "Trace Detective", script: "Script Lab", zyklen: "Price Roller Coaster", besitzer: "Who Owns Bitcoin?", start: "Bitcoin in 5 Minutes", konsens: "Agreement Lab", whitepaper: "Whitepaper Tour"},
+  titles: {einrichten: "Wallet Workshop", notfall: "Emergency Plan", geld: "Barter Island", geldgeschichte: "Money Time Travel", geldschoepfung: "Money Machine", cantillon: "Money Flow", knappheit: "Scarcity Meter", doppelt: "Copy Problem", wert: "Value Scale", risiken: "Risk Radar", reise: "Journey of a Payment", eigenschaften: "Money Duel", inflation: "Money & Inflation", halving: "Scarcity & Halving", geschichte: "Time Travel", wallets: "Wallet Check", seed: "Seed Trainer", senden: "Send & Receive", betrug: "Spot the Scam", krypto: "Coin Check", sparplan: "Savings Plan", fomo: "Emotion Coaster", hebel: "Leverage Trap", utxo: "Change Register", bahnhof: "Mempool Station", lightning: "Lightning", hashing: "Fingerprint Machine", schluessel: "Key Lab", blockchain: "Blockchain", mining: "Mining Workshop", nodes: "Node Watch", entropie: "Dice Seed", ableitung: "Seed Factory", sha256: "SHA-256 Inside", kurven: "Curve Lab", signaturen: "Signature Duel", adressen: "Address Zoo", merkle: "Merkle Tree", blockbau: "Build Your Block", hyperinflation: "Hyperinflation Files", goldstandard: "From Gold to Paper", vorlaeufer: "The Forerunners", krimis: "Bitcoin Crime Files", satoshi: "Who Is Satoshi?", offline: "Bitcoin Without Internet", psycho: "Psychology Lab", lnnetz: "Lightning Under the Hood", quanten: "Quantum Check", kaufen: "First Purchase", mythen: "Myth Check", kritik: "Criticism Check", privatsphaere: "Trace Detective", script: "Script Lab", zyklen: "Price Roller Coaster", besitzer: "Who Owns Bitcoin?", start: "Bitcoin in 5 Minutes", konsens: "Agreement Lab", whitepaper: "Whitepaper Tour"},
   levels: ["Plankton", "Shrimp", "Crab", "Fish", "Dolphin", "Shark", "Whale", "Humpback whale"],
   praise: ["Strong! 💪", "Exactly!", "You've got it!", "Correct! Keep going."],
   oops: ["Close! Read the explanation.", "No problem, that's how you learn.", "Just missed. Now you know!"],
   tips: {
+    notfall: "A plan instead of panic: how your family can reach your bitcoin in an emergency.",
     "": "Follow the path level by level. With every level I grow a bit, until I'm a humpback whale!",
     whitepaper: "Nine pages that changed the world. Read along with me!",
     start: "Welcome! In 6 scenes I'll show you the big picture.",
@@ -651,6 +652,8 @@ window.BV_EN = {
 "Hol dir deine Schlüssel!": "Get your keys!",
 "12 oder 24 Wörter = alles": "12 or 24 words = everything",
 "Auspacken, aber richtig": "Unboxing, but properly",
+"Wenn ich mal nicht mehr da bin …": "If I'm ever no longer around …",
+"Plan statt Panik": "A plan instead of panic",
 "Erst prüfen, dann nutzen!": "Check first, then use!",
 "Zahlung unterwegs!": "Payment on its way!",
 "Psst … gratis Bitcoin?": "Psst … free bitcoin?",
