@@ -1023,12 +1023,12 @@ const Lern = (() => {
     let weakest = null;
     const rows = CHAPTERS.map(([ic, name, , ids], i) => {
       const fertig = ids.filter(id => done(s, id)).length;
-      let ok = 0, tot = 0; ids.forEach(id => { if (s[id] && s[id].total){ ok += s[id].quiz || 0; tot += s[id].total; } });
+      let ok = 0, tot = 0, nq = 0; ids.forEach(id => { if (s[id] && s[id].total){ ok += s[id].quiz || 0; tot += s[id].total; nq++; } });
       const schwach = Object.values(R).filter(r => ids.includes(r.id) && r.b === 0).length;
       const quote = tot ? Math.round(100 * ok / tot) : null, score = tot ? quote - 10 * schwach : 999;
       if (tot && (!weakest || score < weakest.score)) weakest = {score, id: (Object.values(R).find(r => ids.includes(r.id) && r.b === 0) || {}).id || ids.find(id => done(s, id)), name};
       const pct = Math.round(100 * fertig / ids.length);
-      return `<div class="ws"><div class="wsh"><span>${ic} <b>${name}</b></span><span class="muted sm">${fertig}/${ids.length}</span></div><div class="wsb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small class="muted">${quote === null ? t("Noch kein Quiz gemacht", "No quiz done yet") : `${t("Quiz richtig", "Quiz correct")}: <b>${quote} %</b>`}${schwach ? ` · ${t("Wackelige Fragen", "Shaky questions")}: <b>${schwach}</b>` : ""}</small></div>`;
+      return `<div class="ws"><div class="wsh"><span>${ic} <b>${name}</b></span><span class="muted sm">${fertig}/${ids.length}</span></div><div class="wsb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small class="muted">${quote === null ? t("Noch kein Quiz gemacht", "No quiz done yet") : `${t("Richtige Antworten", "Correct answers")}: <b>${quote} %</b> ${t(`(${nq} von ${ids.length} Quizzen gemacht)`, `(${nq} of ${ids.length} quizzes done)`)}`}${schwach ? ` · ${t("Wackelige Fragen", "Shaky questions")}: <b>${schwach}</b>` : ""}</small></div>`;
     });
     const tip = weakest && weakest.id && TITLES[weakest.id] ? `<p class="sm" style="margin:10px 0 0">💡 ${t("Am meisten bringt dir gerade", "What helps you most right now")}: <a href="${base}${TITLES[weakest.id][1]}">${TITLES[weakest.id][0]}</a> (${weakest.name})</p>` : `<p class="muted sm" style="margin:10px 0 0">${t("Mach ein paar Quizze, dann zeige ich dir hier, wo du am meisten dazulernst.", "Do a few quizzes, then I'll show you where you can learn the most.")}</p>`;
     box.innerHTML = rows.join("") + tip;
