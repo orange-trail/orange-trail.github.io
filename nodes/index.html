@@ -68,7 +68,7 @@
 .nring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .nring div{border-radius:14px;border:2px solid rgba(52,217,130,.45);background:rgba(52,217,130,.06);padding:8px;text-align:center;transition:all .35s}
 .nring span{display:block;font-size:26px} .nring b{display:block;font:900 14px var(--f-display)} .nring small{font-size:12px;color:var(--muted)}
-.nring .bad{border-color:#b26bff;background:rgba(178,107,255,.12)} .nring .rej{border-color:rgba(255,92,115,.6)} .nring .rej small{color:#ff9aa8;font-weight:800} .nring .off{opacity:.45;filter:grayscale(.7);transform:scale(.94)}
+.nlog{margin:0;padding-left:0;list-style:none;display:grid;gap:6px} .nlog li{animation:fin .35s both;line-height:1.45} .nring .bad{border-color:#b26bff;background:rgba(178,107,255,.12)} .nring .rej{border-color:rgba(255,92,115,.6)} .nring .rej small{color:#ff9aa8;font-weight:800} .nring .off{opacity:.45;filter:grayscale(.7);transform:scale(.94)}
 @media (max-width:340px){.fchains{overflow-x:auto}.src{grid-template-columns:1fr}.nodes,.miners{grid-template-columns:repeat(5,1fr)}}
 </style>
 <style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=12"><\/script>')}}catch(e){}</script>
@@ -82,7 +82,7 @@
   </div>
 
   <section class="card" aria-labelledby="h1s">
-    <h2 data-i="k5" id="h1s">Zwei Nodes, eine Wahrheit <span class="mode" id="mode">Verbinde …</span></h2>
+    <h2 data-i="k5" id="h1s">1 · Zwei Nodes, eine Wahrheit <span class="mode" id="mode">Verbinde …</span></h2>
     <p data-i="k6" class="muted" style="margin:0">Zwei voneinander unabhängige Betreiber, jeder mit eigener Node. Sehen sie denselben neuesten Block?</p>
     <div class="src">
       <div><small data-i="k7">mempool.space</small><b class="num" id="aH">–</b><code id="aX">–</code></div>
@@ -92,7 +92,7 @@
   </section>
 
   <section class="card" aria-labelledby="hW">
-    <h2 data-i="k9" id="hW">Dein Block geht um die Welt</h2>
+    <h2 data-i="k9" id="hW">2 · Dein Block geht um die Welt</h2>
     <p data-i="k10" class="muted" style="margin:0">Tippe auf eine Node: Dort findet ein Miner einen Block. Jede Node <b>prüft</b> ihn und reicht ihn an ihre Nachbarn weiter. Achte darauf, wie schnell er um die Erde läuft.</p>
     <div class="wmap" id="wmap"></div>
     <div class="wstat"><div><small data-i="k11">Nodes mit dem Block</small><b data-i="k12" class="num" id="wN">0 von 0</b></div><div><small data-i="k13">Echte Zeit (ca.)</small><b class="num g" id="wT">–</b></div></div>
@@ -101,7 +101,7 @@
   </section>
 
   <section class="card" aria-labelledby="h2s">
-    <h2 data-i="k17" id="h2s">Können Miner schummeln?</h2>
+    <h2 data-i="k17" id="h2s">3 · Können Miner schummeln?</h2>
     <p data-i="k18" class="muted" style="margin:0">Wähle einen Block. Die Punkte darunter sind Nodes, jede prüft ihn selbst.</p>
     <div class="picks" id="picks"></div>
     <div class="row" id="mpRow"><label data-i="k19" for="mp">Wie viele Miner schummeln mit? <span style="color:var(--gold)">orange</span> = Schummler</label><input id="mp" type="range" min="0" max="100" step="5" value="90"><b id="mpV" class="num">90 %</b></div>
@@ -117,34 +117,33 @@
   </section>
 
 <section class="card" aria-labelledby="hNs">
-    <h2 data-i="k31" id="hNs">Und können Nodes schummeln?</h2>
+    <h2 data-i="k31" id="hNs">4 · Und können Nodes schummeln?</h2>
     <p data-i="k32" class="muted" style="margin:0">Eine Node ist nur ein Computer mit der Bitcoin-Software. Was passiert, wenn jemand seine Node so verändert, dass sie lügt?</p>
     <div class="nring" id="nring" aria-live="polite"></div>
     <div class="row"><button data-i="k33" class="btn" type="button" id="nCheat">😈 Node 1 schreibt sich 1.000 BTC gut</button><button data-i="k34" class="btn ghost" type="button" id="nReset">↺ Neu</button></div>
-    <p data-i="k35" class="note" id="nN">Sechs Nodes, jede mit ihrer eigenen Kopie der Blockchain. Tipp auf den Knopf.</p>
+    <div data-i="k35" class="note" id="nN" aria-live="polite">Sechs Nodes, jede mit ihrer eigenen Kopie der Blockchain. Tipp auf den Knopf.</div>
   </section>
 
 <section class="card" aria-labelledby="hFs">
-    <h2 data-i="k36" id="hFs">Und wie ändern sich die Regeln?</h2>
-    <p data-i="k37" class="muted" style="margin:0">Es gibt <b>keine Abstimmung</b>: Jeder entscheidet selbst, welche Software er laufen lässt. <b>Soft Fork</b> heißt: Regeln werden strenger, alte Nodes machen weiter mit. <b>Hard Fork</b> heißt: Regeln werden lockerer, die Kette kann sich <b>spalten</b>. Probier aus, was passiert:</p>
+    <h2 data-i="k36" id="hFs">5 · Und wie ändern sich die Regeln?</h2>
+    <p data-i="k37" class="muted" style="margin:0">Es gibt <b>keine Abstimmung</b>: Jeder entscheidet selbst, welche Software er laufen lässt. Probier aus, was passiert:</p>
     <div class="fseg" id="fType">
-      <button data-i="k38" class="btn ghost" data-t="soft" type="button" aria-pressed="true">🟢 Soft Fork<small>z. B. „Neue Adress-Art, alte Regeln bleiben gültig“</small></button>
-      <button data-i="k39" class="btn ghost" data-t="hard" type="button" aria-pressed="false">🔴 Hard Fork<small>z. B. „Blöcke dürfen 8-mal größer sein“</small></button>
+      <button data-i="k38" class="btn ghost" data-t="soft" type="button" aria-pressed="true">🟢 Soft Fork<small>Regeln werden <b>strenger</b>, alte Nodes machen weiter mit. Z. B. neue Adress-Art</small></button>
+      <button data-i="k39" class="btn ghost" data-t="hard" type="button" aria-pressed="false">🔴 Hard Fork<small>Regeln werden <b>lockerer</b>, die Kette kann sich spalten. Z. B. 8-mal größere Blöcke</small></button>
     </div>
     <div class="row" style="margin-top:12px"><label data-i="k40" for="fUp">So viele Nodes und Miner machen mit</label><input id="fUp" type="range" min="0" max="100" step="5" value="60"><b id="fUpV" class="num">60 %</b></div>
     <div class="fdots" id="fDots" aria-hidden="true"></div>
     <div class="fchains" data-hold id="fChains"></div>
     <div class="fres" data-hold id="fRes" aria-live="polite"></div>
-    <ul class="ftl" id="fTl"></ul>
-  </section>
-
-  <section class="card" aria-labelledby="hDs">
-    <h2 data-i="k41" id="hDs">Wer entwickelt Bitcoin eigentlich?</h2>
+    <details class="more"><summary data-i="k70">Echte Beispiele: SegWit, Taproot, Bitcoin Cash</summary><div class="mi"><ul class="ftl" id="fTl"></ul></div></details>
+    <details class="more"><summary data-i="k41">Wer entwickelt Bitcoin eigentlich?</summary><div class="mi">
     <div class="dev">
+
+
       <div data-i="k42"><b>👩‍💻 Open Source</b>Der Code ist <b>öffentlich</b>. Jeder kann ihn lesen, prüfen und Verbesserungen vorschlagen. Die bekannteste Software heißt <b>Bitcoin Core</b>, gepflegt von Freiwilligen und gesponserten Entwicklern weltweit.</div>
       <div data-i="k43"><b>📝 Vorschläge (BIPs)</b>Größere Änderungen werden als <b>Bitcoin Improvement Proposal</b> aufgeschrieben und oft jahrelang öffentlich diskutiert und getestet.</div>
       <div data-i="k44"><b>🗳️ Die Nodes entscheiden</b>Entwickler können nichts erzwingen. Erst wenn <b>Nutzer ihre Node aktualisieren</b> und Miner mitziehen, wird eine Änderung zur Regel. Deshalb ist Bitcoin bewusst langsam.</div>
-    </div>
+    </div></div></details>
   </section>
 
   <section class="card" aria-labelledby="h3s">
@@ -164,7 +163,7 @@
   <p data-i="k57" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
 </div>
 
-<script type="application/json" id="i18n">{"k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Node<\/span> Watch", "k4": "Thousands of computers all over the world check every block by the same rules. These are the nodes. They obey nobody, only the rules.", "k5": "Two nodes, one truth <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "Two independent operators, each with their own node. Do they see the same latest block?", "k7": "mempool.space", "k8": "blockstream.info", "k9": "Your block travels the world", "k10": "Tap a node: a miner finds a block there. Every node <b>checks<\/b> it and passes it on to its neighbours. Watch how fast it goes around the globe.", "k11": "Nodes with the block", "k12": "0 of 0", "k13": "Real time (approx.)", "k14": "⛏ Find a block", "k15": "🦹 Send a forged block", "k16": "In reality, a new block reaches most of the roughly 20,000 reachable nodes within <b>a few seconds<\/b>.", "k17": "Can miners cheat?", "k18": "Choose a block. The dots below are nodes; each one checks it itself.", "k19": "How many miners join the cheating? <span style=\"color:var(--gold)\">orange<\/span> = cheaters", "k20": "Miners in favour", "k21": "Nodes accept", "k22": "And what can miners do after all?", "k23": "With more than half of the computing power (51% attack), miners could <b>block transactions<\/b> or reverse a recent payment of their own. That would be extremely expensive. But they still can't <b>change the rules<\/b>, i.e. create more coins or take other people's coins.", "k24": "🗄️ Full node", "k25": "Downloads and checks the whole blockchain.", "k26": "✂️ Pruned node", "k27": "Also checks everything, but deletes old blocks.", "k28": "📱 Light client", "k29": "Checks only parts and trusts other nodes.", "k30": "Remember: <b>miners propose blocks, nodes check the rules.<\/b>", "k31": "And can nodes cheat?", "k32": "A node is just a computer running the Bitcoin software. What happens if someone modifies their node so it lies?", "k33": "😈 Node 1 credits itself 1,000 BTC", "k34": "↺ Reset", "k35": "Six nodes, each with its own copy of the blockchain. Tap the button.", "k36": "And how do the rules change?", "k37": "There is <b>no vote<\/b>: everyone decides for themselves which software to run. <b>Soft fork<\/b> means: rules get stricter, old nodes keep going along. <b>Hard fork<\/b> means: rules get looser, the chain can <b>split<\/b>. Try out what happens:", "k38": "🟢 Soft fork<small>e.g. “new address type, old rules stay valid”<\/small>", "k39": "🔴 Hard fork<small>e.g. “blocks may be 8 times bigger”<\/small>", "k40": "This many nodes and miners go along", "k41": "Who actually develops Bitcoin?", "k42": "<b>👩‍💻 Open source<\/b>The code is <b>public<\/b>. Anyone can read it, check it and suggest improvements. The best-known software is called <b>Bitcoin Core<\/b>, maintained by volunteers and sponsored developers worldwide.", "k43": "<b>📝 Proposals (BIPs)<\/b>Bigger changes are written up as a <b>Bitcoin Improvement Proposal<\/b> and often discussed and tested in public for years.", "k44": "<b>🗳️ The nodes decide<\/b>Developers can't force anything. Only when <b>users update their node<\/b> and miners follow does a change become a rule. That's why Bitcoin is deliberately slow.", "k45": "Remember this", "k46": "Anyone can check", "k47": "A node runs on a <b>simple computer<\/b> and downloads the whole chain itself. No trust needed.", "k48": "Miners propose", "k49": "Miners build blocks, but <b>nodes decide<\/b> whether they're valid. Invalid blocks are simply ignored.", "k50": "No boss", "k51": "There's no company and no server that can be switched off. Rules only change when users, companies and miners adopt the new software <b>broadly and voluntarily<\/b>.", "k52": "Full, pruned, light", "k53": "Full and pruned nodes <b>check everything themselves<\/b>. Light clients save space, but trust third-party servers in return.", "k54": "Test yourself: 3 questions", "k55": "Sources", "k56": "Block height estimated by the Bitcoin rules; real nodes are shown e.g. by <a href=\"https://mempool.space\">mempool.space<\/a> and <a href=\"https://blockstream.info\">blockstream.info<\/a>. The vote is a simplified simulation: real nodes check hundreds of rules, such as reward, signatures, block size and double spends.", "k57": "Entertainment and learning, not investment advice.", "k58@aria-label": "Next", "_title": "Node Watch · Bitcoin Voyage", "_desc": "Lernwelt: Was Nodes sind, warum niemand die Regeln von Bitcoin allein ändern kann und warum Dezentralität zählt.", "k9001@aria-label": "World map with nodes"}</script>
+<script type="application/json" id="i18n">{"k70": "Real examples: SegWit, Taproot, Bitcoin Cash", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "<span class=\"btc\">Node<\/span> Watch", "k4": "Thousands of computers all over the world check every block by the same rules. These are the nodes. They obey nobody, only the rules.", "k5": "1 · Two nodes, one truth <span class=\"mode\" id=\"mode\">Connecting …<\/span>", "k6": "Two independent operators, each with their own node. Do they see the same latest block?", "k7": "mempool.space", "k8": "blockstream.info", "k9": "2 · Your block travels the world", "k10": "Tap a node: a miner finds a block there. Every node <b>checks<\/b> it and passes it on to its neighbours. Watch how fast it goes around the globe.", "k11": "Nodes with the block", "k12": "0 of 0", "k13": "Real time (approx.)", "k14": "⛏ Find a block", "k15": "🦹 Send a forged block", "k16": "In reality, a new block reaches most of the roughly 20,000 reachable nodes within <b>a few seconds<\/b>.", "k17": "3 · Can miners cheat?", "k18": "Choose a block. The dots below are nodes; each one checks it itself.", "k19": "How many miners join the cheating? <span style=\"color:var(--gold)\">orange<\/span> = cheaters", "k20": "Miners in favour", "k21": "Nodes accept", "k22": "And what can miners do after all?", "k23": "With more than half of the computing power (51% attack), miners could <b>block transactions<\/b> or reverse a recent payment of their own. That would be extremely expensive. But they still can't <b>change the rules<\/b>, i.e. create more coins or take other people's coins.", "k24": "🗄️ Full node", "k25": "Downloads and checks the whole blockchain.", "k26": "✂️ Pruned node", "k27": "Also checks everything, but deletes old blocks.", "k28": "📱 Light client", "k29": "Checks only parts and trusts other nodes.", "k30": "Remember: <b>miners propose blocks, nodes check the rules.<\/b>", "k31": "4 · And can nodes cheat?", "k32": "A node is just a computer running the Bitcoin software. What happens if someone modifies their node so it lies?", "k33": "😈 Node 1 credits itself 1,000 BTC", "k34": "↺ Reset", "k35": "Six nodes, each with its own copy of the blockchain. Tap the button.", "k36": "5 · And how do the rules change?", "k37": "There is <b>no vote<\/b>: everyone decides for themselves which software to run. Try out what happens:", "k38": "🟢 Soft fork<small>Rules get <b>stricter<\/b>, old nodes keep going along. E.g. a new address type<\/small>", "k39": "🔴 Hard fork<small>Rules get <b>looser<\/b>, the chain can split. E.g. 8 times bigger blocks<\/small>", "k40": "This many nodes and miners go along", "k41": "Who actually develops Bitcoin?", "k42": "<b>👩‍💻 Open source<\/b>The code is <b>public<\/b>. Anyone can read it, check it and suggest improvements. The best-known software is called <b>Bitcoin Core<\/b>, maintained by volunteers and sponsored developers worldwide.", "k43": "<b>📝 Proposals (BIPs)<\/b>Bigger changes are written up as a <b>Bitcoin Improvement Proposal<\/b> and often discussed and tested in public for years.", "k44": "<b>🗳️ The nodes decide<\/b>Developers can't force anything. Only when <b>users update their node<\/b> and miners follow does a change become a rule. That's why Bitcoin is deliberately slow.", "k45": "Remember this", "k46": "Anyone can check", "k47": "A node runs on a <b>simple computer<\/b> and downloads the whole chain itself. No trust needed.", "k48": "Miners propose", "k49": "Miners build blocks, but <b>nodes decide<\/b> whether they're valid. Invalid blocks are simply ignored.", "k50": "No boss", "k51": "There's no company and no server that can be switched off. Rules only change when users, companies and miners adopt the new software <b>broadly and voluntarily<\/b>.", "k52": "Full, pruned, light", "k53": "Full and pruned nodes <b>check everything themselves<\/b>. Light clients save space, but trust third-party servers in return.", "k54": "Test yourself: 3 questions", "k55": "Sources", "k56": "Block height estimated by the Bitcoin rules; real nodes are shown e.g. by <a href=\"https://mempool.space\">mempool.space<\/a> and <a href=\"https://blockstream.info\">blockstream.info<\/a>. The vote is a simplified simulation: real nodes check hundreds of rules, such as reward, signatures, block size and double spends.", "k57": "Entertainment and learning, not investment advice.", "k58@aria-label": "Next", "_title": "Node Watch · Bitcoin Voyage", "_desc": "Lernwelt: Was Nodes sind, warum niemand die Regeln von Bitcoin allein ändern kann und warum Dezentralität zählt.", "k9001@aria-label": "World map with nodes"}</script>
 <script src="../lern.js?v=170"></script>
 <script>
 /* =====================================================================
@@ -202,13 +201,25 @@ compare(); setInterval(compare, 60000);
 
 // ---------- Können Nodes schummeln? Jede Node prüft selbst, Lügen werden abgelehnt ----------
 {
-  const draw = st => { $("nring").innerHTML = Array.from({length: 6}, (_, i) => {
-      const bad = i === 0 && st, cls = bad ? (st >= 2 ? "bad off" : "bad") : st >= 2 ? "rej" : "";
-      return Lern.t(`<div class="${cls}"><span>${bad ? "😈" : "🖥️"}</span><b>Node ${i + 1}</b><small>${bad ? (st >= 2 ? "allein" : "+1.000 BTC?") : st >= 2 ? "✗ abgelehnt" : st ? "prüft …" : "✓ gleiche Kette"}</small></div>`, `<div class="${cls}"><span>${bad ? "😈" : "🖥️"}</span><b>Node ${i + 1}</b><small>${bad ? (st >= 2 ? "alone" : "+1,000 BTC?") : st >= 2 ? "✗ rejected" : st ? "checking …" : "✓ same chain"}</small></div>`); }).join(""); };
-  let t = 0; draw(0);
-  $("nCheat").onclick = () => { clearTimeout(t); draw(1); $("nN").innerHTML = Lern.t("Node 1 schickt einen Block, in dem sie sich <b>1.000 BTC aus dem Nichts</b> gutschreibt. Alle anderen Nodes prüfen ihn …", "Node 1 sends a block in which it credits itself <b>1,000 BTC out of nothing</b>. All other nodes check it …");
-    t = setTimeout(() => { draw(2); $("nN").innerHTML = Lern.t("<b>Abgelehnt!</b> Jede Node prüft selbst nach denselben Regeln: Geld aus dem Nichts ist verboten. Die schummelnde Node wird ignoriert und rechnet ab jetzt <b>allein</b> auf einer Kette, die niemand anerkennt. Ihre „1.000 BTC“ sind wertlos. Darum gilt: Je mehr Menschen selbst eine Node betreiben, desto sicherer ist Bitcoin.", "<b>Rejected!</b> Every node checks for itself by the same rules: money out of nothing is forbidden. The cheating node is ignored and from now on computes <b>alone</b> on a chain nobody recognises. Its “1,000 BTC” are worthless. That's why: the more people run a node themselves, the more secure Bitcoin is."); }, 1800); };
-  $("nReset").onclick = () => { clearTimeout(t); draw(0); $("nN").textContent = Lern.t("Sechs Nodes, jede mit ihrer eigenen Kopie der Blockchain. Tipp auf den Knopf.", "Six nodes, each with its own copy of the blockchain. Tap the button."); };
+  // st: 0 Ruhe · 1 prüfen (k Nodes haben schon abgelehnt) · 2 fertig. Der Ablauf steht als Liste da und bleibt lesbar.
+  const draw = (st, k = 0) => { $("nring").innerHTML = Array.from({length: 6}, (_, i) => {
+      const bad = i === 0 && st, rej = !bad && st && (st >= 2 || i <= k), cls = bad ? (st >= 2 ? "bad off" : "bad") : rej ? "rej" : "";
+      const tx = bad ? (st >= 2 ? Lern.t("allein", "alone") : "+1.000 BTC?") : rej ? Lern.t("✗ abgelehnt", "✗ rejected") : st ? Lern.t("prüft …", "checking …") : Lern.t("✓ gleiche Kette", "✓ same chain");
+      return `<div class="${cls}"><span>${bad ? "😈" : "🖥️"}</span><b>Node ${i + 1}</b><small>${tx}</small></div>`; }).join(""); };
+  let T = []; const stop = () => { T.forEach(clearTimeout); T = []; };
+  const slow = matchMedia("(prefers-reduced-motion: reduce)").matches ? .2 : 1;
+  const log = steps => $("nN").innerHTML = `<ol class="nlog">${steps.map(x => `<li>${x}</li>`).join("")}</ol>`;
+  draw(0);
+  $("nCheat").onclick = () => { stop(); $("nCheat").disabled = true; draw(1, 0);
+    const s1 = Lern.t("😈 Node 1 schickt einen Block mit <b>1.000 BTC aus dem Nichts</b>.", "😈 Node 1 sends a block with <b>1,000 BTC out of nothing</b>.");
+    const s2 = Lern.t("🔍 Die anderen Nodes prüfen ihn, jede selbst, nach denselben Regeln …", "🔍 The other nodes check it, each one itself, by the same rules …");
+    const s3 = Lern.t("<b>❌ Abgelehnt!</b> Geld aus dem Nichts verstößt gegen die Regeln. Node 1 rechnet jetzt <b>allein</b>, ihre „1.000 BTC“ sind wertlos.", "<b>❌ Rejected!</b> Money out of nothing breaks the rules. Node 1 now computes <b>alone</b>, its “1,000 BTC” are worthless.");
+    const s4 = `<span class="muted">${Lern.t("Darum gilt: Je mehr Menschen selbst eine Node betreiben, desto sicherer ist Bitcoin.", "That's why: the more people run a node themselves, the more secure Bitcoin is.")}</span>`;
+    log([s1]);
+    T.push(setTimeout(() => log([s1, s2]), 1400 * slow));
+    for (let k = 1; k <= 5; k++) T.push(setTimeout(() => draw(1, k), (2300 + k * 550) * slow));
+    T.push(setTimeout(() => { draw(2); log([s1, s2, s3, s4]); $("nCheat").disabled = false; }, (2300 + 6 * 550) * slow)); };
+  $("nReset").onclick = () => { stop(); $("nCheat").disabled = false; draw(0); $("nN").textContent = Lern.t("Sechs Nodes, jede mit ihrer eigenen Kopie der Blockchain. Tipp auf den Knopf.", "Six nodes, each with its own copy of the blockchain. Tap the button."); };
 }
 // ---------- 2) Können Miner schummeln? ----------
 // [Knopf, was im Block steht, gültig?, Erklärung]
