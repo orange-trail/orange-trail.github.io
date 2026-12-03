@@ -42,6 +42,8 @@
 @keyframes shine{to{transform:translateX(100%)}}
 .fdi .fde{font-size:30px;line-height:1;grid-row:span 2} .fdi .fdk{display:block;font:800 11px var(--f-num,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .fdi b{font-size:16px} .fdi p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.45} .fdi .pr{display:inline-block;margin-top:6px}
+.fdsum{display:flex;flex-wrap:nowrap!important;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,201,77,.6);background:rgba(255,201,77,.1)}
+.fdsum b{font-size:22px;color:var(--gold);white-space:nowrap} .fdsum small{display:block;color:var(--muted);font-size:12px}
 .fdi .fda{grid-column:1/-1;margin-top:8px} .fdi .fda .btn{display:flex;height:40px;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
 .fdi .fda .ln{color:var(--gold);font-weight:800;font-size:14px}
 .fdx{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;opacity:0;animation:pop .5s ease var(--d) forwards}
@@ -95,12 +97,14 @@
         <h3 data-i="k26">BitBox Steelwallet</h3>
         <span data-i="k27" class="fit">Passt zu BitBox und Trezor (12, 18, 20 oder 24 Wörter)</span>
         <ul><li data-i="k28">🔩 Die ersten 4 Buchstaben je Wort werden <b>eingeschlagen</b>, das reicht</li><li data-i="k29">🔥 Übersteht Feuer, Wasser und Rost</li><li data-i="k30" class="con">Nachteil: einmal geschlagen, nicht mehr änderbar</li></ul>
+        <span data-i="k57" class="pr">ca. 65 € · Stand 12/2026</span>
         <a data-i="k31" class="btn" data-hw="bbsteel" href="https://bitbox.swiss/steelwallet" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
       <div class="hwc">
         <h3 data-i="k32">SEEDOR Safe · Starter Set</h3>
         <span data-i="k33" class="fit">Passt, wenn du ganze Wörter statt Abkürzungen willst</span>
         <ul><li data-i="k34">🔩 Jedes Wort <b>vollständig</b> auf eine eigene Stahlscheibe stempeln</li><li data-i="k35">📦 Alles dabei: Kapsel, Hammer, Stempel, Scheiben, <b>Siegel</b></li><li data-i="k56">🔄 Neue Wallet? <b>Neue Scheiben</b>, die Kapsel bleibt</li><li data-i="k36" class="con">Nachteil: teurer, Stempeln braucht etwas Geduld</li></ul>
+        <span data-i="k58" class="pr">149 € · Stand 12/2026</span>
         <a data-i="k37" class="btn" data-hw="seedor" href="https://seedor.io/" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
     </div>
@@ -111,6 +115,7 @@
         <h3 data-i="k42">BitBox Tamper-evident Bags</h3>
         <span data-i="k43" class="fit">Wer öffnet, hinterlässt sichtbare Spuren. 5 Beutel, durchsichtig</span>
         <ul><li data-i="k44">📦 Platz für Backup und Gerät</li><li data-i="k45" class="con">Nachteil: jeder Beutel nur einmal nutzbar</li></ul>
+        <span data-i="k59" class="pr">ca. 17 € · Stand 12/2026</span>
         <a data-i="k46" class="btn" data-hw="bbbags" href="https://bitbox.swiss/tamper-evident-bags" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
     </div>
@@ -158,7 +163,7 @@
 "k50": "<b>Devices with pre-printed words<\/b>: a genuine device creates the words itself. Pre-printed means someone else knows them.",
 "k51": "<b>\"Recovery services\"<\/b> that ask for your words: that is always a <a href=\"../betrug/\">scam<\/a>.",
 "k52": "<b>Cloud, photo or password manager<\/b> for the words: anything online can be hacked.",
-"k53": "🛡️ Only buy <b>directly from the manufacturer<\/b>. Prices rounded, as of December 2026. No investment advice. Your answers stay in your browser and are not saved."}</script>
+"k53": "🛡️ Only buy <b>directly from the manufacturer<\/b>. Prices rounded, as of December 2026. No investment advice. Your answers stay in your browser and are not saved.", "k57": "approx. €65 · as of 12/2026", "k58": "€149 · as of 12/2026", "k59": "approx. €17 · as of 12/2026"}</script>
 <script src="../lern.js?v=163"></script>
 <script>
 /* AUSRÜSTUNGS-FINDER: 3 bis 5 Fragen → passendes Set. Nichts wird gespeichert.
@@ -191,6 +196,7 @@
     const bk = $("fdBack"); if (bk) bk.onclick = () => { const done = seq().filter(x => x in A); delete A[done[done.length - 1]]; ask(); };
   }
 
+  const eur = n => n ? t(`ca. ${n} €`, `approx. €${n}`) : t("0 €", "€0");
   const buy = k => { const a = document.querySelector(`#all a[data-hw="${k}"]`); if (!a) return "";
     const lab = a.nextElementSibling && a.nextElementSibling.tagName === "SMALL" ? a.nextElementSibling.outerHTML : "";
     const c = a.cloneNode(true); c.removeAttribute("data-i"); return c.outerHTML + lab; };
@@ -198,24 +204,25 @@
   function result(){
     const w = wallet(), it = [];
     it.push(w === "bitbox"
-      ? {k: "bitbox", e: "🔐", c: t("Hardware-Wallet", "Hardware wallet"), n: "BitBox02 Nova · Bitcoin-only", pr: t("ca. 175 €", "approx. €175"),
+      ? {k: "bitbox", e: "🔐", c: t("Hardware-Wallet", "Hardware wallet"), n: "BitBox02 Nova · Bitcoin-only", eu: 175,
          y: A.dev === "ios" ? t("Weil du ein <b>iPhone</b> nutzt: Die BitBox funktioniert direkt damit.", "Because you use an <b>iPhone</b>: the BitBox works with it directly.")
                             : t("Für dein <b>Budget um 175 €</b> bekommst du mehr Komfort: Touch-Display und eine App, die dich führt.", "Your <b>budget of around €175</b> gets you more comfort: touchscreen and an app that guides you.")}
-      : {k: "trezor", e: "🔐", c: t("Hardware-Wallet", "Hardware wallet"), n: "Trezor Safe 3 · Bitcoin-only", pr: t("ca. 80 €", "approx. €80"),
+      : {k: "trezor", e: "🔐", c: t("Hardware-Wallet", "Hardware wallet"), n: "Trezor Safe 3 · Bitcoin-only", eu: 80,
          y: t("Passt zu deinem <b>Budget um 80 €</b>: solides Gerät mit offener Firmware zum kleinen Preis.", "Fits your <b>budget of around €80</b>: a solid device with open firmware at a small price.")});
-    if (A.bak === "paper") it.push({e: "📝", c: "Backup", n: t("Papier-Backup", "Paper backup"),
+    if (A.bak === "paper") it.push({e: "📝", c: "Backup", n: t("Papier-Backup", "Paper backup"), eu: 0,
       y: t("<b>Kostet nichts.</b> Schreib die Wörter sorgfältig ab und prüf sie mit der Backup-Prüfung deines Geräts. Stahl kannst du später nachrüsten.", "<b>Costs nothing.</b> Copy the words carefully and check them with your device's backup check. You can upgrade to steel later."),
       l: ["../seed/", t("Im Seed-Trainer üben →", "Practise in the Seed Trainer →")]});
-    else if (A.stl === "full") it.push({k: "seedor", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "SEEDOR Safe · Starter Set",
+    else if (A.stl === "full") it.push({k: "seedor", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "SEEDOR Safe · Starter Set", eu: 149,
       y: t("<b>Ganze Wörter</b> statt Abkürzungen, später leicht lesbar. Die Kapsel kannst du wiederverwenden.", "<b>Full words</b> instead of abbreviations, easy to read later. The capsule is reusable.")});
-    else it.push({k: "bbsteel", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "BitBox Steelwallet",
+    else it.push({k: "bbsteel", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "BitBox Steelwallet", eu: 65,
       y: t("<b>Schlicht und günstig:</b> Die ersten 4 Buchstaben je Wort reichen, und es übersteht Feuer und Wasser.", "<b>Plain and cheap:</b> the first 4 letters of each word are enough, and it survives fire and water.") + (w === "trezor" ? t(" Auch die <b>20 Wörter</b> deines Trezor passen drauf.", " The <b>20 words</b> of your Trezor fit too.") : "")});
-    if (A.bag === "yes") it.push({k: "bbbags", e: "🔒", c: t("Schutz", "Protection"), n: "BitBox Tamper-evident Bags",
+    if (A.bag === "yes") it.push({k: "bbbags", e: "🔒", c: t("Schutz", "Protection"), n: "BitBox Tamper-evident Bags", eu: 17,
       y: t("Du siehst sofort, ob jemand dein Backup <b>geöffnet</b> hat. Die Beutel-Nummer kommt in deinen Notfall-Brief.", "You see at once whether someone has <b>opened</b> your backup. The bag number goes into your emergency letter.")});
     const d = i => `--d:${(.15 + i * .2).toFixed(2)}s`;
     $("fdq").innerHTML = `<div class="fdr fdq"><p class="fdn">${t("Fertig", "Done")}</p><h2>🎉 ${t("Dein Set ist fertig!", "Your set is ready!")}</h2><p class="sub">${t(`${it.length} Teile, passend zu deinen Antworten.`, `${it.length} items, matching your answers.`)}</p>
-      ${it.map((x, i) => `<div class="fdi" style="${d(i)}"><span class="fde" aria-hidden="true">${x.e}</span><div><span class="fdk">${x.c}</span><b>${x.n}</b><p>${x.y}</p>${x.pr ? `<span class="pr">${x.pr}</span>` : ""}</div>
+      ${it.map((x, i) => `<div class="fdi" style="${d(i)}"><span class="fde" aria-hidden="true">${x.e}</span><div><span class="fdk">${x.c}</span><b>${x.n}</b><p>${x.y}</p><span class="pr">${eur(x.eu)}</span></div>
         <div class="fda">${x.k ? buy(x.k) : `<a class="ln" href="${x.l[0]}">${x.l[1]}</a>`}</div></div>`).join("")}
+      <div class="fdsum fdx" style="${d(it.length)}"><span>${t("Gesamt", "Total")}<small>${t("gerundet, Stand 12/2026, ggf. plus Versand", "rounded, as of 12/2026, shipping may apply")}</small></span><b>${eur(it.reduce((a, x) => a + x.eu, 0))}</b></div>
       <div class="fdx" style="${d(it.length)}"><button type="button" class="btn ghost" id="fdAgain">🔄 ${t("Nochmal", "Start over")}</button></div>
       <p class="fdnext fdx" style="${d(it.length)}">🧭 ${t("Danach: Gerät richtig einrichten in der", "Next: set up your device properly in the")} <a href="../einrichten/">${t("Wallet-Werkstatt", "Wallet Workshop")}</a>${A.bag === "yes" ? ` · ${t("und einen", "and make an")} <a href="../notfall/">${t("Notfall-Plan", "Emergency Plan")}</a>` : ""}.</p></div>`;
     $("fdAgain").onclick = () => { A = {}; ask(); };
