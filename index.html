@@ -113,7 +113,7 @@ details.fold > summary .sm{font-size:13px;white-space:nowrap}
 details.fold > summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23ffc94d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
 details.fold[open] > summary::after{transform:rotate(180deg)}
 details.fold[open] > summary{margin-bottom:12px}
-.intro{position:fixed;inset:0;z-index:90;background:rgba(5,7,25,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fin .3s both}
+.intro{position:fixed;inset:0;z-index:90;background:rgba(5,7,25,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:fin .3s both} .intro{overflow-y:auto;overscroll-behavior:contain} .intro>.ibox{margin:auto 0}
 .ibox{position:relative;width:min(420px,100%);border-radius:24px;border:3px solid #0d1230;background:linear-gradient(#232a6a,#141a48);box-shadow:6px 6px 0 #0d1230;padding:26px 20px 20px;text-align:center;animation:fin .35s both}
 .ibox h2{margin:12px 0 6px;font:900 24px var(--f-display)} .ibox p{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--muted)} .ibox p b{color:var(--ink)}
 .ipic{display:grid;place-items:center;height:110px} .ipic img{border-radius:22%;filter:drop-shadow(0 8px 18px #0008)} .ipic .ib{width:96px;height:96px;display:block} .ipic .ib svg{width:100%;height:100%}
@@ -125,7 +125,7 @@ details.fold[open] > summary{margin-bottom:12px}
 .iwel h2{font-size:27px;line-height:1.15;margin:8px 0 8px} .iwel h2 span{color:var(--gold)} .iwel p{margin-bottom:14px}
 .istep{list-style:none;display:flex;gap:6px;justify-content:center;margin:0 0 12px;padding:0;counter-reset:s} .istep li{flex:1;min-width:0;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 2px;font:800 clamp(11px,3.4vw,13px) var(--f-body);color:var(--ink)} .istep b{display:block;font-size:20px;margin-bottom:2px}
 .ichips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 16px} .ichips span{font:700 12.5px var(--f-body);color:var(--muted);background:rgba(0,0,0,.2);border-radius:99px;padding:5px 10px}
-.iwel .ign{width:100%;justify-content:center;font-size:17px} .iwel .ikw{width:100%;justify-content:center;margin-top:8px} .ilook{display:block;width:100%;margin:8px 0 6px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} .iwel small{display:block;color:var(--muted);font-size:12px;opacity:.8}
+.iwel .ign{width:100%;justify-content:center;font-size:17px} .iwel .ikw{width:100%;justify-content:center;margin-top:8px} .iwel .ign,.iwel .ikw{flex-direction:column;height:auto;min-height:52px;padding:9px 14px;gap:2px;line-height:1.25;text-align:center} .iwel .bsub{font-size:12.5px;font-weight:700;opacity:.85} .iwel .ign .bsub{color:#4a2a00;opacity:.9} .ilook{display:block;width:100%;margin:8px 0 6px;background:none;border:0;color:var(--muted);font:700 14px var(--f-body);padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} .iwel small{display:block;color:var(--muted);font-size:12px;opacity:.8}
 .calm .iev span,.calm .iev i{animation:none}
  @media(max-width:360px){.stats{grid-template-columns:1fr 1fr} .stats > :first-child{grid-column:1/-1}}
 .film{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 30%,#1a2160,#070a1e 75%);display:grid;place-items:center;padding:56px 16px 24px;animation:fIn .4s ease;cursor:pointer}
@@ -372,8 +372,8 @@ html.noscroll{overflow:hidden}
       <p>With every level your rank grows: you start as <b>plankton</b> and become a <b>humpback whale</b>. Here you grow through knowledge, not money. ${Lern.PATH.length} short levels in 6 worlds, each world ends with a boss.</p>
       <ol class="istep"><li><b>🎛️</b>Try it</li><li><b>💡</b>Understand</li><li><b>✅</b>Quiz</li></ol>
       <div class="ichips"><span>⏱️ about 5 min per level</span><span>🎓 no prior knowledge</span><span>🔒 no sign-up</span></div>`)}
-      <a class="btn ign" href="${first[1]}">🐚 ${L("Los geht's", "Let's go")}: ${first[0]}</a>
-      <a class="btn ghost ikw" href="kurzweg/">🛡️ ${L("Ich will Bitcoin sicher kaufen", "I want to buy bitcoin safely")}</a>
+      <a class="btn ign" href="${first[1]}"><b>🧭 ${L("Von vorne starten", "Start from the beginning")}</b><small class="bsub">${L(`${Lern.PATH.length} Level · vom Geld zu Bitcoin`, `${Lern.PATH.length} levels · from money to bitcoin`)}</small></a>
+      <a class="btn ghost ikw" href="kurzweg/"><b>🛡️ ${L("Schnellstart: Bitcoin sicher kaufen", "Quick start: buy bitcoin safely")}</b><small class="bsub">${L("5 Level · ca. 30 Min. · für Eilige", "5 levels · about 30 min · for the impatient")}</small></a>
       <button type="button" class="ilook">${L("Erst mal umschauen", "Look around first")}</button>
       <small>${L("Kostenlos, ohne Konto. Dein Fortschritt bleibt in diesem Browser.", "Free, no account. Your progress stays in this browser.")}</small></div>`;
     o.querySelector(".isk").onclick = () => end(false); o.querySelector(".ilook").onclick = () => end(true);
