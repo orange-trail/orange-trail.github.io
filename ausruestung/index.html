@@ -93,13 +93,13 @@
     <div class="hwg">
       <div class="hwc">
         <h3 data-i="k26">BitBox Steelwallet</h3>
-        <span data-i="k27" class="fit">Passt zu 12-, 18- oder 24-Wort-Backups, z. B. von BitBox</span>
+        <span data-i="k27" class="fit">Passt zu BitBox und Trezor (12, 18, 20 oder 24 Wörter)</span>
         <ul><li data-i="k28">🔩 Die ersten 4 Buchstaben je Wort werden <b>eingeschlagen</b>, das reicht</li><li data-i="k29">🔥 Übersteht Feuer, Wasser und Rost</li><li data-i="k30" class="con">Nachteil: einmal geschlagen, nicht mehr änderbar</li></ul>
         <a data-i="k31" class="btn" data-hw="bbsteel" href="https://bitbox.swiss/steelwallet" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
       <div class="hwc">
         <h3 data-i="k32">SEEDOR Safe · Starter Set</h3>
-        <span data-i="k33" class="fit">Passt, wenn du ganze Wörter statt Abkürzungen willst, auch für Trezor</span>
+        <span data-i="k33" class="fit">Passt, wenn du ganze Wörter statt Abkürzungen willst</span>
         <ul><li data-i="k34">🔩 Jedes Wort <b>vollständig</b> auf eine eigene Stahlscheibe stempeln</li><li data-i="k35">📦 Alles dabei: Kapsel, Hammer, Stempel, Scheiben, <b>Siegel</b></li><li data-i="k56">🔄 Neue Wallet? <b>Neue Scheiben</b>, die Kapsel bleibt</li><li data-i="k36" class="con">Nachteil: teurer, Stempeln braucht etwas Geduld</li></ul>
         <a data-i="k37" class="btn" data-hw="seedor" href="https://seedor.io/" target="_blank" rel="sponsored noopener">Zum Hersteller ↗</a>
       </div>
@@ -141,10 +141,10 @@
 "k20": "approx. €80 · as of 12/2026", "k21": "To the manufacturer ↗",
 "k22": "🔍 The detailed comparison is in the <a href=\"../wallets/\">Wallet Check<\/a>.",
 "k24": "🔩 Steel backup",
-"k26": "BitBox Steelwallet", "k27": "Fits 12, 18 or 24-word backups, e.g. from BitBox",
+"k26": "BitBox Steelwallet", "k27": "Fits BitBox and Trezor (12, 18, 20 or 24 words)",
 "k28": "🔩 The first 4 letters of each word are <b>punched in<\/b>, that is enough", "k29": "🔥 Survives fire, water and rust", "k30": "Downside: once punched, it can't be changed",
 "k31": "To the manufacturer ↗",
-"k32": "SEEDOR Safe · Starter Set", "k33": "A fit if you want full words instead of abbreviations, works for Trezor too",
+"k32": "SEEDOR Safe · Starter Set", "k33": "A fit if you want full words instead of abbreviations",
 "k34": "🔩 Stamp each word <b>in full<\/b> onto its own steel disk", "k35": "📦 Everything included: capsule, hammer, stamps, disks, <b>seals<\/b>", "k56": "🔄 New wallet? <b>New disks<\/b>, the capsule stays", "k36": "Downside: pricier, stamping takes some patience",
 "k37": "To the manufacturer ↗",
 "k38": "🔍 How to keep the words safe is practised in the <a href=\"../seed/\">Seed Trainer<\/a>.",
@@ -174,8 +174,7 @@
   };
   let A = {};
   const wallet = () => A.dev === "ios" || A.pri === "comfy" ? "bitbox" : A.pri === "cheap" ? "trezor" : null;
-  // Trezor erzeugt 20 Wörter: Dafür passt SEEDOR (ganze Wörter) sicher, die Frage nach der Stahl-Art entfällt.
-  const seq = () => ["dev", A.dev !== "ios" && "pri", "bak", A.bak !== "paper" && wallet() !== "trezor" && "stl", "bag"].filter(Boolean);
+  const seq = () => ["dev", A.dev !== "ios" && "pri", "bak", A.bak !== "paper" && "stl", "bag"].filter(Boolean);
 
   function ask(){
     const s = seq(), k = s.find(x => !(x in A)), n = s.filter(x => x in A).length;
@@ -207,11 +206,10 @@
     if (A.bak === "paper") it.push({e: "📝", c: "Backup", n: t("Papier-Backup", "Paper backup"),
       y: t("<b>Kostet nichts.</b> Schreib die Wörter sorgfältig ab und prüf sie mit der Backup-Prüfung deines Geräts. Stahl kannst du später nachrüsten.", "<b>Costs nothing.</b> Copy the words carefully and check them with your device's backup check. You can upgrade to steel later."),
       l: ["../seed/", t("Im Seed-Trainer üben →", "Practise in the Seed Trainer →")]});
-    else if (w === "trezor" || A.stl === "full") it.push({k: "seedor", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "SEEDOR Safe · Starter Set",
-      y: w === "trezor" ? t("Ganze Wörter auf Stahl: passt sicher zu den <b>20 Wörtern</b> deines Trezor.", "Full words on steel: safely fits the <b>20 words</b> of your Trezor.")
-                        : t("<b>Ganze Wörter</b> statt Abkürzungen, später leicht lesbar. Die Kapsel kannst du wiederverwenden.", "<b>Full words</b> instead of abbreviations, easy to read later. The capsule is reusable.")});
+    else if (A.stl === "full") it.push({k: "seedor", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "SEEDOR Safe · Starter Set",
+      y: t("<b>Ganze Wörter</b> statt Abkürzungen, später leicht lesbar. Die Kapsel kannst du wiederverwenden.", "<b>Full words</b> instead of abbreviations, easy to read later. The capsule is reusable.")});
     else it.push({k: "bbsteel", e: "🔩", c: t("Stahl-Backup", "Steel backup"), n: "BitBox Steelwallet",
-      y: t("<b>Schlicht und günstig:</b> Die ersten 4 Buchstaben je Wort reichen, und es übersteht Feuer und Wasser.", "<b>Plain and cheap:</b> the first 4 letters of each word are enough, and it survives fire and water.")});
+      y: t("<b>Schlicht und günstig:</b> Die ersten 4 Buchstaben je Wort reichen, und es übersteht Feuer und Wasser.", "<b>Plain and cheap:</b> the first 4 letters of each word are enough, and it survives fire and water.") + (w === "trezor" ? t(" Auch die <b>20 Wörter</b> deines Trezor passen drauf.", " The <b>20 words</b> of your Trezor fit too.") : "")});
     if (A.bag === "yes") it.push({k: "bbbags", e: "🔒", c: t("Schutz", "Protection"), n: "BitBox Tamper-evident Bags",
       y: t("Du siehst sofort, ob jemand dein Backup <b>geöffnet</b> hat. Die Beutel-Nummer kommt in deinen Notfall-Brief.", "You see at once whether someone has <b>opened</b> your backup. The bag number goes into your emergency letter.")});
     const d = i => `--d:${(.15 + i * .2).toFixed(2)}s`;
