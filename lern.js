@@ -591,7 +591,7 @@ const Lern = (() => {
     const fin = k === "f", [img, name, taunt, Q] = fin ? FINAL : BOSSES[k], HP = fin ? 13 : 4, LIVES = fin ? 0 : 2, TIME = 15, first = markSeen(k);
     const [c1, c2] = BTH[k] || BTH.f, [HIT, MISS] = BLINES[k] || BLINES.f;
     const bg = document.createElement("div"); bg.className = "bossbg";
-    let i = 0, hp = HP, lives = LIVES, t = 0, timer = 0, lock = false, combo = 0, miss = 0, gone = false;
+    let i = 0, hp = HP, lives = LIVES, tl = 0, timer = 0, lock = false, combo = 0, miss = 0, gone = false;
     const mixQ = a => [...a].sort(() => Math.random() - .5), order = fin ? [...mixQ(MYTHS.flatMap(w => mixQ(w).slice(0, 2))), FINALM] : mixQ(Q).slice(0, 5);
     bg.innerHTML = `<div class="boss" role="dialog" aria-label="Boss-Kampf gegen ${name}" style="--c1:${c1};--c2:${c2}">
       <div class="bt"><span class="bnum">${fin ? "ENDBOSS" : "BOSS " + (k + 1)}</span><b class="bname">${first ? "???" : name}</b><button class="bx" type="button" aria-label="${t("Schließen", "Close")}">×</button></div>
@@ -618,14 +618,14 @@ const Lern = (() => {
       const [q, opts] = order[i], mix = opts.map((o, n) => [Math.random(), n, o]).sort((a, b) => a[0] - b[0]);
       if (fin) say2(`„${q}“`);
       box.innerHTML = `<div class="tm"><i style="width:100%"></i></div><p class="bq"><span>${fin ? (i === order.length - 1 ? "Finale · der letzte Schlag" : `Spruch ${i + 1} von ${order.length}`) : `Frage ${i + 1}`}</span>${fin ? "Was antwortest du deinem alten Ich?" : q}</p><div class="opts">${mix.map(([, n, o]) => `<button type="button" data-n="${n}">${o}</button>`).join("")}</div><p class="why" hidden></p>`;
-      t = TIME; lock = false; clearInterval(timer);
+      tl = TIME; lock = false; clearInterval(timer);
       const bar = box.querySelector(".tm");
-      timer = setInterval(() => { t -= .1; bar.firstChild.style.width = Math.max(0, t/TIME*100) + "%"; bar.classList.toggle("low", t < TIME*.3); if (t <= 0) answer(-1); }, 100);
+      timer = setInterval(() => { tl -= .1; bar.firstChild.style.width = Math.max(0, tl/TIME*100) + "%"; bar.classList.toggle("low", tl < TIME*.3); if (tl <= 0) answer(-1); }, 100);
       box.querySelector(".opts").onclick = e => { const b = e.target.closest("button"); if (b) answer(+b.dataset.n); };
     }
     function answer(n){
       if (lock || gone) return; lock = true; clearInterval(timer);
-      const ok = n === 0, [, , why] = order[i], fast = ok && t > TIME*.7;
+      const ok = n === 0, [, , why] = order[i], fast = ok && tl > TIME*.7;
       box.querySelectorAll(".opts button").forEach(b => { b.disabled = true; if (+b.dataset.n === 0) b.classList.add("ok"); else if (+b.dataset.n === n) b.classList.add("no"); });
       const w = box.querySelector(".why"); w.hidden = false; w.innerHTML = `<b>${n < 0 ? "⏰ Zeit um!" : ok ? "✅ Treffer!" : "💥 Autsch."}</b> ${why}`;
       if (ok && img === "siren"){ const h = Math.min(1, (HP - hp + 1)/HP); setTimeout(() => { im.style.setProperty("--hk", h); if (h <= 1/HP + .01) float("🎣 Da ist ein Haken!", "cmb"); }, 420); }

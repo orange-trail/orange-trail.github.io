@@ -319,6 +319,8 @@ window.BV_EN = {
 "Boss": "Boss",
 "Boss besiegt! Planki ist begeistert! 🎉": "Boss defeated! Planki is thrilled! 🎉",
 "Buuuh … ich löse mich auf!": "Booo … I'm dissolving!",
+"Blubb … in meiner eigenen Tinte!": "Blub … in my own ink!",
+"Ich versinke … glub, glub!": "I'm sinking … glub, glub!",
 "Buuuh … mein Segel reißt!": "Booo … my sail is tearing!",
 "Byzantinische Generäle": "Byzantine generals",
 "Bärenmarkt": "Bear market",
