@@ -705,9 +705,13 @@ const Lern = (() => {
       if (lm) w.appendChild(pv.splitText(pv.nodeValue.length - lm[0].length)); w.appendChild(top);
       if (m){ n.splitText(m[0].length); w.appendChild(n); } });
   }
-  function glossify(){
+  // Nachgeladene Inhalte (Story-Szenen u. Ä.): Begriffe auch dort antippbar machen
+  function glueGl(){ document.querySelectorAll(".wrap .story, .wrap [data-gl]").forEach(el => {
+    const o = new MutationObserver(() => { o.disconnect(); glossify(el); o.observe(el, {childList: true, subtree: true}); });
+    o.observe(el, {childList: true, subtree: true}); }); }
+  function glossify(scope){   // scope: nachgeladener Bereich (z. B. neue Story-Szene), sonst die ganze Seite
     const skip = "h1,h2,h3,a,button,.opts,.lbl,.say,.scn,code,input,label,.foot,.top,svg,.tcard,.mode,.num,script,style,.gl,.guide,.toast,.bossbg,.lvup,.cn,.kv,.chainS,.addrs,select,textarea,.ledger,.nd,.pts,table,.nogl,summary";
-    const root = document.querySelector(".wrap"); if (!root || /\/lexikon\//.test(location.pathname)) return;
+    const root = scope || document.querySelector(".wrap"); if (!root || /\/lexikon\//.test(location.pathname)) return;
     const off = (document.body.dataset.nogl || "").split(",");   // Begriffe, die auf dieser Seite etwas anderes bedeuten
     const used = new Set(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeValue.trim().length > 2 && !n.parentElement.closest(skip) ? 1 : 2});
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -728,6 +732,7 @@ const Lern = (() => {
         tn = after;   // im Rest weitersuchen
       }
     });
+    if (glossify.on) return; glossify.on = 1;   // Klick-Handler nur einmal anmelden
     document.addEventListener("keydown", e => { const pop = document.querySelector(".glpop"); if (e.key === "Escape" && pop){ const ow = pop.__btn; pop.remove(); if (ow) ow.focus(); } });   // Esc schließt die Begriffs-Erklärung
     document.addEventListener("click", e => {
       const b = e.target.closest(".gl"), pop = document.querySelector(".glpop");
@@ -963,7 +968,7 @@ const Lern = (() => {
   }
   const seg = location.pathname.split("/").filter(Boolean), last = seg[seg.length - 1], here = PATH.some(([id]) => id === last) || proOf(last) >= 0 ? last : "";
   function init(){
-    badge(); sndBtn(); intro(); stand(); glossify(); glue(); reveal(); guide(); setTimeout(titles, 1500);
+    badge(); sndBtn(); intro(); stand(); glossify(); glueGl(); glue(); reveal(); guide(); setTimeout(titles, 1500);
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);
       const pk = proOf(here), k = pk >= 0 ? pk : chapterOf(here), c = CHAPTERS[k], p = document.createElement("p"); p.className = "chap"; p.innerHTML = pk >= 0 ? `🔬 Profi-Pfad · Welt ${k + 1} · ${c[0]} ${c[1]} · Vertiefung ${PRO[k].indexOf(here) + 1} von ${PRO[k].length}` : `Welt ${k + 1} · ${c[0]} ${c[1]} · Level ${k + 1}-${c[3].indexOf(here) + 1} von ${c[3].length}`; i.after(p); } }
   }
