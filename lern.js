@@ -1175,7 +1175,7 @@ addEventListener("DOMContentLoaded", () => {
     if (root.nodeType === 3){ if (ok(root)) conv(root); return; }
     if (root.nodeType !== 1 || root.closest(SKIP)) return;
     const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
-    for (let n; (n = tw.nextNode());) if (/[\u2190-\u2BFF\uD83C-\uD83E\u3030\u303D\u3297\u3299]/.test(n.nodeValue) && ok(n)) list.push(n);
+    for (let n; (n = tw.nextNode());) if (/[\u2139\u2190-\u2BFF\uD83C-\uD83E\u3030\u303D\u3297\u3299]/.test(n.nodeValue) && ok(n)) list.push(n);
     list.forEach(conv);
   }
   const go = () => { scan(document.body);
@@ -1294,7 +1294,7 @@ const bvCount = (function(){
     if ([...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].some(x => x.getClientRects().length)) return setTimeout(ask, 3000); // erst nach Film, Boss-Kampf o. Ä.
     const root = location.pathname.split("/").filter(Boolean).length ? "../" : "";
     const d = document.createElement("div"); d.className = "zq"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T("Anonym mitzählen?", "Count you anonymously?"));
-    d.innerHTML = `<p>📊 ${T("Darf ich dich <b>anonym als Nutzer mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously as a user</b>? Then I can see how many people learn here. No cookies, no ID, no ads.")} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
+    d.innerHTML = `<p><span class="zqi">📊</span> ${T("Darf ich dich <b>anonym als Nutzer mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously as a user</b>? Then I can see how many people learn here. No cookies, no ID, no ads.")} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
     d.querySelectorAll("button").forEach(b => b.onclick = () => { choose(b.dataset.v); d.remove(); });
     document.body.appendChild(d); };
   setTimeout(ask, 5000);
