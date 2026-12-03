@@ -1293,10 +1293,15 @@ const bvCount = (function(){
   const ask = () => { if (!on || get(ZK) || /^\/(datenschutz|impressum)\//.test(location.pathname)) return;
     if ([...document.querySelectorAll('[role="dialog"], [aria-modal="true"]')].some(x => x.getClientRects().length)) return setTimeout(ask, 3000); // erst nach Film, Boss-Kampf o. Ä.
     const root = location.pathname.split("/").filter(Boolean).length ? "../" : "";
-    const d = document.createElement("div"); d.className = "zq"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T("Anonym mitzählen?", "Count you anonymously?"));
-    d.innerHTML = `<p><span class="zqi">📊</span> ${T("Darf ich dich <b>anonym als Nutzer mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously as a user</b>? Then I can see how many people learn here. No cookies, no ID, no ads.")} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
-    d.querySelectorAll("button").forEach(b => b.onclick = () => { choose(b.dataset.v); d.remove(); });
-    document.body.appendChild(d); };
+    // Wenn Planki zu sehen ist, fragt er selbst (Sprechblase neben ihm), sonst ein normaler Hinweis unten
+    const pk = document.querySelector(".guide .gs"), g = pk && pk.parentElement;
+    const d = document.createElement("div"); d.className = g ? "zq zqp" : "zq"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", T("Anonym mitzählen?", "Count you anonymously?"));
+    const txt = g ? T("Psst! Darf ich dich <b>anonym mitzählen</b>? Dann weiß ich, wie viele hier mit mir lernen. Keine Cookies, keine ID, keine Werbung.", "Psst! May I <b>count you anonymously</b>? Then I know how many people learn here with me. No cookies, no ID, no ads.")
+                  : T("Darf ich dich <b>anonym als Nutzer mitzählen</b>? Dann sehe ich, wie viele Menschen hier lernen. Keine Cookies, keine ID, keine Werbung.", "May I <b>count you anonymously as a user</b>? Then I can see how many people learn here. No cookies, no ID, no ads.");
+    d.innerHTML = `<p><span class="zqi">📊</span> ${txt} <a href="${root}datenschutz/">${T("Details", "Details")}</a></p><div><button type="button" data-v="ja">${T("Ja, gern", "Yes, sure")}</button><button type="button" data-v="nein">${T("Nein", "No")}</button></div>`;
+    d.querySelectorAll("button").forEach(b => b.onclick = () => { choose(b.dataset.v); d.remove();
+      if (g){ g.classList.remove("ask"); Lern.say(b.dataset.v === "ja" ? T("Danke dir! 🎉", "Thank you! 🎉") : T("Alles klar, ich zähle dich nicht mit.", "Okay, I won't count you."), 3500); } });
+    if (g){ g.classList.remove("talk"); g.classList.add("ask"); g.insertBefore(d, pk); } else document.body.appendChild(d); };
   setTimeout(ask, 5000);
   // Auf der Datenschutz-Seite: Entscheidung jederzeit ändern
   const opt = () => { const box = document.getElementById("zaehlOpt"); if (!box) return;
