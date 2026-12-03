@@ -40,7 +40,7 @@ h2{margin:0 0 8px;font:900 19px var(--f-display)}
 .mode.stand{color:#c9cdf0;border-color:rgba(201,205,240,.35)}
 @keyframes blink{50%{opacity:.2}}
 input[type=range]{flex:1;accent-color:var(--gold);height:28px}
-.btn{font:800 15px var(--f-body);height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--btc);color:#2a1400;cursor:pointer}
+.btn{font:800 15px var(--f-body);height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--btc);color:#2a1400;cursor:pointer}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
 .btn:disabled{opacity:.5;cursor:default}
 
