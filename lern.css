@@ -509,3 +509,18 @@ img.em{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;margi
 /* Sehr schmale Bildschirme bzw. große Schrift/Zoom: Kopfzeile darf umbrechen, Knopftexte auch */
 @media (max-width:340px){.top{flex-wrap:wrap;row-gap:8px}.tright{flex-wrap:wrap;justify-content:flex-end;row-gap:6px;margin-left:auto}.btn{white-space:normal;height:auto;min-height:44px;text-align:center}}
 .legal{margin:28px auto 14px;text-align:center;font-size:13px;opacity:.7}.legal a{color:inherit}
+/* Aufklappbare Vertiefung „Mehr erfahren“ */
+details.more{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+details.more>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;font-size:15px;color:var(--gold);display:flex;gap:10px;align-items:center;line-height:1.35}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,201,77,.15);font-size:17px;line-height:1}
+details.more[open]>summary::before{content:"–"}
+details.more>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:14px}
+details.more>.mi{padding:0 14px 14px} details.more>.mi>:first-child{margin-top:0}
+/* Erklär-Grafiken */
+.fig{margin:14px 0 0;padding:12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto} .fig figcaption{margin:8px 2px 0;font-size:14px;color:var(--muted);line-height:1.45} .fig figcaption b{color:var(--ink)}
+.fig text{font-family:inherit;fill:#eef0ff} .fig .mut{fill:#9aa2d6} .fig .gd{fill:#ffc94d} .fig .rd{fill:#ff6b6b} .fig .gn{fill:#4ade80}
+.calm .fig *,.fig.still *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.fig *{animation:none!important}}
+.fig:not(.run) *{animation-play-state:paused!important}

@@ -1143,6 +1143,13 @@ addEventListener("DOMContentLoaded", () => {
   if (any) document.querySelectorAll(".hwAd").forEach(n => n.textContent = " " + t("Bei Partnerlinks erhält Bitcoin Voyage eine kleine Provision" + (both ? ", bei beiden Herstellern gleich viel" : "") + ". Für dich ändert sich am Preis nichts, und meine Bewertung hängt nicht davon ab.", "With partner links, Bitcoin Voyage receives a small commission" + (both ? ", the same from both manufacturers" : "") + ". Your price doesn't change, and my assessment doesn't depend on it."));
 });
 
+// Erklär-Grafiken (.fig) laufen nur, solange sie zu sehen sind: spart Akku, und man sieht die Animation von Anfang an
+addEventListener("DOMContentLoaded", () => {
+  const f = document.querySelectorAll(".fig"); if (!f.length) return;
+  if (!("IntersectionObserver" in window)) return f.forEach(x => x.classList.add("run"));
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("run", e.isIntersecting)), {threshold: .35});
+  f.forEach(x => io.observe(x));
+});
 // Einheitliche Comic-Symbole: Emoji werden auf jedem Gerät durch dieselben Zeichnungen ersetzt (eigene Dateien in /e/, nichts Fremdes)
 (() => {
   const me = document.currentScript; if (!me || !me.src) return;
