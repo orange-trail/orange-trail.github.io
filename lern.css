@@ -536,12 +536,12 @@ details.more>.mi{padding:0 14px 14px} details.more>.mi>:first-child{margin-top:0
 /* ---------- Tiefe je Welt: je weiter, desto tiefer im Meer ---------- */
 html[data-w] body{background:transparent}
 html[data-w]{background:linear-gradient(180deg,var(--s1) 0,var(--s2) 55%,var(--s3) 100%) fixed #0b0f2a}
-html[data-w="0"]{--s1:#163a66;--s2:#102a55;--s3:#0b1d42}
-html[data-w="1"]{--s1:#14345f;--s2:#0f244d;--s3:#0a183a}
-html[data-w="2"]{--s1:#122d57;--s2:#0d1f45;--s3:#081432}
-html[data-w="3"]{--s1:#0f244d;--s2:#0a183a;--s3:#060f28}
-html[data-w="4"]{--s1:#0b1a3e;--s2:#07112c;--s3:#040a1c}
-html[data-w="5"]{--s1:#081232;--s2:#050b22;--s3:#020512}
+html[data-w="5"]{--s1:#163a66;--s2:#102a55;--s3:#0b1d42}
+html[data-w="4"]{--s1:#14345f;--s2:#0f244d;--s3:#0a183a}
+html[data-w="3"]{--s1:#122d57;--s2:#0d1f45;--s3:#081432}
+html[data-w="2"]{--s1:#0f244d;--s2:#0a183a;--s3:#060f28}
+html[data-w="1"]{--s1:#0b1a3e;--s2:#07112c;--s3:#040a1c}
+html[data-w="0"]{--s1:#081232;--s2:#050b22;--s3:#020512}
 .sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .sea .bb{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(190,225,255,.35);background:rgba(190,225,255,.06);animation:seab linear infinite}
 @keyframes seab{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) translateX(18px);opacity:0}}
