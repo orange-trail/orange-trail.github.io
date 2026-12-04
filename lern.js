@@ -223,6 +223,7 @@ const Lern = (() => {
     chain: `<rect x="8" y="38" width="36" height="24" rx="12" fill="none" stroke="#0d1230" stroke-width="12"/><rect x="8" y="38" width="36" height="24" rx="12" fill="none" stroke="#f7931a" stroke-width="6"/><rect x="56" y="38" width="36" height="24" rx="12" fill="none" stroke="#0d1230" stroke-width="12"/><rect x="56" y="38" width="36" height="24" rx="12" fill="none" stroke="#f7931a" stroke-width="6"/><rect x="34" y="42" width="32" height="16" rx="8" fill="none" stroke="#0d1230" stroke-width="12"/><rect x="34" y="42" width="32" height="16" rx="8" fill="none" stroke="#ffc94d" stroke-width="6"/>`,
     server: `<path d="M22 12h56v24H22zM22 40h56v24H22zM22 68h56v24H22z" fill="#2b3478" stroke="#0d1230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34" cy="24" r="4" fill="#34d982"/><circle cx="34" cy="52" r="4" fill="#34d982"/><circle cx="34" cy="80" r="4" fill="#ffc94d"/><path d="M48 24h20M48 52h20M48 80h20" stroke="#7cc4ff" stroke-width="4" stroke-linecap="round"/>`,
     laptop: `<path d="M20 22h60v40H20z" fill="#2b3478" ${SK}/><path d="M26 28h48v28H26z" fill="#7cc4ff"/><text x="50" y="50" font-size="22" font-weight="900" text-anchor="middle" fill="#f7931a" font-family="Arial">₿</text><path d="M8 66h84l-8 12H16z" fill="#c0c0cc" ${SK}/>`,
+    ring: `<ellipse cx="50" cy="92" rx="30" ry="3.5" fill="#000" opacity=".3"/><circle cx="50" cy="50" r="34" fill="#fff" ${SK}/><path d="M50 16a34 34 0 0 1 24 10L62 38a17 17 0 0 0-12-5zM84 50a34 34 0 0 1-10 24L62 62a17 17 0 0 0 5-12zM50 84a34 34 0 0 1-24-10L38 62a17 17 0 0 0 12 5zM16 50a34 34 0 0 1 10-24L38 38a17 17 0 0 0-5 12z" fill="#e8443a" ${SK}/><circle cx="50" cy="50" r="17" fill="#0d1230" ${SK}/><path d="M22 34q-6 16 0 32M78 34q6 16 0 32" fill="none" stroke="#f4efe1" stroke-width="3" stroke-dasharray="4 4"/>${hl(32, 26, 7, 3)}`,
     letter: `<path d="M12 28h76v48H12z" fill="#fff1c2" ${SK}/><path d="M12 28l38 28 38-28" fill="none" ${SK}/>${hl(30, 36, 8, 3)}`,
     news: `<path d="M14 16h72v70H14z" fill="#f4efe1" ${SK}/><path d="M22 26h56v10H22z" fill="#0d1230"/><path d="M22 44h26M22 52h26M22 60h26M22 68h26M56 44h22v24H56z" stroke="#7a7a8c" stroke-width="3" fill="#c9cbe0"/>`,
     block: `<path d="M50 12l34 18v40L50 88 16 70V30z" fill="#f7931a" ${SK}/><path d="M16 30l34 18 34-18M50 48v40" fill="none" ${SK}/><path d="M50 12l34 18-34 18-34-18z" fill="#ffb04a" ${SK}/><text x="34" y="72" font-size="22" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">₿</text>`,
@@ -260,7 +261,7 @@ const Lern = (() => {
   const art = n => `<svg viewBox="${n.startsWith("pk_") ? "-4 -6 108 108" : "0 0 100 100"}" width="100%" height="100%" aria-hidden="true">${ART[n]}</svg>`;
 
   // Zeichnung je Welt (Weltsymbol und Karte im Lernpfad)
-  const CARD = {extraschutz: "keys3", einrichten: "laptop", notfall: "letter", whitepaper: "scroll", start: "go", konsens: "shake", zyklen: "coaster", besitzer: "pie", kaufen: "cart", mythen: "myth", kritik: "scale", privatsphaere: "shades", script: "term", entropie: "dice", blockbau: "block", hyperinflation: "printer", goldstandard: "trophy", vorlaeufer: "laptop", krimis: "hood", satoshi: "satoshi", offline: "phone", psycho: "mirror", lnnetz: "bolt", ableitung: "factory", sha256: "gear", kurven: "curve", signaturen: "pen", adressen: "tag", merkle: "tree", quanten: "atom", geld: "shell", geldgeschichte: "trophy", geldschoepfung: "printer", cantillon: "tower", knappheit: "gauge", doppelt: "copy", wert: "coin", risiken: "eye", reise: "phone", eigenschaften: "scale", inflation: "dollar", halving: "scissors", geschichte: "pizza", wallets: "bank2", seed: "letter", senden: "phone", betrug: "mask", krypto: "rocket",
+  const CARD = {extraschutz: "keys3", einrichten: "laptop", notfall: "ring", whitepaper: "scroll", start: "go", konsens: "shake", zyklen: "coaster", besitzer: "pie", kaufen: "cart", mythen: "myth", kritik: "scale", privatsphaere: "shades", script: "term", entropie: "dice", blockbau: "block", hyperinflation: "printer", goldstandard: "trophy", vorlaeufer: "laptop", krimis: "hood", satoshi: "satoshi", offline: "phone", psycho: "mirror", lnnetz: "bolt", ableitung: "factory", sha256: "gear", kurven: "curve", signaturen: "pen", adressen: "tag", merkle: "tree", quanten: "atom", geld: "shell", geldgeschichte: "trophy", geldschoepfung: "printer", cantillon: "tower", knappheit: "gauge", doppelt: "copy", wert: "coin", risiken: "eye", reise: "phone", eigenschaften: "scale", inflation: "dollar", halving: "scissors", geschichte: "pizza", wallets: "bank2", seed: "letter", senden: "phone", betrug: "mask", krypto: "rocket",
     sparplan: "pig", fomo: "boom", hebel: "volcano", utxo: "bag", bahnhof: "train", lightning: "bolt", hashing: "finger", schluessel: "key", blockchain: "chain", mining: "pick", nodes: "server"};
 
   // ---------- Tages-Challenge mit Serie ----------
@@ -925,10 +926,26 @@ const Lern = (() => {
     const close = () => o.remove(), again = o.querySelector("[data-again]");
     o.querySelector("[data-stay]").onclick = close; if (again) again.onclick = () => { location.hash = "quiz"; location.reload(); }; o.onclick = e => { if (e.target === o) close(); }; const esc = e => { if (e.key === "Escape"){ close(); removeEventListener("keydown", esc); } }; addEventListener("keydown", esc);
     sfx(fail ? "no" : "lvl"); for (let i = 0; i < st; i++) setTimeout(() => sfx("star"), 300 + i*280);
+    if (rankUp && !fail) evo(rankUp);
     if (st === 3) setTimeout(confetti, 900);
     (o.querySelector("a.btn") || again || o.querySelector("button")).focus();
   }
 
+  // Rang-Aufstieg: Vollbild-Verwandlung von Planki (altes → neues Tier), danach geht es im Level-Dialog weiter
+  function evo(up){
+    const i = LEVELS.findIndex(l => l[3] === up.art); if (i < 1) return; const old = LEVELS[i - 1];
+    const RN = {Plankton: "Plankton", Garnele: "Shrimp", Krabbe: "Crab", Fisch: "Fish", Delfin: "Dolphin", Hai: "Shark", Wal: "Whale", Buckelwal: "Humpback whale"}, nm = n => EN ? RN[n] || n : n;
+    const e = document.createElement("div"); e.className = "evo"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", t("Planki ist gewachsen", "Planki has grown"));
+    e.innerHTML = `<div class="evb"><div class="evr" aria-hidden="true"></div><div class="evs"><span class="evo1">${art("pk_" + old[3])}</span><span class="evo2">${art("pk_" + up.art)}</span><i class="evf"></i></div>
+      <small>${t("Rang-Aufstieg!", "Rank up!")}</small><h2>${t("Planki ist gewachsen!", "Planki has grown!")}</h2><p>${old[1]} ${nm(old[2])} <b>→</b> ${up.ico} <b>${nm(up.name)}</b></p>
+      <button class="btn" type="button">${t("Weiter", "Continue")} ✨</button></div>`;
+    document.body.appendChild(e); const b = e.querySelector("button"), close = () => { e.classList.add("out"); setTimeout(() => e.remove(), 300); };
+    b.onclick = close; e.onclick = x => { if (x.target === e) close(); }; setTimeout(() => b.focus(), 50);
+    setTimeout(() => sfx("ok"), 900); setTimeout(() => sfx("lvl"), 1500); setTimeout(confetti, 1500);
+  }
+  // Wichtige Begriffe in Einleitungen und Merk-Kästen werden beim Hereinscrollen wie mit Textmarker angestrichen
+  addEventListener("DOMContentLoaded", () => { const m = document.querySelectorAll(".wrap .lead b:not([class]), .wrap .idea > b:first-child:not([class])"); if (!m.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("hlo"); io.unobserve(x.target); } }), {threshold: 1}); m.forEach(x => io.observe(x)); });
   // Level-Anzeige im Kopf jeder Seite
   function badge(){
     const L = level(count(load())), el = document.querySelector(".lvl") || document.createElement("a");
@@ -970,6 +987,12 @@ const Lern = (() => {
     setTimeout(() => document.querySelectorAll(".rv").forEach(el => el.classList.add("in")), 5000);   // Sicherheitsnetz
   }
   const seg = location.pathname.split("/").filter(Boolean), last = seg[seg.length - 1], here = PATH.some(([id]) => id === last) || proOf(last) >= 0 ? last : "";
+  // Je Welt tiefer ins Meer: Hintergrund und Teilchen (Blasen oben, leuchtendes Plankton in der Tiefsee)
+  if (here){ const w = proOf(here) >= 0 ? proOf(here) : chapterOf(here); if (w >= 0){ document.documentElement.dataset.w = w;
+    addEventListener("DOMContentLoaded", () => { if (document.querySelector(".sea")) return; const d = document.createElement("div"); d.className = "sea"; d.setAttribute("aria-hidden", "true");
+      const glow = w >= 4, n = glow ? 22 : 14;
+      d.innerHTML = Array.from({length: n}, (_, i) => `<i class="${glow ? "lum" : "bb"}" style="left:${(i * 37.3 + 7) % 100}%;${glow ? `top:${(i * 53.7 + 11) % 100}%;` : ""}--s:${glow ? 3 + i % 4 : 5 + (i * 7) % 9}px;animation-duration:${glow ? 5 + i % 6 : 14 + (i * 5) % 12}s;animation-delay:-${(i * 1.7) % 12}s"></i>`).join("");
+      document.body.prepend(d); }); } }
   function init(){
     badge(); sndBtn(); intro(); stand(); glossify(); glueGl(); glue(); reveal(); guide(); setTimeout(titles, 1500);
     if (here && CARD[here]){ const h = document.querySelector("h1"); if (h && !h.previousElementSibling){ const i = document.createElement("span"); i.className = "wico"; i.setAttribute("aria-hidden", "true"); i.innerHTML = art(CARD[here]); h.before(i);

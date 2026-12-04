@@ -532,3 +532,43 @@ details.more>.mi{padding:0 14px 14px} details.more>.mi>:first-child{margin-top:0
 .guide .zqp a{color:#0d1230;font-weight:800} .guide .zqp b{color:#0d1230}
 .guide .zqp button{border:2px solid #0d1230;color:#0d1230;min-height:40px}
 .guide .zqp button[data-v="ja"]{background:#f7931a;box-shadow:2px 2px 0 #0d1230}
+
+/* ---------- Tiefe je Welt: je weiter, desto tiefer im Meer ---------- */
+html[data-w] body{background:transparent}
+html[data-w]{background:linear-gradient(180deg,var(--s1) 0,var(--s2) 55%,var(--s3) 100%) fixed #0b0f2a}
+html[data-w="0"]{--s1:#163a66;--s2:#102a55;--s3:#0b1d42}
+html[data-w="1"]{--s1:#14345f;--s2:#0f244d;--s3:#0a183a}
+html[data-w="2"]{--s1:#122d57;--s2:#0d1f45;--s3:#081432}
+html[data-w="3"]{--s1:#0f244d;--s2:#0a183a;--s3:#060f28}
+html[data-w="4"]{--s1:#0b1a3e;--s2:#07112c;--s3:#040a1c}
+html[data-w="5"]{--s1:#081232;--s2:#050b22;--s3:#020512}
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sea .bb{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(190,225,255,.35);background:rgba(190,225,255,.06);animation:seab linear infinite}
+@keyframes seab{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(-110vh) translateX(18px);opacity:0}}
+.sea .lum{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#7ff6ff;box-shadow:0 0 8px 2px rgba(127,246,255,.7);opacity:.15;animation:seal ease-in-out infinite}
+.sea .lum:nth-child(3n){background:#9dffb8;box-shadow:0 0 8px 2px rgba(157,255,184,.7)}
+@keyframes seal{0%,100%{opacity:.08;transform:translate(0,0)}50%{opacity:.75;transform:translate(10px,-14px)}}
+.calm .sea{display:none}
+@media (prefers-reduced-motion:reduce){.sea i{animation:none;opacity:.25}}
+/* ---------- Rang-Aufstieg ---------- */
+@keyframes evin{from{opacity:0;transform:translateY(8px)}}
+.evo{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(3,6,20,.86);backdrop-filter:blur(5px);animation:evin .3s both;overflow-y:auto}
+.evo.out{animation:fout .3s forwards} @keyframes fout{to{opacity:0}}
+.evb{position:relative;text-align:center;max-width:360px;width:100%;margin:auto}
+.evr{position:absolute;left:50%;top:95px;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:repeating-conic-gradient(rgba(255,201,77,.22) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:evr 9s linear infinite,evfade 1s .9s both} @keyframes evfade{from{opacity:0}}
+@keyframes evr{to{transform:rotate(360deg)}}
+.evs{position:relative;width:190px;height:190px;margin:0 auto}
+.evs span{position:absolute;inset:0;display:grid;place-items:center} .evs svg{width:100%;height:100%}
+.evo1{animation:evo1 1.3s ease-in both} .evo2{animation:evo2 .8s 1.1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes evo1{0%{transform:scale(.9);filter:none}55%{transform:scale(1);filter:brightness(1)}80%{transform:scale(1.05);filter:brightness(4) saturate(0)}100%{transform:scale(.2);opacity:0;filter:brightness(6)}}
+@keyframes evo2{from{transform:scale(.2);opacity:0;filter:brightness(5)}to{transform:none;opacity:1;filter:none}}
+.evf{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;box-shadow:0 0 60px 30px #fff,0 0 120px 60px rgba(255,201,77,.8);opacity:0;animation:evf .7s 1s ease-out both}
+@keyframes evf{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(3)}}
+.evb small{display:block;margin-top:6px;font:900 13px var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);animation:evin .5s 1.4s both}
+.evb h2{margin:4px 0 6px;font-size:30px;animation:evin .5s 1.5s both} .evb p{margin:0 0 16px;font-size:17px;color:var(--muted);animation:evin .5s 1.6s both} .evb p b{color:var(--ink)}
+.evb .btn{animation:evin .5s 1.8s both;height:48px;padding:0 26px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.evo1{display:none}.evo2,.evr,.evf,.evb small,.evb h2,.evb p,.evb .btn{animation:none}.evf{display:none}}
+/* ---------- Textmarker-Effekt ---------- */
+.wrap .lead b:not([class]),.wrap .lead b.hlo,.wrap .idea > b:first-child:not([class]),.wrap .idea > b.hlo:first-child{background:linear-gradient(transparent 62%,rgba(247,147,26,.38) 62%) no-repeat 0 0/0% 100%;transition:background-size .9s cubic-bezier(.4,0,.2,1)}
+.wrap .lead b.hlo,.wrap .idea > b.hlo:first-child{background-size:100% 100%}
+@media (prefers-reduced-motion:reduce){.wrap .lead b,.wrap .idea > b:first-child{transition:none}}
