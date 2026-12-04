@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Extra-Schutz · Bitcoin Voyage</title>
+<meta name="description" content="Profi-Vertiefung: 12 oder 24 Wörter, das 25. Wort (Passphrase) echt gerechnet und Multisig 2 von 3 zum Durchspielen. Mehr Schutz, ehrlich erklärt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Extra-Schutz · Bitcoin Voyage">
+<meta property="og:description" content="Profi-Vertiefung: 12 oder 24 Wörter, das 25. Wort (Passphrase) echt gerechnet und Multisig 2 von 3 zum Durchspielen. Mehr Schutz, ehrlich erklärt.">
+<meta property="og:image" content="https://bitcoinvoyage.de/og/extraschutz.jpg">
+<meta property="og:url" content="https://bitcoinvoyage.de/extraschutz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f2a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../lern.css?v=98">
+<style>
+/* Lernwelt „Extra-Schutz“: nur seitenspezifische Teile, der Rest kommt aus lern.css */
+.idea{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.4);font-size:15px;line-height:1.5}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .seg .btn[aria-pressed="true"]{outline:2px solid #ffe3a6;outline-offset:2px}
+.seg .btn.ghost[aria-pressed="true"]{background:rgba(255,201,77,.16)}
+.note{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.5} .note b{color:var(--ink)} .note a{color:var(--gold)}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;font:700 13px var(--f-code)}
+.wg span{padding:6px 6px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:wpop .3s both}
+.wg i{font-style:normal;color:var(--muted);margin-right:4px;font-size:11px}
+@keyframes wpop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.big{margin-top:12px;padding:12px;border-radius:14px;background:#0b0f2a;border:1px solid var(--line)}
+.big small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px} .big > b{display:block;font:800 15px/1.45 var(--f-code);color:var(--gold);word-break:break-all;min-height:2.9em} .big em b{color:var(--ink)}
+.big em{font-style:normal;display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.inp{width:100%;font:600 16px var(--f-body);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b0f2a;color:var(--ink);margin-top:6px}
+.lbl2{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .chips button{font:700 13px var(--f-code);padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;white-space:pre}
+.chips button:hover{border-color:var(--gold)}
+.vault{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;border:2px solid var(--line);transition:border-color .3s}
+.vault svg{width:64px;height:64px} .vault b{display:block;font-size:15px} .vault code{display:block;font:700 12.5px/1.45 var(--f-code);word-break:break-all;color:#cfd5ff;margin-top:4px}
+.vault code u{text-decoration:none;color:var(--gold)}
+.hist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font:600 12.5px var(--f-code)} .hist li{display:flex;gap:8px;align-items:center} .hist i{width:12px;height:12px;border-radius:3px;flex:none}
+.hist span{color:var(--muted);min-width:7.5em}
+.warnbox{margin-top:12px;padding:10px 12px;border-radius:12px;border:2px dashed var(--bear);font-size:14px;line-height:1.5} .warnbox b{color:var(--bear)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px} .pc div{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;border:1px solid var(--line)}
+.pc .p{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.06)} .pc .c{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.06)}
+@media (max-width:560px){.pc{grid-template-columns:1fr} .wg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.keys button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:10px 6px;border-radius:14px;border:2px solid var(--bull);background:rgba(74,222,128,.07);transition:border-color .25s,background .25s,transform .15s}
+.keys button:focus-visible{outline:2px solid var(--gold);outline-offset:2px} .keys button:active{transform:scale(.97)}
+.keys .e{font-size:26px;display:block;line-height:1.2} .keys b{display:block;font-size:13.5px;margin-top:4px;overflow-wrap:anywhere;hyphens:manual} .keys small{display:block;font-size:12px;font-weight:800;margin-top:3px;color:var(--bull)}
+.keys .lost{border-color:#7a7f9e;background:rgba(255,255,255,.03)} .keys .lost small{color:#9aa2d6} .keys .lost .e{filter:grayscale(1) opacity(.5)}
+.keys .stolen{border-color:var(--bear);background:rgba(255,107,107,.08)} .keys .stolen small{color:var(--bear)}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px} .ms > div{border-radius:14px;padding:10px 12px;border:2px solid var(--line);font-size:14px;line-height:1.45}
+.ms > div b{display:block;font-size:15px} .ms .ok{border-color:var(--bull)} .ms .ok b{color:var(--bull)} .ms .bad{border-color:var(--bear)} .ms .bad b{color:var(--bear)}
+.ms .lock{display:flex;align-items:center;gap:8px} .ms svg{width:34px;height:34px;flex:none}
+.cmpx{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13.5px;line-height:1.45;color:var(--muted)} .cmpx b{color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px;table-layout:fixed} .tbl th:first-child{width:30%} .tbl th,.tbl td{padding:8px 4px;overflow-wrap:anywhere;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.tbl th{font-size:12.5px;color:var(--gold)} .tbl td:first-child,.tbl th:first-child{text-align:left;color:var(--muted)}
+@media (max-width:560px){.ms{grid-template-columns:1fr}}
+@media (max-width:420px){.tbl{font-size:12px} .tbl th{font-size:11.5px} .tbl th,.tbl td{padding:7px 2px}}
+</style>
+<style>html{background:#0b0f2a;color-scheme:dark}</style><script>try{if(localStorage.getItem("bv-lang")==="en"){document.documentElement.classList.add("boot");document.write('<script src="/i18n-en.js?v=13"><\/script>')}}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a data-i="k1" class="back" href="../">← Voyage</a><a data-i="k2" class="back" href="../lexikon/">📖 Lexikon</a></div>
+  <div>
+    <h1 data-i="k3">Mehr als <span class="btc">ein Schloss</span></h1>
+    <p data-i="k4" class="lead">Ein gut versteckter Seed reicht für die meisten. Wer mehr will, hat drei Stellschrauben: <b>mehr Wörter</b>, ein <b>25. Wort</b> und <b>mehrere Schlüssel</b>. Hier probierst du alle drei aus, mit Übungswerten.</p>
+  </div>
+
+  <section class="card" aria-labelledby="h1s">
+    <h2 data-i="k5" id="h1s">1 · 12 oder 24 Wörter?</h2>
+    <p data-i="k6" class="muted" style="margin:0">Jedes Wort ist ein Würfelwurf mit 2048 Seiten. Wie viele Möglichkeiten ergibt das? Tipp auf die Knöpfe.</p>
+    <div data-i="k58" class="seg" role="group" aria-label="Wortzahl"><button class="btn" type="button" id="n12" aria-pressed="true">12 <span data-i="k7">Wörter</span></button><button class="btn ghost" type="button" id="n24" aria-pressed="false">24 <span data-i="k8">Wörter</span></button></div>
+    <div data-i="k59" class="wg nogl" id="wg" aria-label="Übungs-Wörter"></div>
+    <div class="big nogl"><small data-i="k9">So viele mögliche Seeds gibt es:</small><b id="bigN"></b><em id="bigE"></em></div>
+    <div data-i="k10" class="idea">🧠 <b>Schon 12 Wörter sind nicht zu erraten.</b> Selbst mit der Rechenkraft des ganzen Bitcoin-Netzes bräuchte man im Schnitt <b>Milliarden Jahre</b>. 24 Wörter schaden nicht, bringen gegen Raten aber kaum mehr: Der Schlüssel dahinter ist ohnehin nur etwa so stark wie 128 Bit. Viel wichtiger ist, <b>dass niemand die Wörter findet</b>.</div>
+  </section>
+
+  <section class="card" aria-labelledby="h2s">
+    <h2 data-i="k11" id="h2s">2 · Das 25. Wort</h2>
+    <p data-i="k12" class="muted" style="margin:0">Die <b>Passphrase</b> ist ein Zusatzwort, das du dir selbst ausdenkst. Gleiche Wörter + andere Passphrase = <b>eine völlig andere Wallet</b>. Probier es aus: Hier wird echt gerechnet, mit den bekannten Test-Wörtern „abandon … about“.</p>
+    <label data-i="k13" class="lbl2" for="pp">Deine Übungs-Passphrase</label>
+    <input id="pp" class="inp nogl" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <div class="chips nogl" id="chips"></div>
+    <div class="vault nogl" id="vault" aria-live="polite"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="48" rx="8" id="vC" fill="#f7931a" stroke="#0d1230" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="#0d1230" opacity=".25"/><circle cx="32" cy="32" r="8" fill="none" stroke="#0d1230" stroke-width="3"/><path d="M32 24v-4M32 44v-4M24 32h-4M44 32h-4" stroke="#0d1230" stroke-width="3"/><rect x="10" y="56" width="8" height="4" fill="#0d1230"/><rect x="46" y="56" width="8" height="4" fill="#0d1230"/></svg><div><b id="vT"></b><code id="vA"></code></div></div>
+    <ul class="hist nogl" id="hist"></ul>
+    <div class="pc">
+      <div data-i="k14" class="p">✅ <b>Findet jemand deine Wörter</b>, sieht er nur die Wallet <b>ohne</b> Passphrase. Dort kannst du sogar einen kleinen Köder lassen.</div>
+      <div data-i="k15" class="c">⚠️ <b>Es gibt keine Fehlermeldung.</b> Ein falscher Buchstabe öffnet einfach eine leere Wallet. Vergessen = für immer weg, auch für deine Erben.</div>
+    </div>
+    <div data-i="k16" class="warnbox"><b>⚠️ Niemals deine echte Passphrase oder deine echten Wörter hier eingeben!</b> Nicht hier und auf keiner anderen Webseite.</div>
+  </section>
+
+  <section class="card" aria-labelledby="h3s">
+    <h2 data-i="k17" id="h3s">3 · Multisig: 2 von 3</h2>
+    <p data-i="k18" class="muted" style="margin:0">Statt einem Schlüssel gibt es <b>drei</b>, an drei Orten. Zum Bezahlen braucht man <b>zwei beliebige</b>. Spiel durch, was passieren kann, oder tipp auf einen Schlüssel.</p>
+    <div class="seg" id="scen"></div>
+    <div class="keys" id="keys"></div>
+    <div class="ms" id="ms" aria-live="polite"></div>
+    <div class="cmpx" id="cmp"></div>
+    <div class="pc">
+      <div data-i="k19" class="p">✅ <b>Ein Fehler ist nicht das Ende:</b> Ein Brand, ein Einbruch oder ein verlorener Schlüssel kostet dich nichts.</div>
+      <div data-i="k20" class="c">⚠️ <b>Mehr Aufwand:</b> drei Geräte oder Backups. Und an jedem Ort brauchst du die <b>Wallet-Beschreibung</b> (welche drei Schlüssel zusammengehören). Ohne sie finden selbst zwei Schlüssel das Geld nicht.</div>
+    </div>
+    <details class="more"><summary data-i="k21">Shamir-Backup ist nicht dasselbe</summary><div class="mi"><p data-i="k22" class="note" style="margin:0">Bei <b>Shamir</b> (z. B. bei Trezor) wird das Backup <b>eines</b> Schlüssels in Teile zerlegt, etwa 2 von 3. Zum Bezahlen gibt es trotzdem nur <b>einen</b> Schlüssel auf <b>einem</b> Gerät. Bei <b>Multisig</b> unterschreiben wirklich mehrere Schlüssel, meist auf verschiedenen Geräten. Wie so ein Schloss im Code aussieht, zeigt das <a href="../script/">Script-Labor</a>.</p></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="h4s">
+    <h2 data-i="k23" id="h4s">4 · Wer braucht was?</h2>
+    <table class="tbl"><thead><tr><th></th><th data-i="k24">Seed allein</th><th data-i="k25">+ Pass­phrase</th><th data-i="k26">Multisig 2 von 3</th></tr></thead><tbody>
+      <tr><td data-i="k27">Jemand findet deine Wörter</td><td>❌</td><td>✅</td><td>✅</td></tr>
+      <tr><td data-i="k28">Ein Backup geht verloren</td><td data-i="k29">nur mit 2. Kopie</td><td data-i="k30">nur mit 2. Kopie</td><td>✅</td></tr>
+      <tr><td data-i="k31">Aufwand</td><td data-i="k32">gering</td><td data-i="k33">mittel</td><td data-i="k34">hoch</td></tr>
+      <tr><td data-i="k35">Gefahr durch eigene Fehler</td><td data-i="k36">gering</td><td data-i="k37">Pass&shy;phrase verges&shy;sen</td><td data-i="k38">Beschrei&shy;bung verges&shy;sen</td></tr>
+    </tbody></table>
+    <p data-i="k39" class="note">💡 <b>Für den Anfang reicht ein gut versteckter Seed.</b> Jede Stufe mehr schützt besser, bringt aber auch neue Fehlerquellen. Wichtig bei jeder Stufe: Dein <a href="../notfall/">Notfall-Plan</a> muss sie erklären.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hMs">
+    <h2 data-i="k40" id="hMs">Das solltest du dir merken</h2>
+    <div class="learn">
+      <div><b data-i="k41">12 Wörter reichen</b><span data-i="k42">Schon 12 Wörter sind eine <b>39-stellige</b> Zahl an Möglichkeiten. Mehr Wörter helfen nicht, wenn jemand den Zettel findet.</span></div>
+      <div><b data-i="k43">Passphrase</b><span data-i="k44">Jede Passphrase öffnet eine <b>andere Wallet</b>, ohne Fehlermeldung. Schützt vor Findern, aber nicht vor dem Vergessen.</span></div>
+      <div><b data-i="k45">Multisig 2 von 3</b><span data-i="k46">Drei Schlüssel, zwei zum Bezahlen. <b>Ein</b> Verlust oder Diebstahl ist kein Problem, aber du brauchst die Wallet-Beschreibung.</span></div>
+      <div><b data-i="k47">Einfach schlägt kompliziert</b><span data-i="k48">Ein Schutz, den du nicht verstehst, ist ein Risiko. Lieber ein einfacher Plan, den auch deine Familie umsetzen kann.</span></div>
+    </div>
+    <details class="qz"><summary data-i="k49">Teste dich: 3 Fragen</summary><div id="quiz"></div></details>
+  </section>
+
+  <section data-i="k50" class="card xref" aria-label="Passend dazu"><p class="note" style="margin:0">🔁 <b data-i="k51">Passend dazu:</b> <a data-i="k52" href="../seed/">Seed-Trainer</a> · <a data-i="k53" href="../notfall/">Notfall-Plan</a> · <a data-i="k54" href="../ableitung/">Seed-Fabrik</a></p></section>
+
+  <section data-i="k55" class="card next" id="next" aria-label="Weiter"></section>
+  <details class="foot"><summary data-i="k56">Quellen</summary><p><a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki">BIP39 (Passphrase)</a> · <a href="https://en.bitcoin.it/wiki/Multi-signature">Bitcoin Wiki: Multi-signature</a> · <a href="https://github.com/satoshilabs/slips/blob/master/slip-0039.md">SLIP-0039 (Shamir)</a></p></details>
+  <p data-i="k57" class="foot">Lernen und Unterhaltung, keine Anlageberatung.</p>
+</div>
+<script src="../bitlib.js?v=24"></script>
+<script type="application/json" id="i18n">{"k58@aria-label": "Number of words", "k59@aria-label": "Practice words", "k1": "← Voyage", "k2": "📖 Glossary", "k3": "More than <span class=\"btc\">one lock<\/span>", "k4": "A well-hidden seed is enough for most people. If you want more, there are three levers: <b>more words<\/b>, a <b>25th word<\/b> and <b>several keys<\/b>. Here you try all three, with practice values.", "k5": "1 · 12 or 24 words?", "k6": "Every word is a dice roll with 2048 sides. How many possibilities does that give? Tap the buttons.", "k7": "words", "k8": "words", "k9": "This many possible seeds exist:", "k10": "🧠 <b>Even 12 words cannot be guessed.<\/b> Even with the computing power of the entire Bitcoin network it would take <b>billions of years<\/b> on average. 24 words don't hurt, but they add little against guessing: the key behind them is only about as strong as 128 bits anyway. Much more important: <b>that nobody finds the words<\/b>.", "k11": "2 · The 25th word", "k12": "The <b>passphrase<\/b> is an extra word you make up yourself. Same words + different passphrase = <b>a completely different wallet<\/b>. Try it: this is really calculated, with the well-known test words “abandon … about”.", "k13": "Your practice passphrase", "k14": "✅ <b>If someone finds your words<\/b>, they only see the wallet <b>without<\/b> passphrase. You can even leave a small decoy there.", "k15": "⚠️ <b>There is no error message.<\/b> One wrong letter simply opens an empty wallet. Forgotten = gone forever, for your heirs too.", "k16": "<b>⚠️ Never enter your real passphrase or your real words here!<\/b> Not here and not on any other website.", "k17": "3 · Multisig: 2 of 3", "k18": "Instead of one key there are <b>three<\/b>, in three places. To pay you need <b>any two<\/b>. Play through what can happen, or tap a key.", "k19": "✅ <b>One mistake is not the end:<\/b> a fire, a burglary or a lost key costs you nothing.", "k20": "⚠️ <b>More effort:<\/b> three devices or backups. And at every place you need the <b>wallet description<\/b> (which three keys belong together). Without it, even two keys can't find the money.", "k21": "Shamir backup is not the same", "k22": "With <b>Shamir<\/b> (e.g. at Trezor) the backup of <b>one<\/b> key is split into parts, say 2 of 3. To pay there is still only <b>one<\/b> key on <b>one<\/b> device. With <b>multisig<\/b>, several keys really sign, usually on different devices. What such a lock looks like in code is shown in the <a href=\"../script/\">Script Lab<\/a>.", "k23": "4 · Who needs what?", "k24": "Seed alone", "k25": "+ pass­phrase", "k26": "Multisig 2 of 3", "k27": "Someone finds your words", "k28": "A backup gets lost", "k29": "only with a 2nd copy", "k30": "only with a 2nd copy", "k31": "Effort", "k32": "low", "k33": "medium", "k34": "high", "k35": "Risk of your own mistakes", "k36": "low", "k37": "forgotten pass\u00adphrase", "k38": "forgotten descrip\u00adtion", "k39": "💡 <b>For a start, a well-hidden seed is enough.<\/b> Every extra level protects better but also brings new sources of error. Important at every level: your <a href=\"../notfall/\">Emergency Plan<\/a> must explain it.", "k40": "What you should remember", "k41": "12 words are enough", "k42": "Even 12 words are a <b>39-digit<\/b> number of possibilities. More words don't help if someone finds the paper.", "k43": "Passphrase", "k44": "Every passphrase opens a <b>different wallet<\/b>, without an error message. Protects against finders, but not against forgetting.", "k45": "Multisig 2 of 3", "k46": "Three keys, two to pay. <b>One<\/b> loss or theft is no problem, but you need the wallet description.", "k47": "Simple beats complicated", "k48": "Protection you don't understand is a risk. Better a simple plan that your family can carry out too.", "k49": "Test yourself: 3 questions", "k51": "Related:", "k52": "Seed Trainer", "k53": "Emergency Plan", "k54": "Seed Factory", "k56": "Sources", "k57": "Learning and entertainment, no investment advice.", "_title": "Extra Protection · Bitcoin Voyage", "k50@aria-label": "Related", "k55@aria-label": "Next"}</script>
+<script src="../lern.js?v=171"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id), t = Lern.t;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+const dots = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, Lern.EN ? "," : ".");
+
+// ---------- 1) 12 oder 24 Wörter ----------
+const N = {12: ["340282366920938463463374607431768211456", 39, 128], 24: ["115792089237316195423570985008687907853269984665640564039457584007913129639936", 78, 256]};
+let typing = 0;
+function words(n){
+  $("n12").setAttribute("aria-pressed", n === 12); $("n24").setAttribute("aria-pressed", n === 24);
+  $("n12").classList.toggle("ghost", n !== 12); $("n24").classList.toggle("ghost", n !== 24);
+  const w = Bit.mnemonic(Bit.rand(n === 12 ? 16 : 32));
+  $("wg").innerHTML = w.map((x, i) => `<span style="animation-delay:${i * 25}ms"><i>${i + 1}</i>${x}</span>`).join("");
+  const [num, dig, bit] = N[n], full = dots(num), id = ++typing;
+  $("bigE").innerHTML = t(`Eine <b>${dig}-stellige</b> Zahl (2<sup>${bit}</sup>). Zum Vergleich: Die Erde hat etwa eine <b>19-stellige</b> Zahl an Sandkörnern.`, `A <b>${dig}-digit</b> number (2<sup>${bit}</sup>). For comparison: Earth has roughly a <b>19-digit</b> number of grains of sand.`);
+  let i = 0; const step = Math.max(1, Math.ceil(full.length / 40));
+  const tick = () => { if (id !== typing) return; i = Math.min(full.length, i + step); $("bigN").textContent = full.slice(0, i); if (i < full.length) setTimeout(tick, 22); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("bigN").textContent = full; else tick();
+}
+$("n12").onclick = () => words(12); $("n24").onclick = () => words(24); words(12);
+
+// ---------- 2) Das 25. Wort (echt gerechnet: BIP39 + BIP84, erste Empfangsadresse) ----------
+const TW = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about".split(" ");
+const CH = ["", "Hund", "hund", "Hund ", "Hunde"];
+$("chips").innerHTML = CH.map(c => `<button type="button" data-p="${esc(c)}">${c === "" ? t("(keine)", "(none)") : "„" + esc(c).replace(/ $/, "␣") + "“"}</button>`).join("");
+$("chips").querySelectorAll("button").forEach(b => b.onclick = () => { $("pp").value = b.dataset.p; calc(); });
+const seen = new Map(); let run = 0, deb;
+const hue = a => { let h = 0; for (const c of a) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+async function calc(){
+  const p = $("pp").value, id = ++run;
+  $("vT").textContent = t("Rechne …", "Calculating …");
+  const seed = await Bit.seedOf(TW, p); if (id !== run) return;
+  const acc = await Bit.derive(seed, "m/84'/0'/0'/0"); if (id !== run) return;
+  const a = Bit.p2wpkh(Bit.pubC(Bit.mul((await Bit.child(acc, 0)).k))); if (id !== run) return;
+  const col = `hsl(${hue(a)} 75% 58%)`;
+  $("vC").setAttribute("fill", p === "" ? "#f7931a" : col); $("vault").style.borderColor = p === "" ? "var(--gold)" : col;
+  $("vT").innerHTML = p === "" ? t("Wallet <b>ohne</b> Passphrase", "Wallet <b>without</b> passphrase") : t(`Wallet mit „${esc(p).replace(/ $/, "␣")}“`, `Wallet with “${esc(p).replace(/ $/, "␣")}”`);
+  $("vA").innerHTML = t("Erste Adresse: ", "First address: ") + `<u>${a.slice(0, 10)}</u>${a.slice(10)}`;
+  seen.delete(p); seen.set(p, [a, p === "" ? "#f7931a" : col]); while (seen.size > 5) seen.delete(seen.keys().next().value);
+  $("hist").innerHTML = seen.size < 2 ? "" : [...seen].reverse().map(([q, [ad, c]]) => `<li><i style="background:${c}"></i><span>${q === "" ? t("(keine)", "(none)") : "„" + esc(q).replace(/ $/, "␣") + "“"}</span>${ad.slice(0, 14)}…</li>`).join("");
+}
+$("pp").oninput = () => { clearTimeout(deb); deb = setTimeout(calc, 250); };
+calc();
+
+// ---------- 3) Multisig 2 von 3 ----------
+const K = [["🏠", t("Zuhause", "At home")], ["🏦", t("Schließfach", "Safe deposit box")], ["🧑", t("Vertrauens\u00adperson", "Trusted person")]];
+let S = [0, 0, 0];   // 0 da · 1 verloren · 2 gestohlen
+const SC = [["🔥", t("Brand zu Hause", "Fire at home"), [1, 0, 0]], ["🦹", t("Einbruch zu Hause", "Burglary at home"), [2, 0, 0]], ["🔥🏦", t("Brand und Bank weg", "Fire and bank gone"), [1, 1, 0]], ["🔄", t("Alles gut", "All fine"), [0, 0, 0]]];
+$("scen").innerHTML = SC.map((s, i) => `<button type="button" class="btn ghost" data-s="${i}">${s[0]} ${s[1]}</button>`).join("");
+$("scen").querySelectorAll("button").forEach(b => b.onclick = () => { S = SC[+b.dataset.s][2].slice(); ms(); });
+const lock = open => `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="${open ? "M10 15V10a7 7 0 0 1 13.6-2.3" : "M10 15V10a7 7 0 0 1 14 0v5"}" fill="none" stroke="#c9ced9" stroke-width="4"/><rect x="5" y="14" width="24" height="17" rx="4" fill="${open ? "#4ade80" : "#ff6b6b"}" stroke="#0d1230" stroke-width="2.5"/></svg>`;
+function ms(){
+  $("keys").innerHTML = K.map((k, i) => `<button type="button" data-k="${i}" class="${["", "lost", "stolen"][S[i]]}" aria-label="${k[1]}"><span class="e">${k[0]}</span><b>${k[1]}</b><small>${[t("✓ da", "✓ there"), t("verloren", "lost"), t("gestohlen", "stolen")][S[i]]}</small></button>`).join("");
+  $("keys").querySelectorAll("button").forEach(b => b.onclick = () => { const i = +b.dataset.k; S[i] = (S[i] + 1) % 3; ms(); });
+  const you = S.filter(x => x === 0).length, thief = S.filter(x => x === 2).length;
+  const yOk = you >= 2, tOk = thief >= 2;
+  $("ms").innerHTML = `<div class="${yOk ? "ok" : "bad"}"><span class="lock">${lock(yOk)}<b>${t("Du", "You")}: ${yOk ? t("kommst ran", "can access") : t("Geld verloren", "money lost")}</b></span>${t(`${you} von 3 Schlüsseln da`, `${you} of 3 keys there`)}</div>`
+    + `<div class="${tOk ? "bad" : "ok"}"><span class="lock">${lock(tOk)}<b>${t("Dieb", "Thief")}: ${tOk ? t("kann ausgeben", "can spend") : t("kann nichts", "can do nothing")}</b></span>${t(`hat ${thief} Schlüssel`, `has ${thief} key${thief === 1 ? "" : "s"}`)}</div>`;
+  // Vergleich: ein einziger Seed-Zettel zu Hause
+  const home = S[0], single = home === 0 ? t("alles in Ordnung", "all fine") : home === 1 ? t("<b>alles verloren</b>", "<b>everything lost</b>") : t("<b>der Dieb hat alles</b>", "<b>the thief has everything</b>");
+  let tip = ""; if (thief === 1 && yOk) tip = t(" 💡 Jetzt mit den 2 übrigen Schlüsseln in eine neue Wallet umziehen, dann ist der gestohlene wertlos.", " 💡 Now move to a new wallet with the 2 remaining keys, then the stolen one is worthless.");
+  $("cmp").innerHTML = t(`Zum Vergleich, <b>ein einziger Seed-Zettel zu Hause</b>: ${single}.`, `For comparison, <b>a single seed paper at home</b>: ${single}.`) + tip;
+}
+ms();
+
+const QUIZ = [[t("Du vertippst dich bei der Passphrase um einen Buchstaben. Was passiert?", "You mistype one letter of the passphrase. What happens?"), [t("Die Wallet zeigt eine Fehlermeldung", "The wallet shows an error message"), t("Es öffnet sich eine andere, leere Wallet", "A different, empty wallet opens"), t("Die Wallet sperrt sich für 24 Stunden", "The wallet locks itself for 24 hours")], 1, t("Jede Passphrase ist gültig und ergibt eine eigene Wallet. Es gibt keine Prüfung, darum ist sie so heimtückisch.", "Every passphrase is valid and gives its own wallet. There is no check, which is why it's so treacherous.")],
+  [t("Multisig 2 von 3: Ein Einbrecher findet einen deiner Schlüssel. Was kann er tun?", "Multisig 2 of 3: a burglar finds one of your keys. What can he do?"), [t("Alles ausgeben", "Spend everything"), t("Die Hälfte ausgeben", "Spend half"), t("Nichts ausgeben", "Spend nothing")], 2, t("Er braucht zwei Schlüssel. Du ziehst mit den zwei übrigen in eine neue Wallet um, dann ist sein Schlüssel wertlos.", "He needs two keys. You move to a new wallet with the other two, then his key is worthless.")],
+  [t("Warum sind schon 12 Wörter sicher gegen Raten?", "Why are even 12 words safe against guessing?"), [t("Weil die Wörter geheim sind", "Because the words are secret"), t("Weil es eine 39-stellige Zahl an Möglichkeiten gibt", "Because there is a 39-digit number of possibilities"), t("Weil die Wallet nach 3 Versuchen sperrt", "Because the wallet locks after 3 tries")], 1, t("2048 hoch 12 (abzüglich Prüfsumme) ergibt rund 3,4 × 10³⁸ Möglichkeiten. Durchprobieren dauert Milliarden Jahre.", "2048 to the power of 12 (minus the checksum) gives about 3.4 × 10³⁸ possibilities. Trying them all takes billions of years.")]];
+Lern.quiz($("quiz"), "extraschutz", QUIZ, "../"); Lern.visit("extraschutz"); Lern.renderNext("extraschutz", "../");
+})();
+</script>
+</body>
+</html>
