@@ -14,7 +14,7 @@
 <meta property="og:description" content="Bitcoin spielerisch verstehen, Level für Level.">
 <meta property="og:image" content="https://bitcoinvoyage.de/og.png?v=2">
 <meta property="og:url" content="https://bitcoinvoyage.de/">
-<link rel="stylesheet" href="lern.css?v=101">
+<link rel="stylesheet" href="lern.css?v=102">
 <style>
 /* Übersicht der Lernwelten: gleiche Farben und Schriften wie das Spiel. */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -594,13 +594,16 @@ html.noscroll{overflow:hidden}
   { const st = Lern.nextStep(""), r = document.getElementById("resume"), fresh = !Object.keys(s).length;
     const last = Object.keys(Lern.TITLES).filter(id => s[id] && s[id].seen && !Lern.done(s, id) && Date.now() - s[id].seen < 30 * 864e5).sort((a, b) => s[b].seen - s[a].seen)[0];
     const kn = Lern.kurzActive() && Lern.KURZ.find(id => !Lern.done(s, id));
-    if (kn){ r.hidden = false; r.href = Lern.TITLES[kn][1]; r.innerHTML = `<span class="ic" aria-hidden="true">${Lern.art(Lern.CARD[kn])}</span><span><small>${Lern.t(`🛡️ Kurzweg · Schritt ${Lern.KURZ.indexOf(kn) + 1} von ${Lern.KURZ.length}`, `🛡️ Shortcut · step ${Lern.KURZ.indexOf(kn) + 1} of ${Lern.KURZ.length}`)}</small>${Lern.TITLES[kn][0]}</span>`; }
+    if (kn){ r.hidden = false; r.href = Lern.TITLES[kn][1]; r.innerHTML = `<span class="ic" aria-hidden="true">${Lern.art(Lern.CARD[kn])}</span><span><small>${Lern.t(`🛡️ Schnellstart „Sicher kaufen“ · Schritt ${Lern.KURZ.indexOf(kn) + 1} von ${Lern.KURZ.length}`, `🛡️ Quick start “Buy safely” · step ${Lern.KURZ.indexOf(kn) + 1} of ${Lern.KURZ.length}`)}</small>${Lern.TITLES[kn][0]}</span>`; }
     else if (st){ r.hidden = false;
       if (st.w){ const k = Lern.chapterOf(st.w); r.href = Lern.TITLES[st.w][1];
         r.innerHTML = `<span class="ic" aria-hidden="true">${Lern.art(Lern.CARD[st.w])}</span><span><small>${fresh ? "Los geht's mit" : "Weiter mit"} · Level ${k + 1}-${Lern.CHAPTERS[k][3].indexOf(st.w) + 1}</small>${Lern.TITLES[st.w][0]}</span>`; }
       else { r.href = "#"; r.onclick = e => { e.preventDefault(); Lern.boss(st.b); };
         r.innerHTML = `<span class="ic" aria-hidden="true">${Lern.bossArt(st.b)}</span><span><small>Welt ${st.b + 1} geschafft! Jetzt der Boss</small>${Lern.bossName(st.b)}</span>`; } }
-    if (last && (!st || st.w !== last)){ const a = document.getElementById("alt"); a.hidden = false; a.innerHTML = `oder zurück zu <a href="${Lern.TITLES[last][1]}">${Lern.TITLES[last][0]}</a>`; } }
+    const alt = document.getElementById("alt");
+    if (kn){ document.getElementById("kwlink").hidden = true;
+      if (st && st.w){ alt.hidden = false; alt.innerHTML = `${Lern.t("Lieber alles von Anfang an? Der normale Lernpfad startet mit", "Rather everything from the start? The normal path begins with")} <a href="${Lern.TITLES[st.w][1]}">${Lern.TITLES[st.w][0]}</a>`; } }
+    else if (last && (!st || st.w !== last)){ alt.hidden = false; alt.innerHTML = `${Lern.t("oder zurück zu", "or back to")} <a href="${Lern.TITLES[last][1]}">${Lern.TITLES[last][0]}</a>`; } }
 })();
 </script>
 <!-- DEV-START: Entwickler-Werkzeuge, sichtbar nur bei DEV_PUBLIC=true oder per Geheimlink. -->
