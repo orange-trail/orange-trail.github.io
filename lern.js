@@ -412,7 +412,7 @@ const Lern = (() => {
     const g = document.createElement("div"); g.className = "guide";
     g.innerHTML = `<div class="gb"><span></span><button type="button" class="gx" aria-label="${t("Sprechblase schließen", "Close speech bubble")}">×</button></div><button type="button" class="gs" aria-label="${t("Planki fragen", "Ask Planki")}">${art("pk_" + level(count(load())).art)}</button>`;
     document.body.appendChild(g);
-    const tip = () => !here && !count(load()) ? "Willkommen! Ich bin Planki, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los." : TIPS[here] || TIPS[""];
+    const tip = () => !here && !count(load()) && document.getElementById("resume") ? "Willkommen! Ich bin Planki, noch ganz klein. Tipp oben auf den gelben Knopf, dann geht's mit Level 1 los." : TIPS[here] || TIPS[""];
     g.querySelector(".gs").onclick = () => say(tip());
     g.querySelector(".gx").onclick = () => { clearTimeout(gTimer); g.classList.remove("talk"); };   // × schließt nur die Blase, Planki bleibt
     g.querySelector(".gb span").onclick = () => g.classList.remove("talk");   // Antippen schließt die Blase
