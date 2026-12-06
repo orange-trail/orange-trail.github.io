@@ -67,10 +67,10 @@ const Lern = (() => {
   // Kapitel für Einsteiger: [Symbol, Titel, Kurzbeschreibung, Welten in Reihenfolge]
   const CHAPTERS = [
     ["🏦", "Geld verstehen", "Was Geld ist, woher es kommt und warum es an Wert verliert.", ["geld", "geldgeschichte", "geldschoepfung", "cantillon", "inflation"]],
-    ["🌱", "Warum Bitcoin?", "Das Kopier-Problem, gutes Geld, Knappheit und wie alles anfing.", ["start", "doppelt", "eigenschaften", "knappheit", "wert", "geschichte"]],
-    ["⚙️", "So funktioniert Bitcoin", "Das große Ganze: Blöcke, Mining, Halving und wer alles prüft.", ["hashing", "blockchain", "mining", "halving", "nodes", "konsens"]],
+    ["🌱", "Warum Bitcoin?", "Das Kopier-Problem, gutes Geld, Knappheit und was Bitcoin wert macht.", ["start", "doppelt", "eigenschaften", "knappheit", "wert"]],
+    ["⚙️", "So funktioniert Bitcoin", "Das große Ganze: Blöcke, Mining, Halving, wer alles prüft und wie alles anfing.", ["hashing", "blockchain", "mining", "halving", "nodes", "konsens", "geschichte"]],
     ["🛡️", "Sicher starten", "Bevor du Bitcoin kaufst: Schlüssel, Wallet, Seed, Betrug und echte Risiken.", ["schluessel", "wallets", "seed", "einrichten", "notfall", "betrug", "krypto", "risiken"]],
-    ["💸", "Bezahlen & Senden", "Wie eine Zahlung wirklich abläuft, schnell und günstig.", ["utxo", "senden", "bahnhof", "lightning", "privatsphaere", "reise"]],
+    ["💸", "Bezahlen & Senden", "Wie eine Zahlung wirklich abläuft, schnell und günstig.", ["senden", "utxo", "bahnhof", "lightning", "privatsphaere", "reise"]],
     ["🧠", "Klug handeln", "Richtig kaufen, Sparplan statt Bauchgefühl, Finger weg vom Hebel und Mythen durchschauen.", ["kaufen", "sparplan", "zyklen", "fomo", "hebel", "besitzer", "mythen", "kritik"]]
   ];
   if (X.chapters) X.chapters.forEach((c, i) => { CHAPTERS[i][1] = c[0]; CHAPTERS[i][2] = c[1]; });
@@ -505,8 +505,7 @@ const Lern = (() => {
       ["Wie viele Bitcoin gibt es höchstens?", ["21 Millionen", "21 Milliarden", "Unbegrenzt"], "Die Grenze steht fest im Code."],
       ["Was misst Stock-to-Flow?", ["Bestand geteilt durch neue Menge pro Jahr", "Den Preis pro Gramm", "Die Zahl der Wallets"], "Je höher, desto knapper."],
       ["Wo hat Gold einen Vorteil gegenüber Bitcoin?", ["Es ist seit Jahrtausenden bewährt", "Es ist leichter zu verschicken", "Es ist besser teilbar"], "Bitcoin gibt es erst seit 2009."],
-      ["Warum hat Bitcoin überhaupt einen Preis?", ["Weil Menschen ihn wollen und die Menge fest ist", "Weil eine Bank ihn festlegt", "Weil er an Gold gekoppelt ist"], "Angebot und Nachfrage: Das Angebot ist fest, also bewegt die Nachfrage den Preis."],
-      ["Wann wurde der erste Bitcoin-Block erzeugt?", ["Im Januar 2009", "Im Jahr 2017", "Im Jahr 1999"], "Am 3. Januar 2009 startete Satoshi Nakamoto das Netz mit dem Genesis-Block."]]],
+      ["Warum hat Bitcoin überhaupt einen Preis?", ["Weil Menschen ihn wollen und die Menge fest ist", "Weil eine Bank ihn festlegt", "Weil er an Gold gekoppelt ist"], "Angebot und Nachfrage: Das Angebot ist fest, also bewegt die Nachfrage den Preis."]]],
     ["kraken", "Der 51-%-Kraken", "Ich habe die meiste Rechenleistung. Ich ändere die Regeln!", [
       ["Was ist ein Hash?", ["Ein digitaler Fingerabdruck von Daten", "Ein Passwort", "Eine Adresse"], "Ein Zeichen anders, und der Hash ist ein völlig anderer."],
       ["Jemand ändert einen alten Block. Was passiert?", ["Sein Hash ändert sich, die Kette passt nicht mehr", "Niemand merkt es", "Der Block wird gelöscht"], "Jeder Block enthält den Hash des vorherigen."],
@@ -516,7 +515,8 @@ const Lern = (() => {
       ["Warum bleiben Miner ehrlich?", ["Weil Betrug teurer ist und den eigenen Gewinn zerstört", "Weil es eine Polizei gibt", "Weil Satoshi zuschaut"], "Spieltheorie: Eigennutz führt zu Ehrlichkeit."],
       ["Wie oft wird die Schwierigkeit angepasst?", ["Alle 2.016 Blöcke", "Jeden Block", "Nie"], "Damit ein Block im Schnitt 10 Minuten dauert."],
       ["Was halbiert sich beim Halving?", ["Die neuen Bitcoin pro Block", "Der Bitcoin-Preis", "Die Zahl der Nodes"], "Etwa alle 4 Jahre."],
-      ["Wer prüft jede Bitcoin-Zahlung?", ["Tausende Nodes auf der ganzen Welt", "Eine Bank", "Satoshi persönlich"], "Jeder kann eine Node betreiben."]]],
+      ["Wer prüft jede Bitcoin-Zahlung?", ["Tausende Nodes auf der ganzen Welt", "Eine Bank", "Satoshi persönlich"], "Jeder kann eine Node betreiben."],
+      ["Wann wurde der erste Bitcoin-Block erzeugt?", ["Im Januar 2009", "Im Jahr 2017", "Im Jahr 1999"], "Am 3. Januar 2009 startete Satoshi Nakamoto das Netz mit dem Genesis-Block."]]],
     ["angler", "Phil, der Anglerfisch", "Schau, wie schön das leuchtet … Gib mir kurz deine Seed-Wörter!", [
       ["Der „Support“ fragt im Chat nach deinen Seed-Wörtern. Was tust du?", ["Niemals herausgeben, das ist Betrug", "Herausgeben, er will helfen", "Nur die Hälfte schicken"], "Echter Support fragt nie nach dem Seed."],
       ["Wo bewahrst du Seed-Wörter am besten auf?", ["Offline auf Papier oder Metall", "Als Foto in der Cloud", "In einer E-Mail an dich selbst"], "Alles Digitale kann gehackt werden."],

@@ -6,8 +6,8 @@
 window.BV_EN = {
   chapters: [
     ["Understanding money", "What money is, where it comes from and why it loses value."],
-    ["Why Bitcoin?", "The copy problem, good money, scarcity and how it all began."],
-    ["How Bitcoin works", "The big picture: blocks, mining, halving and who checks everything."],
+    ["Why Bitcoin?", "The copy problem, good money, scarcity and what gives Bitcoin value."],
+    ["How Bitcoin works", "The big picture: blocks, mining, halving, who checks everything and how it all began."],
     ["Start safely", "Before you buy Bitcoin: keys, wallets, seed, scams and real risks."],
     ["Paying & sending", "How a payment really works, fast and cheap."],
     ["Act wisely", "Buy the right way, a savings plan instead of gut feeling, no leverage, and see through the myths."]
