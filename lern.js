@@ -30,6 +30,7 @@ const Lern = (() => {
       ["aria-label", "title", "placeholder", "alt", "value"].forEach(a => { if (d[k + "@" + a] != null) el.setAttribute(a, d[k + "@" + a]); }); if (d[k + "@value"] != null) el.value = d[k + "@value"]; });
     ap(); document.addEventListener("DOMContentLoaded", ap); // auch Elemente, die nach lern.js im HTML stehen
     if (d._title) document.title = d._title;
+    if (d._desc) document.querySelector("meta[name=description]")?.setAttribute("content", d._desc);
     // Seite noch nicht übersetzt: kurzer Hinweis oben
     if (!j) document.addEventListener("DOMContentLoaded", () => { const tp = document.querySelector(".top"); if (!tp || document.querySelector(".enonly")) return;
       const n = document.createElement("p"); n.className = "enonly"; n.innerHTML = "🇩🇪 This world is only available in <b>German</b> so far. The English version is coming soon."; tp.after(n); });
@@ -1034,7 +1035,7 @@ const Lern = (() => {
     const inp = box.querySelector("input"), res = box.querySelector(".sres");
     const norm = x => (x || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "");
     let idx = null, wait = null;
-    const load = () => wait || (wait = new Promise(ok => { if (window.BV_SUCHE) return ok(); const sc = document.createElement("script"); sc.src = base + "suche.js?v=1"; sc.onload = ok; sc.onerror = ok; document.head.append(sc); }).then(() => {
+    const load = () => wait || (wait = new Promise(ok => { if (window.BV_SUCHE) return ok(); const sc = document.createElement("script"); sc.src = base + "suche.js?v=2"; sc.onload = ok; sc.onerror = ok; document.head.append(sc); }).then(() => {
       idx = (window.BV_SUCHE || []).map(([p, ic, de, en]) => { const L = EN ? en : de; return {p, ic, gl: ic === "📖", t: L[0], d: L[1], n: [norm(L[0]), norm(L[2]), norm(L[1])]}; });
     }));
     const esc = x => x.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -1199,7 +1200,7 @@ addEventListener("DOMContentLoaded", () => {
   const me = document.currentScript; if (!me || !me.src) return;
   const BASE = new URL("e/", me.src).href;
   const RX = /\p{RI}\p{RI}|\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\p{EMod})?(?:\u200D\p{Extended_Pictographic}\uFE0F?(?:\p{EMod})?)*/gu;
-  const KEEP = new Set([..."✓✗↺↻↩★☆✕✔↗↔➡⬆➕↘↙↖⬇⬅©®™‼⁉↪"]);
+  const KEEP = new Set([..."✓✗↺↻↩★☆✕✔↗↔➡⬆➕↘↙↖⬇⬅©®™‼⁉↪☐☑"]);
   const SKIP = "script,style,textarea,input,select,option,svg,title,canvas,.noem,[contenteditable]";
   const name = s => [...s].map(c => c.codePointAt(0).toString(16)).filter(c => c !== "fe0f").join("-");
   const fail = function(){ const t = document.createElement("span"); t.className = "noem"; t.textContent = this.alt; this.replaceWith(t); };   // Fallback ohne Endlosschleife
