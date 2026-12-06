@@ -1064,6 +1064,13 @@ const Lern = (() => {
       const pct = Math.round(100 * fertig / ids.length);
       return `<div class="ws"><div class="wsh"><span>${ic} <b>${name}</b></span><span class="muted sm">${fertig}/${ids.length}</span></div><div class="wsb" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><small class="muted">${quote === null ? t("Noch kein Quiz gemacht", "No quiz done yet") : `${t("Richtige Antworten", "Correct answers")}: <b>${quote} %</b> ${t(`(${nq} von ${ids.length} Quizzen gemacht)`, `(${nq} of ${ids.length} quizzes done)`)}`}${schwach ? ` · ${t("Wackelige Fragen", "Shaky questions")}: <b>${schwach}</b>` : ""}</small></div>`;
     });
+    const pick = (ids, txt) => { const id = ids.find(x => !done(s, x) && TITLES[x]); return id ? `<p class="sm" style="margin:10px 0 0">${txt}: <a href="${base}${TITLES[id][1]}">${TITLES[id][0]}</a></p>` : ""; };
+    const path = CHAPTERS.flatMap(c => c[3]), allDone = path.every(id => done(s, id));
+    if (weakest && weakest.score >= 100){
+      const nx = !allDone ? pick(path, `🧭 ${t("Alles bisher mit 100 %! Weiter geht's mit", "Everything so far at 100 %! Next up")}`)
+        : `<p class="sm" style="margin:10px 0 0">🏆 <b>${t("Alles geschafft, und das mit 100 %!", "All done, and at 100 %!")}</b> ${t("Wiederholen hält dein Wissen frisch.", "Reviewing keeps your knowledge fresh.")}</p>` + pick(PRO.flat(), `🎓 ${t("Lust auf mehr? Profi-Kapitel", "Want more? Pro chapter")}`);
+      box.innerHTML = rows.join("") + nx; return;
+    }
     const tip = weakest && weakest.id && TITLES[weakest.id] ? `<p class="sm" style="margin:10px 0 0">💡 ${t("Am meisten bringt dir gerade", "What helps you most right now")}: <a href="${base}${TITLES[weakest.id][1]}">${TITLES[weakest.id][0]}</a> (${weakest.name})</p>` : `<p class="muted sm" style="margin:10px 0 0">${t("Mach ein paar Quizze, dann zeige ich dir hier, wo du am meisten dazulernst.", "Do a few quizzes, then I'll show you where you can learn the most.")}</p>`;
     box.innerHTML = rows.join("") + tip;
   }
