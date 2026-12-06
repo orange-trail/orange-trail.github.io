@@ -916,7 +916,8 @@ const Lern = (() => {
     const fail = !right, msg = fail ? t("Lies die Erklärungen unter den Fragen und versuch es gleich nochmal. Ab 1 richtigen Antwort ist das Level abgehakt.", "Read the explanations under the questions and try again right away. With 1 correct answer the level is ticked off.") : st === 3 ? t("Perfekt, alles richtig!", "Perfect, all correct!") : st === 2 ? t("Stark! Lies die eine Erklärung nochmal, dann sitzt alles.", "Strong! Read that one explanation again and you've got it all.") : t("Geschafft! Wiederhole das Quiz für mehr Sterne.", "Done! Repeat the quiz for more stars.");
     const o = document.createElement("div"); o.className = "lvdone"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", t("Level geschafft", "Level done"));
     o.innerHTML = `<div class="ldb"><small>${fail ? t("Noch nicht geschafft", "Not done yet") : first ? t("Level geschafft!", "Level done!") : t("Quiz wiederholt", "Quiz repeated")}</small><div class="stars">${[0, 1, 2].map(i => `<span class="${i < st ? "on" : ""}" style="animation-delay:${.25 + i*.28}s">★</span>`).join("")}</div>
-      <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
+      <b class="sc">${t(`${right} von ${total} richtig`, `${right} of ${total} correct`)}</b><p>${msg}</p>${(() => { const q = document.getElementById("quiz"), sec = q && q.closest("section"), can = fail || !sec ? [] : [...sec.querySelectorAll(".learn > div > b:first-child")].slice(0, 3).map(b => b.textContent.trim());
+        return can.length > 1 ? `<div class="can"><small>${t("Das weißt du jetzt", "Now you know")}</small><ul>${can.map((x, i) => `<li style="animation-delay:${.9 + i*.15}s">${x}</li>`).join("")}</ul></div>` : ""; })()}${(() => { const nx2 = LEVELS.find(l => l[0] > L.n);
         const RN = {Plankton: "plankton", Garnele: "shrimp", Krabbe: "crab", Fisch: "fish", Delfin: "dolphin", Hai: "shark", Wal: "whale", Buckelwal: "humpback whale"}, rn = n => EN ? RN[n] || n : n;
         const tx = rankUp ? (rankUp.art === "whale" ? t("<b>Planki ist ein Buckelwal!</b> Danke, dass du ihn bis hierher gebracht hast.", "<b>Planki is a humpback whale!</b> Thank you for bringing him this far.") : t(`<b>Planki ist gewachsen!</b> Jetzt: ${rankUp.ico} ${rankUp.name}.`, `<b>Planki has grown!</b> Now: ${rankUp.ico} ${rn(rankUp.name)}.`))
           : fail ? t("Planki glaubt an dich. Gleich nochmal!", "Planki believes in you. Try again!") : nx2 ? t(`Noch ${nx2[0] - L.n} Level, dann wird Planki ${/^(Garnele|Krabbe)$/.test(nx2[2]) ? "zur" : "zum"} ${nx2[1]} ${nx2[2]}.`, `${nx2[0] - L.n} more level${nx2[0] - L.n > 1 ? "s" : ""}, then Planki becomes a ${nx2[1]} ${rn(nx2[2])}.`) : t("Planki ist schon ein Buckelwal. Stark!", "Planki is already a humpback whale. Strong!");
@@ -943,6 +944,10 @@ const Lern = (() => {
     b.onclick = close; e.onclick = x => { if (x.target === e) close(); }; setTimeout(() => b.focus(), 50);
     setTimeout(() => sfx("ok"), 900); setTimeout(() => sfx("lvl"), 1500); setTimeout(confetti, 1500);
   }
+  // Tastatur/Screenreader: „Zum Inhalt springen“ als erster Tab-Halt, Hauptbereich als <main>-Landmarke
+  addEventListener("DOMContentLoaded", () => { const w = document.querySelector(".wrap"); if (!w || document.querySelector(".skip")) return;
+    if (!w.id) w.id = "inhalt"; w.setAttribute("role", "main"); w.tabIndex = -1;
+    const k = document.createElement("a"); k.className = "skip"; k.href = "#" + w.id; k.textContent = t("Zum Inhalt springen", "Skip to content"); document.body.prepend(k); });
   // Wichtige Begriffe in Einleitungen und Merk-Kästen werden beim Hereinscrollen wie mit Textmarker angestrichen
   addEventListener("DOMContentLoaded", () => { const m = document.querySelectorAll(".wrap .lead b:not([class]), .wrap .idea > b:first-child:not([class])"); if (!m.length || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("hlo"); io.unobserve(x.target); } }), {threshold: 1}); m.forEach(x => io.observe(x)); });
@@ -1204,7 +1209,7 @@ addEventListener("DOMContentLoaded", () => {
       const s = m[0]; if (s.endsWith("\uFE0E") || KEEP.has(s.replace(/\uFE0F/g, ""))) continue;
       frag = frag || document.createDocumentFragment();
       if (m.index > last) frag.append(t.slice(last, m.index));
-      const im = document.createElement("img"); im.className = "em"; im.alt = s; im.draggable = false; im.decoding = "async"; im.src = BASE + name(s) + ".svg"; im.onerror = fail;
+      const im = document.createElement("img"); im.className = "em"; im.alt = s; im.draggable = false; im.decoding = "async"; im.loading = "lazy"; im.src = BASE + name(s) + ".svg"; im.onerror = fail;
       frag.append(im); last = m.index + s.length;
     }
     if (!frag) return; if (last < t.length) frag.append(t.slice(last)); tn.replaceWith(frag);
