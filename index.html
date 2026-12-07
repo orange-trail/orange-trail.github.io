@@ -402,7 +402,7 @@ html.noscroll{overflow:hidden}
     document.getElementById("rstOn").onclick = e => { e.preventDefault(); box.hidden = false; box.scrollIntoView({behavior: "smooth", block: "center"}); };
     document.getElementById("rstNo").onclick = () => { box.hidden = true; };
     document.getElementById("rstYes").onclick = () => {   // wie beim allerersten Besuch: alles von Bitcoin Voyage löschen (nur die DEV-Sicherung bleibt)
-      try { Object.keys(localStorage).filter(k => /^(bvb|satsland)-/.test(k) && k !== "satsland-dev-backup").forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch(e){}
+      try { Object.keys(localStorage).filter(k => /^(bvb|satsland|bv)-/.test(k) && k !== "satsland-dev-backup" && k !== "bv-dev").forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch(e){}
       scrollTo(0, 0); location.replace(location.pathname); }; }
   { const gl = document.getElementById("guideOn"); let off = false; try { off = localStorage.getItem(Lern.GK) === "1"; } catch(x){}   // Satoshi aus- und wieder einblenden
     gl.textContent = off ? Lern.t("Planki einblenden", "Show Planki") : Lern.t("Planki ausblenden", "Hide Planki");
