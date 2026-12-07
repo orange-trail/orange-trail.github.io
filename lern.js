@@ -995,7 +995,7 @@ const Lern = (() => {
   const seg = location.pathname.split("/").filter(Boolean), last = seg[seg.length - 1], here = PATH.some(([id]) => id === last) || proOf(last) >= 0 ? last : "";
   // Pfad führt aus der Tiefsee nach oben: Welt 1 dunkel mit Leuchtplankton, je Welt heller mit Blasen
   if (here){ const w = proOf(here) >= 0 ? proOf(here) : chapterOf(here); if (w >= 0){ document.documentElement.dataset.w = w;
-    addEventListener("DOMContentLoaded", () => { if (document.querySelector(".sea")) return; const d = document.createElement("div"); d.className = "sea"; d.setAttribute("aria-hidden", "true");
+    addEventListener("DOMContentLoaded", () => { if (document.querySelector(".deepsea")) return; const d = document.createElement("div"); d.className = "deepsea"; d.setAttribute("aria-hidden", "true");
       const glow = w <= 1, n = glow ? 22 : 14;
       d.innerHTML = Array.from({length: n}, (_, i) => `<i class="${glow ? "lum" : "bb"}" style="left:${(i * 37.3 + 7) % 100}%;${glow ? `top:${(i * 53.7 + 11) % 100}%;` : ""}--s:${glow ? 3 + i % 4 : 5 + (i * 7) % 9}px;animation-duration:${glow ? 5 + i % 6 : 14 + (i * 5) % 12}s;animation-delay:-${(i * 1.7) % 12}s"></i>`).join("");
       document.body.prepend(d); }); } }
