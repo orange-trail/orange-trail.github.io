@@ -1,6 +1,6 @@
 # Bitcoin Voyage
 
-Kostenlose Lernwelt, die Geld und Bitcoin spielerisch erklärt. Statische Website ohne Server, Konto, Cookies oder Tracking.
+Kostenlose Lernwelt, die Geld und Bitcoin spielerisch erklärt. Statische Website ohne Server, Konto oder Cookies; nur eine datensparsame Besucherzählung (GoatCounter, siehe Datenschutz).
 
 ## Aufbau
 
